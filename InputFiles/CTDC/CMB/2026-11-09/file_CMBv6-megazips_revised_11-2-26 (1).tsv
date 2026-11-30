@@ -1,0 +1,3 @@
+type	data_file_uuid	crdc_id	data_file_checksum_type	data_file_checksum_value	data_file_compression_status	data_file_description	data_file_format	data_file_name	data_file_size	data_file_type	study.study_short_name
+file	dg.4DFC/7b61db68-23b6-402c-af3f-191669891bb7	dg.4DFC/7b61db68-23b6-402c-af3f-191669891bb7	md5sum	7196e97f603823dc137b3f3dcd2753ad	Compressed	Zipped file of all CMB v6 Variant Call Files	zip	CMB_Variant_Call_Files_v6.zip	94672657	Variant Call File	CMB
+file	dg.4DFC/ad8965cd-1fcc-42db-a651-bf8e834b4142	dg.4DFC/ad8965cd-1fcc-42db-a651-bf8e834b4142	md5sum	3fa97674428c47aa8a9a2331caffc3ea	Compressed	Zipped file of all CMB v6 Variant Reports	zip	CMB_Variant_Reports_v6.zip	315152155	Variant Report	CMB

@@ -13,5 +13,5 @@ groups:
     dropdown: //*[@id='File Format' and @role='button']
     checkboxes:
       DICOM: //*[@id='checkbox_File Format_DICOM']
-      pdf: //*[@id='checkbox_File Format_pdf']
-      vcf: //*[@id='checkbox_File Format_vcf']
+      pdf: //*[@id='checkbox_File Format_PDF']
+      vcf: //*[@id='checkbox_File Format_VCF']

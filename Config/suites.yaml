@@ -79,7 +79,10 @@ CTDC:
     - "static/TC*.xlsx"
   datarelease:
     - "studies/AHEP0731/TC*.xlsx"
-    - "studies/**/TC*.xlsx"
+    - "studies/AHOD0831/TC*.xlsx"
+    - "studies/AREN0532/TC*.xlsx"
+    - "studies/RTOG-0617/TC*.xlsx"
+    - "studies/S0819/TC*.xlsx"
 
 
 # ---------------------------------------------------------------------------
