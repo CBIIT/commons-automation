@@ -1,0 +1,2 @@
+type	study.study_short_name	data_file_uuid	crdc_id	data_file_checksum_type	data_file_checksum_value	data_file_compression_status	data_file_description	data_file_format	data_file_name	data_file_size	data_file_type
+file	CMB	dg.4DFC/1869386f-de3b-41fc-aa1f-ad8adff101a5	dg.4DFC/1869386f-de3b-41fc-aa1f-ad8adff101a5	md5sum	77f0fe8a98cc7203a9ab7cbf1c65d5a7	Compressed	Zipped file of all CMB radiology images	zip	CMB_Radiology_Images.zip	69725100498	Radiology Imaging

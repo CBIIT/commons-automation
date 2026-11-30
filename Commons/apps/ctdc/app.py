@@ -49,7 +49,7 @@ class CTDC(ResultTabsApp, FileCartApp, BaseApp):
         StatSpec("Studies", "Statbar/Studies-Count"),
         StatSpec("Participants", "Statbar/Participants-Count"),
         StatSpec("Diagnoses", "Statbar/Diagnoses-Count"),
-        StatSpec("Targeted Therapies", "Statbar/TargetedTherapies-Count"),
+        StatSpec("Therapies", "Statbar/TargetedTherapies-Count"),
         StatSpec("Biospecimens", "Statbar/Biospecimens-Count"),
         StatSpec("Files", "Statbar/Files-Count"),
     ]

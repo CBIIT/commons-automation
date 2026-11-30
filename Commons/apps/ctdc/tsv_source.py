@@ -39,6 +39,7 @@ CTDC_NODE_INDEX: Dict[str, str] = {
     "non_targeted_therapy": "non_targeted_therapy_record_id",
     "participant_status": "participant_status_record_id",
     "file": "data_file_uuid",
+    "therapy": "therapy_name",
 }
 
 CTDC_NODE_TABLE: Dict[str, str] = {
@@ -53,6 +54,7 @@ CTDC_NODE_TABLE: Dict[str, str] = {
     "non_targeted_therapy": "df_non_targeted_therapy",
     "participant_status": "df_participant_status",
     "file": "df_file",
+    "therapy": "df_therapy",
 }
 
 # Backward-compatible aliases (tests and docs)

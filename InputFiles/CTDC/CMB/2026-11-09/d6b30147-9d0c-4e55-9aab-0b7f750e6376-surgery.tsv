@@ -1,0 +1,326 @@
+type	surgical_procedure_record_id	extent_of_residual_disease	participant.participant_id	surgical_procedure	surgical_procedure_anatomical_location	surgical_procedure_date	surgical_procedure_findings	surgical_procedure_therapeutic	surgical_procedure_therapeutic_concept_code
+surgery	surgery.14578134		MSB-04863	left neck dissection	Neck	-29	One out of ten lymph nodes with metastatic melanoma with extensive extracapsular extension	Yes	C49488
+surgery	surgery.15572366		MSB-02381	biopsy	Small Intestine	-552		No	C49487
+surgery	surgery.15578332		MSB-03725	Laparoscopic mobilization o fleft colon and splenic flexure, open rectosigmoid resection with anastamosis	Rectosigmoid Colon	-442		Yes	C49488
+surgery	surgery.16021867		MSB-09151	liver resection	Liver	0	wedged the liver tumor out with grossly negative margins	Yes	C49488
+surgery	surgery.16940336	none, pT1b, pN0	MSB-07612	wide local excision of right thigh melanoma with primary closure sentinel lymph node biopsy of right inguinal lymph node	Skin of the Thigh	-1714	skin, right thigh, melanoma, negative margins clear; right upper leg sentinel lymphadenectomy, melanoma not identified (0/1)	Yes	C49488
+surgery	surgery.17207737		MSB-08170	left lung wedge resection	Lung	-1905	Metastatic adenocarcinoma,colorectal primary	Yes	C49488
+surgery	surgery.17207957		MSB-08170	Colon resection and ovary removal	Colon	-2382	Moderately differentiated adenocarcinoma	Yes	C49488
+surgery	surgery.17215505	All margins uninvolved by invasive carcinoma	MSB-01262	abdominoperineal resection	Abdominal Cavity	-2740	moderately differentiated rectal adenocarcinoma with invasion into the perirectal adipose tissue with negative margins.	Yes	C49488
+surgery	surgery.19947044		MSB-07225	partial colectomy	Colon	-1178	adenocarcinoma	Yes	C49488
+surgery	surgery.20055455	hepatic lesions untouched	MSB-06184	TURP and bilateral orchiectomy	Prostate Gland	-26		Yes	C49488
+surgery	surgery.20107404		MSB-09601	Tumor debulking	Caudate Lobe	-686		Yes	C49488
+surgery	surgery.20202627		MSB-09601	cytoreductive surgery with HIPEC	Cecum	-2092	metastatic low grade adenocarcinoma	Yes	C49488
+surgery	surgery.20526874		MSB-07099	right hemicolectomy	Right Colon	-295	adenocarcinoma	No	C49487
+surgery	surgery.22529249		MSB-01206	Portion of mass from right foot, biopsy	Foot	-53		No	C49487
+surgery	surgery.22658042		MSB-03796	Parietal Brain Resection, left. Parietal Craniotomy, left.	Parietal Lobe	-223	IDH1 Mutated 1p/10q, co-deleted WHO grade II/III oligodendroglioma	Yes	C49488
+surgery	surgery.23165212		MSB-03400	rectal biopsy	Rectum	-26		No	C49487
+surgery	surgery.23170474		MSB-04332	stereotactic volumetric resection of right occipital intraaxial lesion.	Brain	-7		Yes	C49488
+surgery	surgery.26899198		MSB-03272	Laparoscopic assisted right colectomy	Transverse Colon	-317	No obviously visible liver metastasis or carcinomatosis appreciated. Clinical R0 resection	Yes	C49488
+surgery	surgery.28945793	Exophytic rectosigmoid mass with bladder invasion measuring 5.9 cm	MSB-06029	TURP	Bladder	-145	Bladder invasion	Yes	C49488
+surgery	surgery.29039722	None	MSB-00352	rectosigmoid colectomy	Rectosigmoid Colon	-293	invasive adenocarcinoma 3.2 cm with 1/15 nodes positive T4N1	Yes	C49488
+surgery	surgery.31499084	moderate left frontal pneumocephalus, mild left frontal and temporal extra-axial collection	MSB-03932	Left temporal craniotomy for tumor resection	Brain	-74	Left temporal tumor with associated hemorrhage	Yes	C49488
+surgery	surgery.31652021		MSB-09794	needle/ core biopsy	Lung	-563		No	C49487
+surgery	surgery.31652031		MSB-04847	resection	Colon	-536		Yes	C49488
+surgery	surgery.31652033		MSB-01499	CT guided lung biopsy	Lung	-175		No	C49487
+surgery	surgery.31652035		MSB-09019	biopsy	Duodenum	-552		No	C49487
+surgery	surgery.31652059		MSB-01459	endobronchial biopsy	Lung	-119		No	C49487
+surgery	surgery.31652063		MSB-09027	fine needle aspiration	Lung	-863		No	C49487
+surgery	surgery.31652067		MSB-03808	biopsy	Duodenum	-511		No	C49487
+surgery	surgery.31652073		MSB-08588	sigmoid resection	Colon	-1314		Yes	C49488
+surgery	surgery.31652081		MSB-01849	Lymph node dissection	Popliteal Fossa	208	1 LN Neg FOR METASTATIC MELANOMA.  1 LN WITH NECROSIS & MELANIN DEPOSITION, NO VIABLE TUMOR IDENTIFIED. This could represent a site of prior metastatic melanoma	Yes	C49488
+surgery	surgery.31652085	Entire colon palpated. No additional lesions found	MSB-09737	Laparoscopic low anterior resection	Descending Colon	202	Obstructing mid sigmoid carcinoma	Yes	C49488
+surgery	surgery.31652115		MSB-05508	needle core biopsy	Lung	-69		No	C49487
+surgery	surgery.31652138		MSB-04030	Degenerative lumbar spinal stenosis (Anterior Lumbar Interbody Fusion L4-5, L5-S1)	Lumbar Spine	497	Good reduction and realignment. Good fixation.	Yes	C49488
+surgery	surgery.31652140		MSB-09977	Liver, RUQ-biopsy	Liver	0	Metastatic small cell carcinoma	No	C49487
+surgery	surgery.31652158		MSB-05837	Liver, mass, needle core biopsy	Liver	0	Metastatic small cell carcinoma	No	C49487
+surgery	surgery.31652160		MSB-07483	Lymph node, retroperitoneal lymph node-biopsy	Lymph Node	-20	Metastatic poorly differentiated carcinoma	No	C49487
+surgery	surgery.31652170		MSB-09117	Lung, right upper lobe, mass, smears and cell block, FNA:	Lung	13	Non-small cell carcinoma	No	C49487
+surgery	surgery.31652180		MSB-06857	Stomach, antral ulcer-biopsy	Stomach	-21	Carcinoma, favor adenocarcinoma with ulcer formation	No	C49487
+surgery	surgery.31652186		MSB-05040	Core biopsy	Liver	-88	Malignant neoplasm consistent with malignant melanoma by immunohistochemical stains	No	C49487
+surgery	surgery.31652196		MSB-03973	needle core biopsy	Prostate Gland	-240		No	C49487
+surgery	surgery.31652200		MSB-02917	CT guided biopsy	Bone	-509		No	C49487
+surgery	surgery.31652204		MSB-00952	sidmoidoscopy	Colon	-139		No	C49487
+surgery	surgery.31652206		MSB-02118	Lymph node, fine-needle aspirate (aspirate smears and cell block	Lymph Node	-6	Metastatic non-small cell carcinoma	No	C49487
+surgery	surgery.31652210		MSB-07436	tissue pathology	Prostate Gland	-431		No	C49487
+surgery	surgery.31652222		MSB-08178	robotic assisted laparoscopic radical prostatectomy	Prostate Gland	-1176		Yes	C49488
+surgery	surgery.31652236		MSB-05563	biopsy	Prostate Gland	-873		No	C49487
+surgery	surgery.31652240		MSB-06489	fine needle biopsy	Liver	-97		No	C49487
+surgery	surgery.31652254		MSB-04950	Thoracic Laminectomy - Removal of Lesion	Thoracic Spine	182	spinal plasmacytoma	Yes	C49488
+surgery	surgery.31652272		MSB-09886	Biopsy	Colon	-161	Invasive moderately differentiated colonic adenocarcinoma	No	C49487
+surgery	surgery.31652276	Lung cancer Stage IIIA	MSB-04315	Bronchoscopy, endobronchial ultrasound	Bronchus	-169	endobronchial adenocarcinoma partially obstructing the LLL lateral segment proximal bronchi	Yes	C49488
+surgery	surgery.31652310		MSB-04153	colonoscopy	Colon	-119		No	C49487
+surgery	surgery.31652322		MSB-00939	Lymph node, left axillary, needle core biopsy	Lymph Node	0	Metastatic squamous cell carcinoma	No	C49487
+surgery	surgery.31652372		MSB-09991	Laparoscopic Diverting Colostomy	Abdominal Cavity	62		No	C49487
+surgery	surgery.31652384		MSB-04031	IR Kyphoplasty	Vertebral Column	133	Successful percutaneous kyphoplasty of T11 and L1 vertebral body compression fractures	Yes	C49488
+surgery	surgery.34374159		MSB-09619	subtotal colectomy, end ileostomy, liver biopsy and wedge (segment 8)	Abdominal Region	-6	colonic obstruction with perforation and mucous fistula	Yes	C49488
+surgery	surgery.35030204		MSB-03808	biopsy	Peritoneal Cavity	-453		No	C49487
+surgery	surgery.35035224		MSB-04847	left parotid LN biopsy	Parotid Gland	-197		No	C49487
+surgery	surgery.35035227		MSB-04847	resection	Colon	-536		Yes	C49488
+surgery	surgery.35094868		MSB-01459	needle core biopsy	Lung	9		No	C49487
+surgery	surgery.35094971		MSB-09027	CT guided right adrenal mass biopsy	Adrenal Gland	-334		No	C49487
+surgery	surgery.35099462		MSB-09886	ultrasound-guided core biopsy:	Liver	-141	Positive for metastatic adenocarcinoma with immunophenotypic features consistent with patient's known colonic primary	No	C49487
+surgery	surgery.35110789		MSB-04153	biopsy	Liver	-113		No	C49487
+surgery	surgery.35111144		MSB-04153	hepatectomy	Liver	-113		Yes	C49488
+surgery	surgery.35111149		MSB-04153	hemicolectomy	Colon	-113		Yes	C49488
+surgery	surgery.35111429		MSB-05563	CT guided left iliac biopsy	Iliac Lymph Node	-696		No	C49487
+surgery	surgery.35111432		MSB-05563	fine needle aspiration	Lymph Node	-696		No	C49487
+surgery	surgery.35132067		MSB-06489	biopsy	Liver	-61		No	C49487
+surgery	surgery.35132070		MSB-06489	biopsy	Left Lung	-43		No	C49487
+surgery	surgery.35132963		MSB-02381	robotic lower anterior resection	Rectum	-487		Yes	C49488
+surgery	surgery.35132975		MSB-02381	biopsy	Left Lung	-370		No	C49487
+surgery	surgery.35133791		MSB-08588	fine needle aspiration	Lung	-92		No	C49487
+surgery	surgery.35133792		MSB-08588	robotic assisted left lung upper lobe wedge	Lung	-12		Yes	C49488
+surgery	surgery.35133797		MSB-08588	right lung mass CT guided FNA (cytology)	Lung	313		No	C49487
+surgery	surgery.36082633	no residual disease	MSB-08631	Laparoscopic, hand assisted low anterior resection with end descending colostomy and Laparoscopic complete mobilization of the splenic flexure	Rectosigmoid Colon	2	bulky, obstructing tumor identified at level: mid rectum. Appropriate mesorectal excision with a 5 cm fresh distal margin.	Yes	C49488
+surgery	surgery.36183811		MSB-09601	Resection of periumbilical mass	Periumbilical Region	0	The patient had a 5 cm mass which was resected with a rim of normal tissue surrounding.	Yes	C49488
+surgery	surgery.36423123		MSB-00556	Right video assisted thorascopic upper lobectomy and mediastinal lymphadenectomy	Right Lung	-387		Yes	C49488
+surgery	surgery.37936709		MSB-03453	Open Reduction and Internal Fixation (ORIF) of the right proximal humerus fracture and curettage and cementing of right proximal humerus	Humerus	171	Plasma cell neoplasm	Yes	C49488
+surgery	surgery.38012393		MSB-02472	T4 and T5 laminectomy for epidural tumor resection	Thoracic Spine	-108	Epidural mass	Yes	C49488
+surgery	surgery.38272436		MSB-01771	Port Placement, Laparoscopic loop colostomy and mobilization of the splenic flexure	Sigmoid Colon	-187	Moderate amount of ascites throughout the abdomen. Tight stricture of sigmoid colon, greatly adherent to abdominal wall	Yes	C49488
+surgery	surgery.38796288		MSB-07917	Right sub trochanteric fracture ORIF w/ TFN	Femur	-393	Fragments of bone and hemorrhagic marrow with increased numbers of plasma cells	Yes	C49488
+surgery	surgery.43808503		MSB-05126	Robotic Radical Nephrectomy	Kidney	22	Benign simple renal cortical cyst	Yes	C49488
+surgery	surgery.45383184		MSB-04950	Thoracic Decompression - Removal of Tumor	Thoracic Spine	233	Large epidural tumor causing severe compression of the thoracic cord.	Yes	C49488
+surgery	surgery.46694066		MSB-00520	Mohs micrographic surgery	Foot	-83		Yes	C49488
+surgery	surgery.47030154		MSB-04437	US Guided Liver Biopsy + DL Portacath Placement	Liver	1		Yes	C49488
+surgery	surgery.47057387	Residual disease in right lobe of the liver	MSB-00352	Open partial hepatectomy	Liver	28	Cirrhosis and metastatic colorectal cancer	Yes	C49488
+surgery	surgery.47120925		MSB-03330	Right lower lobe wedge resection, mediastinal lymph node dissection	Right Lung	-13		Yes	C49488
+surgery	surgery.47463733		MSB-07945	Gamma Knife Radiosurgery	Brain	-114		Yes	C49488
+surgery	surgery.49599622		MSB-02169	Colon Sigmoid Resection	Sigmoid Colon	-281	Trace residual hemoperitoneum, dilation of the entire colon, Mid sigmoid colon mass	Yes	C49488
+surgery	surgery.49642242		MSB-04433	LEFT AXILLARY LYMPH NODE DISSECTION AND RESECTION OF LEFT CHEST WALL MASS	Axillary Lymph Node	1		Yes	C49488
+surgery	surgery.49674147		MSB-01597	Right Cervical Lymph Node Biopsy	Lymph Node	-47	Large palpable right supraclavicular lymph node	Yes	C49488
+surgery	surgery.49953738		MSB-06403	Wide Local Excision of Right Chest Wall	Chest Wall	-599		Yes	C49488
+surgery	surgery.49960856	None	MSB-02169	Exploratory Laparotomy, Total Abdominal Hysterectomy, Excision of Right ovarian mass, Bilateral oophorectomy	Pelvis	-281	2500 mL of old blood in the abdomen, right ovary was enlarged and necrotic, uterus had a small fundal fibroid	Yes	C49488
+surgery	surgery.49960889		MSB-02169	Abdominal wound debridement	Abdominal Cavity	-199	periumbilical wound with non-healing tunnel communicating with large abscess pocket	Yes	C49488
+surgery	surgery.50178136		MSB-07221	Hepatectomy	Liver	-202	METASTATIC COLORECTAL ADENOCARCINOMA	Yes	C49488
+surgery	surgery.50310272		MSB-04415	resection of a mass at the left medial thigh	Thigh	-104	Intramuscular myxoma.	Yes	C49488
+surgery	surgery.50566516		MSB-05676	T10 Decompressive Laminectomy and Partial Tumor Removal Surgery	Thoracic Spine	-100	Plasmacytoma	Yes	C49488
+surgery	surgery.50569530		MSB-07784	Partial resection of colon	Colon	-1678		Yes	C49488
+surgery	surgery.50715232		MSB-05354	cholecystectomy	Gallbladder	-309	melanoma	Yes	C49488
+surgery	surgery.50807408		MSB-06864	Lymph Node Biopsy	Lung	-69	Abnormal subcarinal lymph node, level 7. Frozen section positive for malignancy.	Yes	C49488
+surgery	surgery.50817028		MSB-07146	Kyphoplasty with biopsy at T9 & T10	Thoracic Spine	-25	Pathologic compression fracture secondary to multiple myeloma at thoracic 9 and thoracic 10.	Yes	C49488
+surgery	surgery.52911842		MSB-02901	Open biopsy of the right femur with prophylactic intramedullary nailing	Femur	-968	plasma cell neoplasm	Yes	C49488
+surgery	surgery.52923083		MSB-02988	Thoracic Spine Biopsy	Thoracic Spine	-784	Mass lesion involving the t6 vertebral body - findings indicate plasma cell neoplasm	Yes	C49488
+surgery	surgery.52923180		MSB-05702	Lumbar Puncture	Lumbar Spine	116	Clear colored spinal fluid; further testing indicated leptomeningeal involvement of the AML and blasts in the spinal fluid.	Yes	C49488
+surgery	surgery.53378446		MSB-07414	Laparoscopic diverting ostomy	Sigmoid Colon	-34		Yes	C49488
+surgery	surgery.53663933		MSB-07784	CT Guided RF ablation of liver	Liver	-1022		Yes	C49488
+surgery	surgery.53663937		MSB-07784	US guided needle liver biopsy	Liver	51		Yes	C49488
+surgery	surgery.53663961		MSB-07784	Removal of right subclavian porta catheter and placement of a single lumen power injectable subcutaneous port	Chest	-237		Yes	C49488
+surgery	surgery.53749984		MSB-09202	Abdominoperineal resection with permanent colostomy	Abdominal Cavity	-912	Invasive carcinoma	Yes	C49488
+surgery	surgery.53837486		MSB-01960	Extended Right Hemicolectomy	Right Colon	-748		Yes	C49488
+surgery	surgery.54029996		MSB-04006	Excision of skin lesion	Scalp	-2196	Melanoma	Yes	C49488
+surgery	surgery.54310924	negative margins	MSB-05460	Robotic-assisted right upper lobectomy and mediastinal lymph node dissection	Right Lung	-1838	adenocarcinoma	Yes	C49488
+surgery	surgery.54710484	Disease free	MSB-04143	Cytoreduction/HIPEC, Bilateral Oophorectomy	Ovary	70	Carcinoma in fallopian tubes, ovary, abd wall soft tissue, duodenum, omentum, peritoneum	Yes	C49488
+surgery	surgery.54808125		MSB-03453	Open Reduction and Internal Fixation (ORIF) of the left proximal humerus fracture and curettage and cementing of left proximal humerus		245	Plasma cell neoplasm	Yes	C49488
+surgery	surgery.55105256		MSB-08454	Right thoracotomy and right middle lobectomy and lymph node dissection.	Right Lung	-3721		Yes	C49488
+surgery	surgery.55135974		MSB-06256	Wide excision	Skin Of The Back	-651		Yes	C49488
+surgery	surgery.55574605		MSB-02829	Partial Left Thumb Amputation and SLNB	Hand	-1085		Yes	C49488
+surgery	surgery.55607285		MSB-03513	Right hepatectomy, right colectomy	Colon	-2881		Yes	C49488
+surgery	surgery.55611896		MSB-03513	Left VATS	Lung	-2217	METASTATIC DISEASE	Yes	C49488
+surgery	surgery.55764929		MSB-05447	Partial right hepatectomy	Liver	22	8.3 cm metastatic adenocarcinoma with negative margins	Yes	C49488
+surgery	surgery.56109793		MSB-03738	Subtotal Gastrectomy, lymphadenectomy, splenectomy, and omenectomy	Abdominal Region	39		Yes	C49488
+surgery	surgery.56508146	Grade 2	MSB-07991	Robotic LAR with temporary ileostomy	Colon	-397	residual disease, grade 2	Yes	C49488
+surgery	surgery.56509443		MSB-03321	Robotic right hemiciolectomy	Ascending Colon	-1483	Mesenteric: Widely free of invasive carcinoma Proximal:Widely free of invasive carcinoma Distal:Widely free of invasive carcinoma Perineural invasion:identified	Yes	C49488
+surgery	surgery.56513219		MSB-09994	Laparoscopic mesenteric mass biopsy - excision	Mesentery	734	Multiple myeloma involving soft tissue.	Yes	C49488
+surgery	surgery.56852564		MSB-03891	Prophylactic intramedullary nail fixation left femur;open biopsy of left femur	Femur	-69	Plasma cell neoplasm	Yes	C49488
+surgery	surgery.57593347		MSB-08049	Left frontal craniectomy for tumor resection; Mesh cranioplasty.	Brain	-1639	Plasmacytoma	Yes	C49488
+surgery	surgery.58319402		MSB-08583	total hip arthroplasty	Appendicular Skeleton	111	Right hip osteoarthritis Right femoral neck pending pathologic fracture; Right hip pending pathologic fracture with pre existing hip DJD	Yes	C49488
+surgery	surgery.58810883		MSB-00738	Cystoscopy, Bilateral Retrograde Pyleogram, Right Ureteral Balloon Dilation, Right Ureteroscopy, Bladder Biopsies with Fulgration, Right Ureteral Stent Placement	Bladder	229	Metastatic lobular breast carcinoma	No	C49487
+surgery	surgery.58866986		MSB-04143	Right Colectomy	Colon	-408	POORLY DIFFERENTIATED ADENOCARCINOMA INVADING    VISCERAL PERITONEUM WITH LYMPH NODE METASTASES	Yes	C49488
+surgery	surgery.58895356		MSB-01461	Excision of left ear	Ear	-357		Yes	C49488
+surgery	surgery.58909650		MSB-04620	CT needle biopsy LEFT Lung	Left Lung	-36	Non-small cell carcinoma, favor adenocarcinoma	Yes	C49488
+surgery	surgery.58954942		MSB-09765	Robotic assisted right hemicolectomy, cholecystectomy, lysis of internal effusions	Colon	-433		Yes	C49488
+surgery	surgery.58955186		MSB-05074	Resection of liver and periaortic nodal mass	Liver	534		Yes	C49488
+surgery	surgery.58967132		MSB-06824	Robotic left decortication mediastinal lymph node dissection, wedge resection of the lingual biopsy of the left lower lobe and wedge resection x 2 of lower lobe	Left Lung	-234		Yes	C49488
+surgery	surgery.59089439		MSB-09351	Hysterectomy	Ovary	-15		Yes	C49488
+surgery	surgery.59157708		MSB-07864	Left thoracoscopy with Upper lobectomy Mediastinal lymphadenectomy	Left Lung	-1063	T2N0	Yes	C49488
+surgery	surgery.59631085		MSB-08334	Open suprapubic prostatectomy for BPH	Prostate Gland	-1421		Yes	C49488
+surgery	surgery.59634383		MSB-07666	TURP	Prostate Gland	-142		No	C49487
+surgery	surgery.60140428		MSB-09876	robotic assisted laparoscopic radical prostatectomy with bilateral pelvis node dissection	Prostate Gland	-1979		Yes	C49488
+surgery	surgery.60165782		MSB-06267	Left total mastectomy & axillary dissection biopsy	Breast	85	Residual invasive ductal carcinoma after neoadjuvant therapy; lymph nodes positive for micrometastatic carcinoma.	Yes	C49488
+surgery	surgery.60205522		MSB-04859	Bilateral Mastectomy	Breast	-116		Yes	C49488
+surgery	surgery.60221013		MSB-09782	Bilateral mastectomy	Breast	-3488		Yes	C49488
+surgery	surgery.60850238		MSB-05614	Excision	Neck Skin	-1745		Yes	C49488
+surgery	surgery.60892900		MSB-08886	Right partial maxillectomy. 2.   Wide local excision of palate mucosa.	Head and Neck	-395		Yes	C49488
+surgery	surgery.61153137		MSB-08886	Partial nasopharyngectomy, right (resection of eustachian tube)	Head and Neck	-92		Yes	C49488
+surgery	surgery.61295192		MSB-00620	Hip & pelvic surgical excision	Hip	196	Fragments of bone and fibrous tissue w/ changes consistent w/ plasma cell neoplasm.	Yes	C49488
+surgery	surgery.62112277	not applicable	MSB-01561	Bone Marrow Biopsy and Aspirate	Bone Marrow	-205	plasma cell myeloma	No	C49487
+surgery	surgery.62121598		MSB-09566	Breast, left, 2:00, lumpectomy & lymph node-sentinel, left axillary, excision	Breast	202	invasive ductal carcinoma; metastatic ductal carcinoma involving 2 of 2 lymph nodes.	Yes	C49488
+surgery	surgery.62269712	Tumor bed measures 35X30X25 mm with few foci of invasive carcinoma overall tumor bed cellularity 5 %	MSB-08876	Right breast lumpectomy	Breast	-3079	Residual invasive ductal carcinoma (status post neoadjuvant chemotherapy), poorly differentiated, Nottingham score 9/9 (tubule formation 3, nuclear pleomorphism 3, mitotic rate 3)	Yes	C49488
+surgery	surgery.62471442	Residual disease in uterus, involving right fallopian tube and serosa, omentum, peritoneal biopsies	MSB-08778	Total hysterectomy. bilateral salpingo-oophorectomy, omentectomy, peritoneal biopsies	Uterus	8	High-grade serous carcinoma	Yes	C49488
+surgery	surgery.62644642		MSB-03321	DIAGNOSTIC LAPAROSCOPY Laparotomy, Bilateral Salpingo - Oophorectomy		-1030	Metastatic adenocarcinoma	Yes	C49488
+surgery	surgery.62644648		MSB-03321	Diagnostic laparoscopy, intraoperative ultrasound, hepatic resection segment 6/7 ( posterior sectorectomy), omental and falciform flap	Liver	-855	Metastatic adenocarcinoma (2.3 cm) with marked necrosis	No	C49487
+surgery	surgery.62723975	Liver (right lobe): Scar with mucinous debris, please see comment	MSB-08600	Liver Wedge Resection	Liver	211		Yes	C49488
+surgery	surgery.62983996	no gross residual disease	MSB-07579	Robotic-assisted TLH-BSO OM	Abdominal Cavity	0	high-grade serous carcinoma, bilateral ovaries, CRS not reported, no residual disease in the omentum	Yes	C49488
+surgery	surgery.63039791		MSB-09060	Right Mastectomy with reconstruction with tissue expanders and R axillary lymph node biopsy	Breast	-3649	T2NO Ductal carcinoma with clear margins	Yes	C49488
+surgery	surgery.63191331		MSB-09060	Exchange from tissue expanders to permeant implants	Breast	-3511	NA	No	C49487
+surgery	surgery.63557526		MSB-03321	Exploratory laparotomy, posterior exenteration, completion colectomy, mobilization of splenic flexure, omentectomy, right upper quadrant peritonectomy, HIPEC , end ileostomy	Abdominal Region	-316	Moderately differentiated adenocarcinoma.	Yes	C49488
+surgery	surgery.63557544		MSB-03321	Ultrasound-guided biopsy of right anterior abdominal wall mass	Abdominal Region	-159	Metastatic adenocarcinoma	Yes	C49488
+surgery	surgery.63691115		MSB-05870	Amputation of 4th left toe	Toes (Phalanges)	-1		Yes	C49488
+surgery	surgery.63698119		MSB-06510	Bronchoscopy	Lung	-282	Final Diagnosis: 1.Lung, right upper lobe, transbronchial biopsy:SMALL CELL CARCINOMA. 2.Lung, right lower lobe, transbronchial biopsy:Benign bronchial and lung tissue with chronic inflammation.	No	C49487
+surgery	surgery.63938944		MSB-06077	Biopsy of the Peritoneum and Omentum	Peritoneum	195	Consistent with metastatic carcinoma of the patient's known esophageal primary	No	C49487
+surgery	surgery.64698692		MSB-08954	VATS wedge resection	Right Lung	-96		Yes	C49488
+surgery	surgery.65427369		MSB-05502	Robotic Assisted  Diagnostic Laparoscopy with interval debulking, peritoneal biopsies, repair of uterine perforation, bilateral salpoingo-oophorectomy	Ovary	-394	The largest extrapelvic focus in the specimens submitted is 1 cm (right abdominal wall). However, the operative findings of a largely involved diaphragm is noted. The tumor is staged as at least FIGO	Yes	C49488
+surgery	surgery.65585122		MSB-06471	Exploratory laparotomy with total gastrectomy	Stomach	-181	Residual malignancy along the gastric cardia; Laparotomy - significant tumor burden involving stomach splenic hilum & distal pancreas. No evidence of carcinomatosis; hiatal hernia w/ proximal tumor.	Yes	C49488
+surgery	surgery.65589742	None	MSB-05246	EXPLORATORY LAPAROTOMY TUMOR DEBULKING	Abdominal Region	-197	Findings: Diffuse high volume peritoneal carcinomatosis involving her peritoneal surfaces.	Yes	C49488
+surgery	surgery.65633788		MSB-00433	Robotic assisted laparoscopic interval debulking surgery with modified radical hysterectomy, bilateral salpingo-oophorectomy, infra-gastric omentectomy, tumor ablation cystoscopy	Pelvis	-28		Yes	C49488
+surgery	surgery.65686777	pT3N2a	MSB-04228	Right mastectomy with right axillary lymph node dissection	Breast	-105	5 foci randing from 0.7 cm to 5.5 cm of invasive ductal carcinoma, grade 2 of 3; DCIS; lymphovascular invasion present; margins negative; 9/24 lymph nodes positive	Yes	C49488
+surgery	surgery.65715264		MSB-05246	CT guided biopsy of omental mass	Abdominal Region	-326	Final Diagnosis: Omental mass, CT directed biopsy, smears and sections: METASTATIC POORLY DIFFERENTIATED ADENOCARCINOMA; FAVOR GYNECOLOGIC/OVARIAN ORIGIN.	No	C49487
+surgery	surgery.65715311		MSB-05246	IR Thoracentesis with Ultrasound Guidance	Pleural Cavity	-40	Pleural Fluid, Left: Positive for malignant cells. Metastatic adenocarcinoma consistent with patient's history.	No	C49487
+surgery	surgery.65967655		MSB-00858	Biopsy	Breast	-1652	invasive mammary carcinoma	No	C49487
+surgery	surgery.65970733		MSB-03554	Exploratory laparotomy, right hemicolectomy with primary ileocolic anastomosis, resection greater omentum nodules, TAP block by surgeon, placement 19 French Blake drain, abdominal washout and closure	Abdominal Cavity	-101		Yes	C49488
+surgery	surgery.65977504	periaortic lymph nodes noted as well as 2.5 cm mass at the vaginal cuff concerning for metastatic i	MSB-00174	Total abdominal hysterectomy, Bilateral salpingo-ooporectomy with pelvic mass resection, Pelvic and Periaortic lymph node debulking, Total Omentectomy	Pelvis	-643	Carcinoma of the oviduct (Fallopian tube)  histologic type - serous  histologic grade - high	Yes	C49488
+surgery	surgery.66016624		MSB-00063	Laparoscopic robot-assisted radical prostatectomy with bilateral pelvic lymph node dissection	Prostate Gland	-1727		Yes	C49488
+surgery	surgery.66403764		MSB-01829	Bilateral partial simple vulvectomy	Vulva	-82		Yes	C49488
+surgery	surgery.66409702		MSB-07727	craniotomy and cerebellar tumor resection	Brain	-56		Yes	C49488
+surgery	surgery.66499252		MSB-01056	Mesenteric Mass Excision	Mesentery	368		No	C49487
+surgery	surgery.66508133	Complete resection	MSB-05428	Lumpectomy	Breast	-586	T1c Nx invasive ductal carcinoma	Yes	C49488
+surgery	surgery.66593970	Margins negative	MSB-01687	Mastectomy	Breast	-238	pT3N1a	Yes	C49488
+surgery	surgery.66601871	unk	MSB-08214	lumpectomy	Breast	-4005	unk	Yes	C49488
+surgery	surgery.66602794	Complete resection	MSB-05428	Axillary lymph node dissection	Lymph Node	-571	27 lymph nodes removed 12 with metastatic carcinoma (9 macro 3 isolated tumor)	Yes	C49488
+surgery	surgery.66825148		MSB-09466	wedge resection	Left Lung	-250	invasive squamous cell carcinoma	Yes	C49488
+surgery	surgery.67106011		MSB-05187	diagnostic lap converted to exploratory laparotomy mobilization of rectum and sigmoid, primary repair of colotomy, flexible sigmoidoscopy, removal of pelvic tumor debulking of cancer	Abdominal Cavity	127		Yes	C49488
+surgery	surgery.67107151		MSB-01896	bilateral simple mastectomy and left targeted axillary dissection	Breast	-842		Yes	C49488
+surgery	surgery.67329424		MSB-09431	Left atrial appendage occlusion	Pelvis	-679		Yes	C49488
+surgery	surgery.67854306		MSB-08626	Rt. Breast Lumpectomy with Sentinel Node Biopsy & Oncoplastic Closure	Breast	-951	Invasive ductal carcinoma; 1/5 lymph nodes demonstrates metastatic carcinoma.	Yes	C49488
+surgery	surgery.68285153		MSB-07403	T8 laminectomy, resection of radical subtotal resection of tumor, depression of spinal cord, microdissection and spinal cord monitoring	Thoracic Spine	-657	Plasma cell neoplasm	Yes	C49488
+surgery	surgery.68935891		MSB-08215	Anus, rectosigmoid colon,and posterior vagina, abdominoperineal resection with posterior vaginectomy	Anus	-915		Yes	C49488
+surgery	surgery.70106842		MSB-05858	Bilateral simple mastectomies with sentinel lymph node biopsy and immediate reconstruction	Breast	-1538		Yes	C49488
+surgery	surgery.70297064		MSB-04099	DIAGNOSTIC LAPAROSCOPY WITH RESECTION OF OMENTAL TUMOR	Omentum	2	"Omentum, ""omental tumor"", resection: Involved by adenocarcinoma, two foci identified grossly, measuring 7.4 cm and 2.9 cm.   CDX2 is positive in the tumor, consistent with a colorectal origin."	Yes	C49488
+surgery	surgery.70459782	mets	MSB-05038	DIAGNOSTIC LAPAROSCOPY CONVERTED TO OPEN, PERITONEAL BIOPSY, BILATERAL OOPHORECTOMY, SIGMOIDECOMY, RESECTION OF PELVIC TUMOR	Peritoneal Cavity	-705	metastatic adenocarcinoma	Yes	C49488
+surgery	surgery.70629493		MSB-00511	CT guided biopsy	Mesentery	-592	Adenocarcinoma	No	C49487
+surgery	surgery.70790192	consistent with colorectal primary	MSB-05038	VAGINAL BIOPSIES	Vagina	-25	Adenocarcinoma	No	C49487
+surgery	surgery.70808941		MSB-01460	Colon, sigmoid mass, biopsy	Sigmoid Colon	-189	Adenocarcinoma, moderately differentiated.	No	C49487
+surgery	surgery.70809755		MSB-05870	Magseed-guided resection of L inguinal lymph node	Inguinal Lymph Node	-1		No	C49487
+surgery	surgery.70828449		MSB-03897	Bilateral mastectomy with right axillary dissection	Breast	-61		Yes	C49488
+surgery	surgery.71681073	complete pathologic response	MSB-07965	Right Mastectomy	Breast	145	complete pathologic response	Yes	C49488
+surgery	surgery.71934137		MSB-00708	Robotic assisted bilateral salpingo-oophorectomy, omentectomy, debulking of cancer, cystoscopy	Pelvis	-230		Yes	C49488
+surgery	surgery.72005083		MSB-00504	prostate removal	Prostate Gland	-2046		Yes	C49488
+surgery	surgery.72038797		MSB-00737	Palliative right simple mastectomy	Breast	-317		Yes	C49488
+surgery	surgery.72226297		MSB-06371	biopsy	Ascending Colon	-1635	see attached	No	C49487
+surgery	surgery.72278983		MSB-06371	right hemicolectomy	Right Colon	-1597	see attached	Yes	C49488
+surgery	surgery.72278986		MSB-06371	salpingo-oophorectomy	Ovary	-1002	see attached	Yes	C49488
+surgery	surgery.72278989		MSB-06371	Diagnostic laparoscopy, peritoneal biopsy greater omentectomy	Omentum	-599	see attached	No	C49487
+surgery	surgery.72278994		MSB-06371	Diagnostic laparoscopy, peritoneal biopsy greater omentectomy	Omentum	-382	see attached	No	C49487
+surgery	surgery.73626006	Small focus	MSB-08600	Low Anterior Resection	Rectum	274		Yes	C49488
+surgery	surgery.74054928		MSB-02208	Laparoscopic ultrasound staging of liver; laparoscopic partial left hepatic lobectomy, segment 2	Left Lobe of the Liver	-168	No evidence of carcinomatosis; liver ultrasound staging demonstrating putative mass segment 2 liver. No additional metastases seen.	Yes	C49488
+surgery	surgery.74392249		MSB-07121	right breast biopsy	Breast	-1166		Yes	C49488
+surgery	surgery.74392824		MSB-07121	gamma knife radiosurgery	Brain	-986		Yes	C49488
+surgery	surgery.76235558		MSB-06693	Bone Marrow Biopsy	Iliac Crest	-467	Plasma Cell Myeloma	No	C49487
+surgery	surgery.76520307	None	MSB-00552	Breast Mastectomy Prophylactic	Breast	-312	L breast mastectomy: - sclerosing adenosis - Skin with seborrheic keratoses. - Calcifications present in sclerosing adenosis and breast stroma.	Yes	C49488
+surgery	surgery.76523666		MSB-08925	TAH,BSO, bilateral ureterlysis, omentectomy, removal of pelvic mass, removal of rectosigmoid nodule, bilateral pelvic and periaortic lymphade	Abdominal Cavity	0		Yes	C49488
+surgery	surgery.76785200		MSB-05815	Left Localized Segmental Mastectomy	Breast	147	Secondary Breast Cancer Neuroendocrine Carcinoma ER- PR- Her2-	Yes	C49488
+surgery	surgery.76804556		MSB-00552	Breast Mastectomy Therapeutic	Breast	-251	R breast mastectomy: Residual invasive ductal carcinoma, 17 mm greatest dimension. - Residual DCIS, grade 3 out of 3. - Skin with aggregates of dermal macrophages	Yes	C49488
+surgery	surgery.76804601	None	MSB-00552	Axillary Lymph Node Biopsy Right	Breast	-251	R axillary lymph node Two lymph nodes, neg for carcinoma.  Evidence of previous tumor in 1 lymph node. R axillary suspicious lymph node x2: One lymph node, neg for carcinoma.  Evidence of prev tumor	Yes	C49488
+surgery	surgery.76968621		MSB-08925	Heated Intraperitoneal Chemotherapy	Abdominal Cavity	0		Yes	C49488
+surgery	surgery.76998040	None	MSB-06093	right lateral hepatic segmentectomy segments 6&7	Right Lobe of the Liver	-1693	melanoma metastatic to liver	Yes	C49488
+surgery	surgery.79731830	Right colon	MSB-08642	ERAS) ROBOTIC ILEOCOLECTOMY, PERITONEAL BIOPSY, LIVER BIOPSY	Ileum	131		Yes	C49488
+surgery	surgery.81769371		MSB-08899	Wide excision melanoma upper back and axilla, upper lobe wedge	Lung	-37	METASTATIC MELANOMA- lung, nodular melanoma -back and axilla	Yes	C49488
+surgery	surgery.81925187		MSB-04445	Total hysterectomy and bilateral salpingo-oophorectomy;  Omentectomy;  Peritoneal biopsies	Abdominal Region	-561		Yes	C49488
+surgery	surgery.82196251		MSB-06141	Omentectomy;  Peritoneal biopsies;  Uterus, cervix,  bilateral fallopian tubes and bilateral ovaries	Abdominal Region	-321		Yes	C49488
+surgery	surgery.82774323		MSB-07991	CT Guided liver ablation	Liver	398	Percutaneous microwave ablation of a 3.7 x 3.3 x 4.0 cm lesion centered within segment 5. Two microwave ablation probes were advanced into the superior and inferior aspects of the lesion	Yes	C49488
+surgery	surgery.82775128		MSB-03815	Total hysterectomy and bilateral salpingo-oophorectomy	Abdominal Region	-50		Yes	C49488
+surgery	surgery.82805294		MSB-03408	resection of extradural    anterior skull base lesion	Nasopharynx	167		Yes	C49488
+surgery	surgery.82901560		MSB-05092	NECK DISSECTION	Head and Neck	-276	METASTATIC MALIGNANT MELANOMA, 6.5 CM, WITH EXTRANODAL EXTENSION	Yes	C49488
+surgery	surgery.83262964		MSB-08183	BDOMINAL RETROPERITONEAL PELVIC AND PERIAORTIC LYMPH NODE DISSECTION	Abdominal Cavity	-809		Yes	C49488
+surgery	surgery.83465205	no residual disease in lung	MSB-08508	Right Middle Lobectomy and medialstinal Lymph node dissection	Lung	-507	Lung nodule positive for non-small cell lung cancer	Yes	C49488
+surgery	surgery.83955368	Positive margins Posterior left side multi focal >3 mm	MSB-03756	Radical Prostatectomy	Prostate Gland	-386	Posterior left side multi focal, >3 mm positive margin,1 peri-prostetic Lymph Node Positive, Lymphovascular invasion	Yes	C49488
+surgery	surgery.84598901		MSB-00858	LEFT BREAST MASTECTOMY WITH LEFT AXILLARY LYMPH NODE DISSECTION	Breast	-1460	Invasive mammary       carcinoma and ductal carcinoma in situ	Yes	C49488
+surgery	surgery.84598906		MSB-00858	liver biopsy	Liver	-235	-Metastatic carcinoma; consistent with patient's known breast primary	No	C49487
+surgery	surgery.84598908		MSB-00858	liver biopsy	Liver	-196	Metastatic carcinoma consistent with patient's known breast primary	No	C49487
+surgery	surgery.84598912		MSB-00858	pleura biopsy	Lung	76	Metastatic carcinoma of breast origin.	No	C49487
+surgery	surgery.85067532	YES	MSB-04623	Bilateral mastectomy	Breast	49	Probable or definite response to presurgical therapy in the invasive carcinoma	Yes	C49488
+surgery	surgery.85123550		MSB-07991	CT guided liver ablation	Liver	587	Percutaneous microwave ablation of the area of residual disease along the previous ablation margin located at the junction of segment 5/8 and segment 4.	Yes	C49488
+surgery	surgery.85132770		MSB-04163	Gamma Knife Surgery	Brain	-267		Yes	C49488
+surgery	surgery.85220972		MSB-01212	Prostate chips and bladder tumor-TURP	Prostate Gland	-588	Prostatic adenocarcinoma, gleason score 9	Yes	C49488
+surgery	surgery.85302412		MSB-06204	LUMPECTOMY RIGHT BREAST	Breast	-8299		Yes	C49488
+surgery	surgery.85344542		MSB-01705	Paracentesis	Peritoneal Cavity	-144	Negative for malignant cells	No	C49487
+surgery	surgery.85708350		MSB-05120	Esophagogastrectomy	Esophagus	-78		Yes	C49488
+surgery	surgery.85710538	None	MSB-02667	Left partial mastectomy	Breast	77	pathologic complete response	Yes	C49488
+surgery	surgery.85755984		MSB-01705	Exploratory laparotomy, bilateral salpingo-oophorectomy, omentectomy, indicated appendectomy for debulking of ovarian cancer	Abdominal Cavity	-130	High grade serous carcinoma	Yes	C49488
+surgery	surgery.85756593		MSB-02438	surgical resection via robotic RU Lobectomy w/ mediastinal LN dissection	Right Lung	-241		Yes	C49488
+surgery	surgery.86096287		MSB-08800	Robotic assisted hysterectomy, bilateral salpingo-oophorectomy, omentectomy, debulking of cancer, cystoscopy	Abdominal Cavity	-324		Yes	C49488
+surgery	surgery.86241980		MSB-02745	Portal vein embolization	Liver	267		Yes	C49488
+surgery	surgery.86251890	Significant residual disease	MSB-04882	TAH/BSO, omentectomy, splenectomy, debulking	Peritoneal Cavity	-146		Yes	C49488
+surgery	surgery.86298615		MSB-09598	EBUS guided FNA of R4 and R10 lymph nodes and RUL	Upper Lobe of the Right Lung	-405	R4, R10 and RUL BAL were positive for lung adenocarcinoma	No	C49487
+surgery	surgery.86352542	debulking - residual not clearly stated in note	MSB-09516	Left Craniotomy and resection	Brain	-303	tumor	Yes	C49488
+surgery	surgery.86377900		MSB-02920	LOBECTOMY	Lower Lobe of the Left Lung	-2308	Invasive adenocarcinoma (1.0 cm), solid pattern predominant, with extension through pleura.	Yes	C49488
+surgery	surgery.86498674	negative margins, no residual tumor	MSB-00374	right hemicolectomy	Abdominal Cavity	16	Mucinous adenocarcinoma of the right colon, moderately differentiated, measuring approximately 11 cm in greatest dimension. Tumor invades into pericolic adipose tissue.	Yes	C49488
+surgery	surgery.86827295		MSB-03569	Total abdominal hysterectomy, bilateral salpingo0oophorectomy, omentectomy appendectomy, tumor debulking	Abdominal Cavity	-309	high grade serous carcinoma	Yes	C49488
+surgery	surgery.86933956		MSB-06798	Tumor debulking with appendectomy, peritonectomy, omentectomy, total hysterectomy, BSO	Abdominal Region	-769	Posterior cul-de-sac peritoneum, left and right pelvic peritoneum, right upper quadrant retroperitoneal tissue, and omentum involved by high-grade serous carcinoma	Yes	C49488
+surgery	surgery.86946177		MSB-06839	Left Lumpectomy with sentinel node sampling	Breast	-5394		Yes	C49488
+surgery	surgery.87350287	no residual disease in brain	MSB-01572	craniotomy	Temporal Lobe	-74	MELANOMA	Yes	C49488
+surgery	surgery.87487870		MSB-00580	CT needle biopsy of Lumbar Spine L3 Lesion	Lumbar Spine	-22	Plasma cell neoplasm	Yes	C49488
+surgery	surgery.87488407	none remaining in lung	MSB-00260	Right Thoracotomy with middle and lower lobectomy	Right Lung	-471	invasive carcinoma	Yes	C49488
+surgery	surgery.87496394		MSB-02805	LOBECTOMY	Lower Lobe of the Right Lung	-1541	Invasive adenocarcinoma, acinar type	Yes	C49488
+surgery	surgery.87509680		MSB-01090	Exploratory laparotomy, bilaterial salpingo-oophorectomy, resection of abdominal wall mass resection and hysterectomy.	Abdominal Cavity	94		Yes	C49488
+surgery	surgery.87683203		MSB-02350	Left core needle biopsy of lung	Left Lung	-135	Plasma cell neoplasm	Yes	C49488
+surgery	surgery.87692024		MSB-04807	Bilateral mastectomy	Breast	-283		Yes	C49488
+surgery	surgery.87979106	Residual invasive adenocarcinoma with near complete treatment effect, involving perirectal adipose.	MSB-09054	LOW ANTERIOR RESECTION	Rectum	-958		Yes	C49488
+surgery	surgery.88087932		MSB-01792	Left craniotomy	Brain	-96		Yes	C49488
+surgery	surgery.88263030	3/24 lymph pos	MSB-05250	(ERAS) ROBOTIC EXTENDED ILEOCOLECTOMY WITH ILEOSTOMY CREATION, LYSIS OF ADHESIONS, BILATERAL TAP BLOCKS	Ileum	-413		No	C49487
+surgery	surgery.88264667		MSB-07823	Resection of abdominal wall tumor, creation of loop ileostomy, gastrostomy tube placement, resection of small bowel mesentery nodules	Intestine	-397		Yes	C49488
+surgery	surgery.88265970		MSB-08707	Transurethral Resection of the Prostate and 12 core biopsy	Prostate Gland	-319		Yes	C49488
+surgery	surgery.88268293		MSB-04807	bilateral sentinel lymph node biopsies	Breast	-270		Yes	C49488
+surgery	surgery.88351271		MSB-01460	LYSIS ADHESIONS, WEDGE RESECTION LIVER X11, ABLATION LESION LIVER, ULTRASOUND LIVER, CHOLECYSTECTOMY, RESECTION LOW ANTERIOR WITH ANASTOMOSIS	Liver	96	Metastatic carcinoma from colonic primary	Yes	C49488
+surgery	surgery.88373905		MSB-06693	Bone Marrow Biopsy	Iliac Crest	-366	Insufficient number of cells consistent with leukocytic blasts warrant further anaylsis	No	C49487
+surgery	surgery.88373936		MSB-06693	Bone Marrow Biopsy	Iliac Crest	-239	Normocellular marrow with trilineage hematopoiesis and less than 1% polytypic plasma cells	No	C49487
+surgery	surgery.88378259		MSB-02721	Lobectomy, exact date unknown	Lower Lobe of the Left Lung	-16431		Yes	C49488
+surgery	surgery.88381468		MSB-08747	LOBECTOMY	Lower Lobe of the Left Lung	-925	LYMPH NODE POSITIVE	No	C49487
+surgery	surgery.88411358		MSB-01829	Robotic assisted bilateral salpingo-oophorectomy, omentectomy, debulking, cystoscp[y	Abdominal Region	-358		Yes	C49488
+surgery	surgery.88757121		MSB-06324	Transhiatal esophagectomy, feeding jejunostomy placement splenectomy	Esophagus	-651		Yes	C49488
+surgery	surgery.88761520		MSB-06077	Biopsy of the peritoneum and Omentum	Omentum	195	Consistent with metastatic carcinoma of the patient's esophageal primary	No	C49487
+surgery	surgery.88838969		MSB-08160	CT Biopsy Lung/Mediastinum	Right Lung	-2435	PARENCHYMAL SCARRING WITH WELL DIFFERENTIATED PULMONARY   ADENOCARCINOMA PRESPARENCHYMAL SCARRING WITH WELL DIFFERENTIATED PULMONARY ADENOCARCINOMA PRESENT	No	C49487
+surgery	surgery.88873269		MSB-01193	Exploratory Laparotomy with bilateral salpingectomy and oophorectomy and cystoscopy with possible mass removal	Pelvis	-1695		Yes	C49488
+surgery	surgery.88874264		MSB-00651	Thoracoscopy with left upper lobectomy and lymph node sampling and flexible bronchoscopy	Upper Lobe of the Left Lung	-666		Yes	C49488
+surgery	surgery.88875414		MSB-06324	Esophagoscopy Flexible with Dilation, left neck exploration	Esophagus	-622		No	C49487
+surgery	surgery.88875443		MSB-06324	Esophagoscopy flexible with dilation, left neck wound exploration	Esophagus	-618		No	C49487
+surgery	surgery.88942237		MSB-01554	: Robotic left upper lobe lung resection and mediastinal lymph node dissection	Upper Lobe of the Left Lung	-412		Yes	C49488
+surgery	surgery.88997305	extensive residual cancer and no evident tumor regression	MSB-07264	Left hemicolectomy	Colon	-236		Yes	C49488
+surgery	surgery.89023626		MSB-01193	ABDOMINAL TUMOR DEBULKING, LYSIS OF ADHESIONS, OPEN RIGHT URETERAL REIMPLANT	Pelvis	-457		Yes	C49488
+surgery	surgery.89036769		MSB-06729	Hysterectomy, bilateral salpingo-oophorectomy, omentectomy, peritoneal tumor debulking	Uterus	-116	High grade serous carcinoma involving uterine serosa, bilateral fallopian tubes and left ovary  FIGO stage IIIC	Yes	C49488
+surgery	surgery.89051177	metastasis to lymph nodes	MSB-02393	Left mastectomy	Breast	-529		Yes	C49488
+surgery	surgery.89284702		MSB-08007	robotic left hepatectomy	Liver	44		Yes	C49488
+surgery	surgery.89292058		MSB-08604	left craniotomy with resection of tumor along left lateral orbit and anterior clinoid	Brain	-176	metastatic prostate cancer	Yes	C49488
+surgery	surgery.89604555		MSB-08046	Core biopsy	Omentum	-88	High grade serous carcinoma	No	C49487
+surgery	surgery.89719808		MSB-06265	Total hysterectomy and bilateral salpingo-oophorectomy;  Omentectomy;  Peritoneal biopsies;  Peritoneal washing	Abdominal Cavity	-1140		Yes	C49488
+surgery	surgery.91323315		MSB-08160	ROBOTIC (RATS) WEDGE RESECTION OF LUNG, Surgical thoracoscopy with segmentectomy of lung	Right Lung	-2084	The apical/anterior segments involved with tumor were completely removed non-anatomically. Closest margins were negative by frozen section.	Yes	C49488
+surgery	surgery.91349292		MSB-06276	HEMICOLECTOMY	Hepatic Flexure	-623	pT3N1bMa	Yes	C49488
+surgery	surgery.91356758		MSB-09646	LAPAROSCOPIC ESOPHAGOGASTRECTOMY	Esophagus	-688	INVASIVE  ADENOCARCINOMA	Yes	C49488
+surgery	surgery.91419223		MSB-08046	Debulking surgery	Uterus	-67	Metastatic high-grade serous carcinoma	Yes	C49488
+surgery	surgery.91643046		MSB-09598	Lung, RUL, endobronchial biopsy	Upper Lobe of the Right Lung	-405	Benign bronchial wall, with chronic inflammation	No	C49487
+surgery	surgery.91643049		MSB-09598	Liver, right lobe, core biopsy	Right Lobe of the Liver	199	Metastatic pulmonary adenocarcinoma, poorly differentiated	No	C49487
+surgery	surgery.92678387		MSB-04519	RESECTION ARM MASS	Forearm	85	The tumor was removed.  The overall size of the specimen was approximately 4 x 6 cm.	Yes	C49488
+surgery	surgery.92692709		MSB-04119	bowel resection	Small Intestine	-866		Yes	C49488
+surgery	surgery.92764851		MSB-00443	Wide local excision	Skin of the Forearm	-45		Yes	C49488
+surgery	surgery.93271407		MSB-04806	Esophagogastrectomy	Gastroesophageal Junction	-419	Tumor Site  Distal esophagus (low thoracic esophagus)  Esophagogastric junction (EGJ)  Proximal stomach / cardia	Yes	C49488
+surgery	surgery.93281107		MSB-07515	Appendectomy,omentectomy, bilateral salpingo-oophorectomy, hysterectomy, peritoneal tumor debulking	Ovary	-98		Yes	C49488
+surgery	surgery.93286148		MSB-07121	Gamma Knife radiosurgery	Brain	-538		Yes	C49488
+surgery	surgery.93286150		MSB-07121	Gamma Knife Radiosurgery	Brain	-522		Yes	C49488
+surgery	surgery.93286173		MSB-07121	Gamma Knife Radiotherapy	Brain	143		Yes	C49488
+surgery	surgery.93286175		MSB-07121	Right craniotomy with resection	Brain	-1016		Yes	C49488
+surgery	surgery.93286847		MSB-04163	Gamma Knife Radiosurgery	Brain	-265		Yes	C49488
+surgery	surgery.93286859		MSB-04163	Left Frontal Craniotomy & Tumor Resection	Brain	-299		Yes	C49488
+surgery	surgery.93291431		MSB-05993	Excision	Skin Of The Back	-199		Yes	C49488
+surgery	surgery.93301874		MSB-06070	Total hysterectomy, salpingo-oophorectomy	Uterus	-99		Yes	C49488
+surgery	surgery.93351027		MSB-05614	Wide excision with sentinel node biopsy	Neck Skin	-1725		Yes	C49488
+surgery	surgery.93351034		MSB-05614	Robotic wedge resection	Right Lung	-384		Yes	C49488
+surgery	surgery.93353811		MSB-07699	ROBOTIC ASCENDING COLECTOMY	Ascending Colon	-1386	COLON (ASCENDING): INVASIVE ADENOCARCINOMA	Yes	C49488
+surgery	surgery.93355112		MSB-06256	Axillary lymphadenectomy	Axillary Lymph Node	-122		Yes	C49488
+surgery	surgery.93693461		MSB-03663	BILATERAL MASTECTOMIES	Breast	-5998		Yes	C49488
+surgery	surgery.93715317		MSB-02829	Wide local excision of left anterior forearm in transit metastasis	Forearm	-455		Yes	C49488
+surgery	surgery.94012429		MSB-05993	Re-excision	Back	-179		Yes	C49488
+surgery	surgery.94012828		MSB-06403	Split-Thickness Skin Graft	Chest Wall	-567		Yes	C49488
+surgery	surgery.94012834		MSB-06403	Back Lesion Excision with Lymphadenectomy	Back	-274		Yes	C49488
+surgery	surgery.94012837		MSB-06403	Scalp Lesion Excision	Scalp	-117		Yes	C49488
+surgery	surgery.94012839		MSB-06403	Wide Excision of Scalp Lesion with Skin Graft	Scalp	86		Yes	C49488
+surgery	surgery.94012843		MSB-06403	Gamma Knife Radiosurgery	Brain	156		Yes	C49488
+surgery	surgery.94040572		MSB-02829	Wide excision of in-transit metastasis	Skin of the Forearm	-262		Yes	C49488
+surgery	surgery.94072147		MSB-06403	Excision	Chest Wall	-651		Yes	C49488
+surgery	surgery.94182799		MSB-01771	1. Robotic low anterior resection with coloproctostomy 2. Laparoscopic complete mobilization of the splenic flexure 3. Flexible sigmoidoscopy 4. Bilateral TAP blocks	Sigmoid Colon	528	Sigmoid colon mass. Dense adhesions in the pelvis.	Yes	C49488
+surgery	surgery.94232387		MSB-04006	Wide excision of skin lesion with skin graft	Scalp	-2168		Yes	C49488
+surgery	surgery.94237196		MSB-01461	Wide excision of L. superior ear melanoma	Ear	-334		Yes	C49488
+surgery	surgery.94237211		MSB-01461	wide excision of L. superior ear melanoma	Ear	-298		Yes	C49488
+surgery	surgery.95322696	No evidence of malignancy	MSB-07965	Total Abdominal Hysterectomy with Bilateral Salpingo-Oophorectomy	Abdominal Cavity	175	No evidence of malignancy	Yes	C49488
+surgery	surgery.95605880		MSB-09737	Laparoscopic bilateral salpingo-oophorectomies	Ovary	202	Found ovary/fallopian tube mass during colon resection. Primary tumor, 1.5cm grade 2, and 5 out of 24 lymph nodes positive. No treatment effect.	Yes	C49488
+surgery	surgery.95605886	Negative margins	MSB-09737	Right hepatic lobectomy	Liver	248	Multifocal metastatic colorectal adenocarcinoma	Yes	C49488
