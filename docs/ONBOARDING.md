@@ -16,7 +16,7 @@ cp .env.example .env
 
 Copy `.env.example` only for a new setup. Set the required passwords, such as `GC_DB_PASSWORD_QA`. `.env` loads automatically; shell variables take precedence. Never commit credentials.
 
-Check [environment configuration](../Config/environments.yaml) for URLs and connections. GC/C3DC use Memgraph; ICDC/Bento use Neo4j; CTDC/INS/PSDC use TSV releases with SQL. Obtain the matching release before testing. PSDC reads approved files from `<STUDY>/YYYY-MM-DD/`, not ZIPs automatically.
+Check [environment configuration](../Config/environments.yaml) for URLs and connections. GC/C3DC use Memgraph; ICDC/Bento use Neo4j; CTDC/INS/PSDC use TSV releases with SQL. Obtain the matching release before testing. PSDC automatically extracts missing files from `InputFiles/PSDC/<STUDY>.zip` into the matching `<STUDY>/` folder, preserving filenames and nested folders. Existing files are reused; dated folders are not required. Superseded subfolders and the older PLCO participant export are excluded from comparisons when the final export is present. To replace existing extracted data with an updated ZIP, remove the old study folder before running.
 
 ## 2. Make your first run
 

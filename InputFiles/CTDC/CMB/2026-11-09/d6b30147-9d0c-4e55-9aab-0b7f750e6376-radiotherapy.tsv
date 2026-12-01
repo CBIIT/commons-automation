@@ -1,0 +1,505 @@
+type	radiological_procedure_record_id	best_response_to_radiotherapy	best_response_to_radiotherapy_concept_code	participant.participant_id	radiation_administered_units	radiation_dose	radiation_extent	radiation_extent_concept_code	radiation_frequency	radiological_procedure	radiological_procedure_anatomical_location	radiotherapy_end_date	radiotherapy_start_date	response_system_property	response_system_version	total_radiation_administered_units	total_radiation_dose	total_radiation_dose_units
+radiotherapy	radiotherapy.15208489			MSB-09794			Radiation, NOS	C15313		LOW DOSE RADIATION	Lung	-388	-483					
+radiotherapy	radiotherapy.15392734	Partial Response	C18058	MSB-01499		66	Limited Radiation	C54225	Daily	HIGH DOSE RADIATION	Left Lung	-715	-776					
+radiotherapy	radiotherapy.15572359			MSB-02381			Radiation, NOS	C15313		LOW DOSE RADIATION	Pelvis	-539	-574					
+radiotherapy	radiotherapy.15579819	Unknown	C17998	MSB-09019		35	Radiation, NOS	C15313		SBRT	Liver	-54	-64					
+radiotherapy	radiotherapy.15999640	Stable Disease	C18213	MSB-09027		60	Extensive Radiation	C16230		LOW DOSE RADIATION	Left Lung	-762	-807					
+radiotherapy	radiotherapy.16995252			MSB-09977			Limited Radiation	C54225		HIGH DOSE RADIATION		-315	-336					
+radiotherapy	radiotherapy.16995253			MSB-09977			Radiation, NOS	C15313		HIGH DOSE RADIATION		-190	-190					
+radiotherapy	radiotherapy.17137150	Not Evaluable	C62222	MSB-04030		800	Limited Radiation	C54225	Once	LOW DOSE RADIATION	Rib	-6	-6					
+radiotherapy	radiotherapy.17137155	Too Early	C222061	MSB-04030		300	Limited Radiation	C54225	Daily	LOW DOSE RADIATION	Mandible	2	-13					
+radiotherapy	radiotherapy.17207735	Unknown	C17998	MSB-08170		2000	Limited Radiation	C54225	Every twenty four hours	HIGH DOSE RADIATION	Thoracic Spine	-15	-21					
+radiotherapy	radiotherapy.17210050			MSB-07483			Radiation, NOS	C15313		Not Reported	Prostate Gland		-7649					
+radiotherapy	radiotherapy.17215503	Complete Response	C159946	MSB-01262		5400	Limited Radiation	C54225	Daily	LOW DOSE RADIATION	Abdominal Cavity	-2795	-2838					
+radiotherapy	radiotherapy.17233388			MSB-05837			Radiation, NOS	C15313		HIGH DOSE RADIATION		-1066	-1086					
+radiotherapy	radiotherapy.17233473			MSB-05837			Not Applicable	C48660		HIGH DOSE RADIATION		-44343	-1018					
+radiotherapy	radiotherapy.17802935			MSB-09117			Radiation, NOS	C15313		HIGH DOSE RADIATION		-383	-405					
+radiotherapy	radiotherapy.18234216			MSB-02118			Radiation, NOS	C15313		stereotactic ablative radiotherapy		-914	-926					
+radiotherapy	radiotherapy.19871726	Complete Response	C159946	MSB-08178		4500	Extensive Radiation	C16230		Salvage radiotherapy	Pelvis	-129	-915					
+radiotherapy	radiotherapy.19871744	Complete Response	C159946	MSB-08178		7020	Extensive Radiation	C16230		Salvage Radiotherapy	Prostate Gland	-860	-915					
+radiotherapy	radiotherapy.20203768			MSB-04950		2000	Limited Radiation	C54225		5/5 fractions to L1-L3 palliative response with resolved back pain	Lumbar Spine	-1073	-1079					
+radiotherapy	radiotherapy.20230978	Progressive Disease	C35571	MSB-08922		2400	Limited Radiation	C54225	Every other day	SBRT	Adrenal Gland	-133	-143					
+radiotherapy	radiotherapy.22658040	Stable Disease	C18213	MSB-03796		4680	Radiation, NOS	C15313	Weekly	XRT	Parietal Lobe	-21	-57					
+radiotherapy	radiotherapy.23165179			MSB-03400			Radiation, NOS	C15313		rectum/nodes		-5	-8					
+radiotherapy	radiotherapy.23170448	Stable Disease	C18213	MSB-04332		24.5	Limited Radiation	C54225	Every twenty four hours	radiation to the Brain	Brain	-618	-839					
+radiotherapy	radiotherapy.23183015	Partial Response	C18058	MSB-07059		5400	Limited Radiation	C54225	Daily	external beam radiation therapy	Pelvis	-2128	-2170					
+radiotherapy	radiotherapy.23492235	Complete Response	C159946	MSB-06735		30	Limited Radiation	C54225	Daily	CyberKnife	Forebrain	-108	-114					
+radiotherapy	radiotherapy.27347769			MSB-01413			Radiation, NOS	C15313		Daily Radiation Treatment to R Lung/Nodes	Right Lung	-39	-81					
+radiotherapy	radiotherapy.27374116	Stable Disease	C18213	MSB-03548		5	Limited Radiation	C54225	Continuous	Palliative Radiotherapy	Hilar Area of the Lung	-62	-71					
+radiotherapy	radiotherapy.27963688			MSB-00939			Radiation, NOS	C15313		radiation		-683	-722					
+radiotherapy	radiotherapy.28636135	Stable Disease	C18213	MSB-03548		5	Not Applicable	C48660	Once	Palliative Radiotherapy	Femur	-71	-71					
+radiotherapy	radiotherapy.28945791	Too Early	C222061	MSB-06029		30	Limited Radiation	C54225	Daily	Palliative radiation to the pelvic mass	Pelvis	-8	-21					
+radiotherapy	radiotherapy.31499082	Progressive Disease	C35571	MSB-03932		500	Limited Radiation	C54225	Continuous	Radiation Treatment	Temporal Lobe	-31	-35					
+radiotherapy	radiotherapy.31652043	Partial Response	C18058	MSB-06305		30	Radiation, NOS	C15313	Daily	IGRT	Base of the Skull	228	215					
+radiotherapy	radiotherapy.31652047	Too Early	C222061	MSB-03725		3000	Radiation, NOS	C15313	Daily	Whole Brain RT	Brain	1114	1099					
+radiotherapy	radiotherapy.31652083	Partial Response	C18058	MSB-09737		1100	Not Applicable	C48660	Daily	SBRT LUL Lung	Lung	1151	1147					
+radiotherapy	radiotherapy.31652101			MSB-09151		26.6 mCi	Radiation, NOS	C15313	Once	Yttrium 90 radio embolization Y90 Microspheres injection	Hepatic Artery	-814	-814					
+radiotherapy	radiotherapy.31652142			MSB-07612		8	Not Applicable	C48660	Once	8 Gy/1 fraction to the right shoulder/proximal humerus,	Humerus	1347	1347					
+radiotherapy	radiotherapy.31652188	Not Assessed	C139527	MSB-08267		2000	Radiation, NOS	C15313	Once	Radiotherapy	Brain	42	42					
+radiotherapy	radiotherapy.31652226	Too Early	C222061	MSB-01103		800	Radiation, NOS	C15313	Once	Palliative external beam radiation to right 6th rib	Rib 6	482	482					
+radiotherapy	radiotherapy.31652256	Not Assessed	C139527	MSB-05789		200	Limited Radiation	C54225	Daily	Radiation T6 - T8	Back	-413	-426					
+radiotherapy	radiotherapy.31652342	Too Early	C222061	MSB-03226		400	Radiation, NOS	C15313	Daily	3D conformal radiation to right acromion	Acromion	698	692					
+radiotherapy	radiotherapy.31652352	Progressive Disease	C35571	MSB-00352		165	Radiation, NOS	C15313		Y90 radioembolization	Liver	399	399					
+radiotherapy	radiotherapy.31652358	Not Assessed	C139527	MSB-05281		900	Limited Radiation	C54225	Daily	Whole Brain Radiation	Brain	97	93					
+radiotherapy	radiotherapy.31652382			MSB-04031		800	Not Applicable	C48660	Once	External Beam Radiation - to the right lateral ribs	Rib	-6	-6					
+radiotherapy	radiotherapy.31653864	Stable Disease	C18213	MSB-05387		24	Radiation, NOS	C15313	Daily	SBRT	Scapula	-41	-43					
+radiotherapy	radiotherapy.33134115	Not Assessed	C139527	MSB-03406		400	Radiation, NOS	C15313	Daily	EBRT	Cervical Spine	-186	-192					
+radiotherapy	radiotherapy.34374157			MSB-09619			Not Applicable	C48660	Every twenty hours	radiation	Anal Canal	-886	-913					
+radiotherapy	radiotherapy.35718103	Stable Disease	C18213	MSB-01224		200	Not Applicable	C48660	Daily	External Beam Radiation Therapy	Sacrum	-1028	-1063					
+radiotherapy	radiotherapy.36082631	Progressive Disease	C35571	MSB-08631			Radiation, NOS	C15313	Once	Proton Radiation	Left Lung	467	467					
+radiotherapy	radiotherapy.36423121	Unknown	C17998	MSB-00556			Radiation, NOS	C15313		IGRT		-510	-563					
+radiotherapy	radiotherapy.37936707	Stable Disease	C18213	MSB-03453		400	Radiation, NOS	C15313	Daily	Palliative Radiation Therapy to the T5 and T8 region (2000 cGy in 5 fractions)	Thoracic Vertebra	-1226	-1232					
+radiotherapy	radiotherapy.38012391	Not Assessed	C139527	MSB-02472		2000	Not Applicable	C48660		3D Conformal Radiation Therapy	Thoracic Spine	-90	-94					
+radiotherapy	radiotherapy.38275722	Stable Disease	C18213	MSB-03453		300	Radiation, NOS	C15313	Daily	External Beam Radiation to the right sacrum (3000 cGy in 10 fractions)	Sacrum	-355	-369					
+radiotherapy	radiotherapy.42821158	Partial Response	C18058	MSB-05388		3000	Radiation, NOS	C15313		IMRT	Thorax	-938	-951					
+radiotherapy	radiotherapy.43050150	Stable Disease	C18213	MSB-05388		2500	Radiation, NOS	C15313		IMRT	Brain	-938	-951					
+radiotherapy	radiotherapy.43050195	Progressive Disease	C35571	MSB-05388		3000	Radiation, NOS	C15313		IMRT	Sacrum	-938	-951					
+radiotherapy	radiotherapy.43050344	Stable Disease	C18213	MSB-05388		5000	Not Applicable	C48660		CyberKnife SBRT	Lower Lobe of the Left Lung	-276	-286					
+radiotherapy	radiotherapy.43307862			MSB-08799		800	Not Applicable	C48660	Once	Palliative Radiotherapy	Shoulder	20	20					
+radiotherapy	radiotherapy.43309741			MSB-05388			Not Applicable	C48660		Prophylactic Cranial Radiation	Cranial Cavity	-938	-951					
+radiotherapy	radiotherapy.45383077			MSB-04950		800	Not Applicable	C48660		External beam radiation delivered in 2 fractions to T5-T8.	Thoracic Spine	232	231					
+radiotherapy	radiotherapy.45383167			MSB-04950		2000	Not Applicable	C48660		External beam radiation delivered in 5 fractions to C7-T1.	Cervical Spine	247	243					
+radiotherapy	radiotherapy.45419165			MSB-07278		2200	Limited Radiation	C54225	Once	SRS Cyberknife	Brain	-60	-60					
+radiotherapy	radiotherapy.47317698			MSB-04031		800	Not Applicable	C48660	Once	External beam radiation - to the T6-T9 vertebral bodies and rt. paraspinous mass	Thoracic Vertebra	-6	-6					
+radiotherapy	radiotherapy.47317699			MSB-04031		400	Not Applicable	C48660	Daily	External beam radiation - delivering 2000 cGy in 5 fractions of 400 cGy to right temple	Temple	116	110					
+radiotherapy	radiotherapy.47317702			MSB-04031		400	Not Applicable	C48660	Daily	External beam radiation delivering 2000 cGy to L5-S1, T5, and T11 in 5 fractions of 400 cGy.	Vertebral Column	181	175					
+radiotherapy	radiotherapy.47445615	Stable Disease	C18213	MSB-05435		300	Extensive Radiation	C16230	Daily	Palliative radiotherapy - 3D conformal radiotherapy 18 MV beam energy - 3000 cGy in 10 fractions to rt. lateral rib	Rib 6	-1056	-1071					
+radiotherapy	radiotherapy.47463731			MSB-07945		6000	Not Applicable	C48660		Radiation	Left Lung	-345	-357					
+radiotherapy	radiotherapy.48626164			MSB-02661			Not Applicable	C48660		Radiation	Lung	0	-23					
+radiotherapy	radiotherapy.49588275	Not Assessed	C139527	MSB-04286		45	Not Applicable	C48660	Daily	EBRT	Thoracic Spine	274	253					
+radiotherapy	radiotherapy.49641648			MSB-08354		60	Not Applicable	C48660		Radiation	Lung	-217	-259					
+radiotherapy	radiotherapy.49674145	Progressive Disease	C35571	MSB-01597		600	Radiation, NOS	C15313	Daily	CK Brain1 Ln	Brain	-33	-42					
+radiotherapy	radiotherapy.49953736			MSB-06403		300	Not Applicable	C48660		Radiation	Brain	183	169					
+radiotherapy	radiotherapy.49962879	Not Assessed	C139527	MSB-06682		250	Not Applicable	C48660	Daily	IMRT	Thoracic Spine	-47	-65					
+radiotherapy	radiotherapy.50092851	Not Assessed	C139527	MSB-06682		400	Not Applicable	C48660	Daily	Electrong beam therapy	T8 Vertebra	-43	-49					
+radiotherapy	radiotherapy.50137715			MSB-05756		20	Not Applicable	C48660		Radiation	Sacrum	-425	-431					
+radiotherapy	radiotherapy.50178134			MSB-07221		200	Not Applicable	C48660		Rectum and lymphd node radiation	Rectum	-312	-344					
+radiotherapy	radiotherapy.50310270			MSB-04415			Not Applicable	C48660		Radiation	Prostate Gland	-580	-620					
+radiotherapy	radiotherapy.50437202	Too Early	C222061	MSB-04415		30	Radiation, NOS	C15313	Every other day	SBRT	Prostate Gland	621	614					
+radiotherapy	radiotherapy.50566514	Stable Disease	C18213	MSB-05676		3	Radiation, NOS	C15313	Daily	External Beam Radiation - 30 Gy in 10 fractions	T10 Vertebra	-51	-64					
+radiotherapy	radiotherapy.50608568	Stable Disease	C18213	MSB-05676		3	Radiation, NOS	C15313	Daily	External Beam Radiation (30 Gy in 10 fractions)	Ilium	-51	-64					
+radiotherapy	radiotherapy.50715230			MSB-05354		30	Not Applicable	C48660		Palliative radiation to whole brain	Brain	581	568					
+radiotherapy	radiotherapy.50767861			MSB-07662			Not Applicable	C48660		Radiation		110	97					
+radiotherapy	radiotherapy.50807406	Too Early	C222061	MSB-06864		2200	Not Applicable	C48660	Once	CyberKnife Stereotactic Radiosurgery (SRS)	Brain	-36	-36					
+radiotherapy	radiotherapy.50817026	Unknown	C17998	MSB-07146		800	Limited Radiation	C54225	Once	Single Palliative Radiation Treatment to T10-L1	Thoracic Vertebra	-55	-55					
+radiotherapy	radiotherapy.50908069			MSB-01437		200	Not Applicable	C48660		Radiation	Right Lung	-169	-283					
+radiotherapy	radiotherapy.51027369	Stable Disease	C18213	MSB-03453		400	Radiation, NOS	C15313	Daily	Palliative Radiation Therapy to the C Spine	Cervical Spine	38	34					
+radiotherapy	radiotherapy.51027429	Stable Disease	C18213	MSB-03453		400	Radiation, NOS	C15313	Daily	Palliative Radiation Therapy to the Right Humerus	Humerus	191	163					
+radiotherapy	radiotherapy.51027448	Stable Disease	C18213	MSB-03453		300	Radiation, NOS	C15313	Daily	Palliative Radiation to the C5 Clivus & Lt Humerus	Base of the Skull	224	211					
+radiotherapy	radiotherapy.52908441			MSB-05756		300	Not Applicable	C48660	Daily	Radiation	Axilla	50	40					
+radiotherapy	radiotherapy.52911840	Complete Response	C159946	MSB-02901		400	Radiation, NOS	C15313	Daily	Palliative Radiotherapy - 2000 cGy in 5 fractions	Femur	-938	-942					
+radiotherapy	radiotherapy.52923081	Unknown	C17998	MSB-02988		800	Radiation, NOS	C15313	Once	Single fraction palliative radiation treatment (external beam radiotherapy) - to the T4-T8 site	Thoracic Vertebra	-552	-552					
+radiotherapy	radiotherapy.52934543			MSB-04176			Not Applicable	C48660		EBRT	Thoracic Spine	-44965	188					
+radiotherapy	radiotherapy.53044088	Complete Response	C159946	MSB-06606		250	Radiation, NOS	C15313	Daily	Postoperative radiotherapy to the thoracic spine - 2500 in 10 fractions (T6-T10)	Thoracic Spine	-2320	-2331					
+radiotherapy	radiotherapy.53215460	Complete Response	C159946	MSB-02901		400	Radiation, NOS	C15313	Daily	Palliative Radiotherapy - 2000 cGy in 5 fractions	Thoracic Spine	-938	-942					
+radiotherapy	radiotherapy.53215462	Complete Response	C159946	MSB-02901		400	Radiation, NOS	C15313	Daily	Palliative Radiotherapy - 2000 cGy in 5 fractions	L1 Vertebra	-938	-942					
+radiotherapy	radiotherapy.53233026			MSB-02472		2000	Not Applicable	C48660		3D CRT of lumbar spine	Lumbar Spine	132	123					
+radiotherapy	radiotherapy.53450145			MSB-05856		2000	Not Applicable	C48660		CyberKnife stereotactic body radiation	Upper Lobe of the Left Lung	448	444					
+radiotherapy	radiotherapy.53749982			MSB-09202		220	Not Applicable	C48660		Radiation	Pelvis	-998	-1004					
+radiotherapy	radiotherapy.53754030			MSB-09202		220	Not Applicable	C48660		Radiation	Pelvis	-984	-991					
+radiotherapy	radiotherapy.53754034			MSB-09202		220	Not Applicable	C48660		Radiation	Pelvis	-972	-984					
+radiotherapy	radiotherapy.53754036			MSB-09202		220	Not Applicable	C48660		Radiation	Pelvis	-970	-977					
+radiotherapy	radiotherapy.53837484			MSB-01960			Not Applicable	C48660		Radiation	Paraaortic Lymph Node	327	314					
+radiotherapy	radiotherapy.53837593	Partial Response	C18058	MSB-04319		6000	Extensive Radiation	C16230		Radiation	Left Lung	-191	-232					
+radiotherapy	radiotherapy.54279193	Too Early	C222061	MSB-01597		300	Radiation, NOS	C15313	Daily	Palliative Radiation to the Right Lung	Right Lung	163	159					
+radiotherapy	radiotherapy.54310498	Partial Response	C18058	MSB-08777		60	Radiation, NOS	C15313	Daily	Radiation	Thorax	-533	-575					
+radiotherapy	radiotherapy.54310824	Unknown	C17998	MSB-07146		800	Limited Radiation	C54225	Once	Single Palliative Radiation Treatment	Sacrum	-13	-13					
+radiotherapy	radiotherapy.54310922	Partial Response	C18058	MSB-05460		60	Radiation, NOS	C15313	Daily	IMRT	Right Lung	-1217	-1260					
+radiotherapy	radiotherapy.54314735	Complete Response	C159946	MSB-07840		350	Radiation, NOS	C15313	Daily	Radiation Therapy to Cervical Spine	Cervical Spine	-973	-986					
+radiotherapy	radiotherapy.54418626	Partial Response	C18058	MSB-01307		36	Limited Radiation	C54225	Daily	Consolidative radiation to the chest	Chest	-405	-420					
+radiotherapy	radiotherapy.54421810	Complete Response	C159946	MSB-01307		30	Limited Radiation	C54225	Daily	WBRT	Brain	-343	-356					
+radiotherapy	radiotherapy.54808114	Progressive Disease	C35571	MSB-03453		800	Radiation, NOS	C15313	Once	Palliative Radiation to the Left Posterior Scalp	Scalp	281	281					
+radiotherapy	radiotherapy.54808118	Progressive Disease	C35571	MSB-03453		800	Radiation, NOS	C15313	Once	Palliative Radiation to the Right Sternum	Sternum	289	289					
+radiotherapy	radiotherapy.54808119	Progressive Disease	C35571	MSB-03453		800	Radiation, NOS	C15313	Once	Palliative Radiation to the Left Ribs	Rib	322	322					
+radiotherapy	radiotherapy.54981365	Unknown	C17998	MSB-05098		1250	Not Applicable	C48660	Twice a week	SBRT	Left Lung	343	334					
+radiotherapy	radiotherapy.55135972			MSB-06256		400	Not Applicable	C48660		VMAT radiation	Paratracheal Lymph Node	812	794					
+radiotherapy	radiotherapy.55177939	Too Early	C222061	MSB-05876		300	Radiation, NOS	C15313	Daily	Palliative Radiotherapy to the Thoracic Spine	Thoracic Spine	8	-5					
+radiotherapy	radiotherapy.55607809	Complete Response	C159946	MSB-02139		300	Radiation, NOS	C15313	Daily	24 Gray/8 fractions, 3D conformal radiotherapy, helical Tomo therapy 6 MV	Lumbar Spine	-475	-484					
+radiotherapy	radiotherapy.56100817	Too Early	C222061	MSB-05876		300	Radiation, NOS	C15313	Daily	Whole Brain Radiation; received 4 out of 10 fractions (1200 cGy of 3000 cGy)	Brain	11	7					
+radiotherapy	radiotherapy.56298624	Complete Response	C159946	MSB-06606		250	Radiation, NOS	C15313	Daily	Palliative radiotherapy to L3 lumbar lesion region - L2-L4; 2500 in 10 fractions	Lumbar Spine	-2320	-2331					
+radiotherapy	radiotherapy.56420053	Not Evaluable	C62222	MSB-01825		20	Not Applicable	C48660	Daily	EBRT	Thoracic Spine	48	42					
+radiotherapy	radiotherapy.56508144			MSB-07991		45	Not Applicable	C48660	Daily	Radiation	Pelvis	-502	-540					
+radiotherapy	radiotherapy.56554224	Complete Response	C159946	MSB-00498		200	Radiation, NOS	C15313	Daily	Palliative Radiation Therapy to T6-T10, 2000 cGy in 10 fractions	Thoracic Vertebra	-2450	-2465					
+radiotherapy	radiotherapy.56852562			MSB-03891		2000	Radiation, NOS	C15313	Daily	RT of left femur	Femur	-17	-23					
+radiotherapy	radiotherapy.56853852			MSB-00906		3000	Not Applicable	C48660	Daily	radiation therapy	Stomach	769	756					
+radiotherapy	radiotherapy.57579700			MSB-01798		300	Not Applicable	C48660	Daily	radation to right breast and left axilla	Axilla	-70	-86					
+radiotherapy	radiotherapy.57594006			MSB-09560			Not Applicable	C48660		Prophylactic brain radiation	Brain	-1953	-1966					
+radiotherapy	radiotherapy.57623882	Stable Disease	C18213	MSB-06072		20	Radiation, NOS	C15313	Daily	Stereotactic body radiotherapy (SBRT)	Thoracic Spine	-899	-905					
+radiotherapy	radiotherapy.58319400	Stable Disease	C18213	MSB-08583		3000	Radiation, NOS	C15313	Daily	Palliative RT	Appendicular Skeleton	231	218					
+radiotherapy	radiotherapy.58631606	Stable Disease	C18213	MSB-06072		20	Radiation, NOS	C15313	Daily	Stereotactic body radiotherapy (SBRT)	Cervical Spine	-899	-905					
+radiotherapy	radiotherapy.58631774	Stable Disease	C18213	MSB-06072		20	Radiation, NOS	C15313	Daily	Stereotactic body radiotherapy (SBRT)	Lumbar Spine	-899	-905					
+radiotherapy	radiotherapy.58833641	Stable Disease	C18213	MSB-01865		8	Radiation, NOS	C15313	Once	single fraction radiation therapy to lumbar spine	Lumbar Spine	-31	-31					
+radiotherapy	radiotherapy.58911744			MSB-01842		2805	Not Applicable	C48660		10 fx Palliative Radiation	Lower Third of the Esophagus	-426						
+radiotherapy	radiotherapy.58941570			MSB-01842		5000	Not Applicable	C48660		Stereotactic body radiotherapy in 5 fx	Right Lung	-154						
+radiotherapy	radiotherapy.58955184			MSB-05074			Not Applicable	C48660		GASTRO-INTESTINAL ANGIOGRAPHY AND HEPATIC RADIO-EMBOLIZATION	Liver	145	117					
+radiotherapy	radiotherapy.58956642			MSB-08476		4600	Not Applicable	C48660		Rt Lung radiation	Right Lung	36	-9					
+radiotherapy	radiotherapy.58963159			MSB-06586		9	Not Applicable	C48660	Daily	Breast Radiation Therapy	Breast	-18	-25					
+radiotherapy	radiotherapy.58964256	Stable Disease	C18213	MSB-07636		4500	Not Applicable	C48660		IMRT rapid arc	Right Lung	-385	-407					
+radiotherapy	radiotherapy.58967130			MSB-06824		6000	Not Applicable	C48660		Radiation	Left Lung	-131	-173					
+radiotherapy	radiotherapy.59074127	Stable Disease	C18213	MSB-07636		4000	Not Applicable	C48660		SBRT	Adrenal Gland	-91	-100					
+radiotherapy	radiotherapy.59155661	Stable Disease	C18213	MSB-03796		1260	Radiation, NOS	C15313	Weekly	XRT Brain Boost	Brain	-9	-20					
+radiotherapy	radiotherapy.59157706	Progressive Disease	C35571	MSB-07864		1	Radiation, NOS	C15313	Every three days	SBRT	Left Lung	-336	-350					
+radiotherapy	radiotherapy.59158261	Complete Response	C159946	MSB-00498		200	Radiation, NOS	C15313	Daily	Palliative Radiation Therapy to L2-L4, 2000 cGy in 10 fractions	Lumbar Vertebra	-2450	-2465					
+radiotherapy	radiotherapy.59172785			MSB-08289		5040	Not Applicable	C48660		Radiation	Esophagus	-438	-478					
+radiotherapy	radiotherapy.59173027	Unknown	C17998	MSB-00667		400	Radiation, NOS	C15313	Daily	Palliative Radiation Therapy - 2000 cGy in 5 fractions	Sternum	-70	-74					
+radiotherapy	radiotherapy.59191969			MSB-09614			Not Applicable	C48660		Radiation	Bone	-148	-163					
+radiotherapy	radiotherapy.59587335	Unknown	C17998	MSB-00667		400	Radiation, NOS	C15313	Daily	Palliative Radiation Therapy - 2000 cGy in 5 fractions	Thoracic Spine	-70	-74					
+radiotherapy	radiotherapy.59631083			MSB-08334			Not Applicable	C48660		Radiation	Rib	50	45					
+radiotherapy	radiotherapy.59632810			MSB-05915		300	Not Applicable	C48660	Daily	radiation	Brain	155	142					
+radiotherapy	radiotherapy.59840380	Stable Disease	C18213	MSB-05387		24	Radiation, NOS	C15313	Daily	SBRT	Thoracic Spine	-41	-43					
+radiotherapy	radiotherapy.60034598			MSB-07224		400	Not Applicable	C48660	Daily	Left Femur Radiation	Femur	-21	-25					
+radiotherapy	radiotherapy.60035022			MSB-01772		3000	Not Applicable	C48660	Daily	whole brain radiation	Brain	-74	-88					
+radiotherapy	radiotherapy.60140426			MSB-09876		6840	Not Applicable	C48660		radiation	Prostate Gland	-1384	-1435					
+radiotherapy	radiotherapy.60165780	Too Early	C222061	MSB-06267		200	Radiation, NOS	C15313	Daily	Adjuvant postmastectomy radiation therapy to chest wall regional lymphatics - left breast/chest wall, regional lymph nodes	Breast	188	146					
+radiotherapy	radiotherapy.60167724			MSB-00179		2100	Radiation, NOS	C15313	Once	SBRT of Brain	Right Cerebral Hemisphere	-1763	-1763					
+radiotherapy	radiotherapy.60192988	Complete Response	C159946	MSB-01516		300	Radiation, NOS	C15313	Daily	External Beam Radiation	L1 Vertebra	-7	-22					
+radiotherapy	radiotherapy.60221011			MSB-09782		30	Not Applicable	C48660		Radiation	Spinal Cord	-254	-267					
+radiotherapy	radiotherapy.60251319	Complete Response	C159946	MSB-01390		4	Radiation, NOS	C15313	Daily	Palliative Radiation: 3D Conformal Radiation to T1, T10, and L2 spinal lytic lesion regions: 20 Gy in 5 fractions at 4 Gy per fraction	Thoracic Spine	7	1					
+radiotherapy	radiotherapy.60255822	Unknown	C17998	MSB-06864		2200	Radiation, NOS	C15313	Once	CyberKnife SRS	Brain	47	47					
+radiotherapy	radiotherapy.60255838	Progressive Disease	C35571	MSB-06864		2200	Radiation, NOS	C15313	Once	CyberKnife SBRT	Brain	196	196					
+radiotherapy	radiotherapy.60669938			MSB-06894		30	Not Applicable	C48660	Daily	EBRT	Lumbar Spine	-176	-189					
+radiotherapy	radiotherapy.60726300	Not Assessed	C139527	MSB-08956		300	Not Applicable	C48660	Daily	Radiation	Brain	842	831					
+radiotherapy	radiotherapy.60892898	Too Early	C222061	MSB-08886		66	Radiation, NOS	C15313	Every twenty four hours	Radiation therapy	Head and Neck	-275	-323					
+radiotherapy	radiotherapy.61295190	Partial Response	C18058	MSB-00620		4	Radiation, NOS	C15313	Daily	3D conformal external beam radiation - 20 Gy in 5 fractions at 4 Gy per fraction	Pelvis	0	-4					
+radiotherapy	radiotherapy.61709388			MSB-06084			Not Applicable	C48660		Hepatic-radioembolization	Liver	-45335	-64					
+radiotherapy	radiotherapy.61800469	Not Assessed	C139527	MSB-00179		300	Radiation, NOS	C15313		Arc. 15 fractions over 21 days. Total dose = 4500 cGy	Mediastinum	-603	-624					
+radiotherapy	radiotherapy.61800983	Not Assessed	C139527	MSB-00179		900	Radiation, NOS	C15313		SRS to left parietal lobe. 3 fractions administered for total of 2,700 cGy	Parietal Lobe	-527	-532					
+radiotherapy	radiotherapy.61938766	Complete Response	C159946	MSB-04569		60	Radiation, NOS	C15313		Definitive radiotherapy (60 Gy in 30 fractions over 6 weeks)	Chest	-351	-400					
+radiotherapy	radiotherapy.62112275	Stable Disease	C18213	MSB-01561		2	Radiation, NOS	C15313	Daily	Radiotherapy	Hip	-135	-149					
+radiotherapy	radiotherapy.62121596	Too Early	C222061	MSB-09566		266	Extensive Radiation	C16230	Daily	Breast conservation therapy (BCT) & Radiation Therapy to Left breast and lymph node: 4256 cGy in 16/16 treatment fractions; 4/4 boost.	Breast	321	291					
+radiotherapy	radiotherapy.62214154			MSB-08324			Not Applicable	C48660		Radiation	Pelvis	224	204					
+radiotherapy	radiotherapy.62234764	Complete Response	C159946	MSB-00060		200	Radiation, NOS	C15313	Daily	Radiation Therapy to Right Chest wall: 5000 cGy out of prescribed 5000 cGy in 25/25 tx fractions.	Chest Wall	-1527	-1570					
+radiotherapy	radiotherapy.62269710	Stable Disease	C18213	MSB-08876		50	Radiation, NOS	C15313		IMRT technique with a dose of 50Gy directed at the right breast, axillary, and supraclavicular nodal region in the supine position	Breast	-2976	-3033					
+radiotherapy	radiotherapy.62478614	Not Assessed	C139527	MSB-00558		5500	Radiation, NOS	C15313		IMRT	Prostate Gland	-266	-294					
+radiotherapy	radiotherapy.62723973			MSB-08600		180	Not Applicable	C48660		Radiation	Rectum	126	125					
+radiotherapy	radiotherapy.62757644	Complete Response	C159946	MSB-09896		400	Radiation, NOS	C15313	Daily	Palliative Radiation	Rib	-43	-49					
+radiotherapy	radiotherapy.63140366	Complete Response	C159946	MSB-02929		400	Radiation, NOS	C15313	Daily	Palliative Radiation Therapy to the Thoracic Spine Region (T7-T9)	T8 Vertebra	-560	-565					
+radiotherapy	radiotherapy.63228726			MSB-05723			Not Applicable	C48660		Radiation	Pelvis	-449	-527					
+radiotherapy	radiotherapy.63237928			MSB-09960		3000	Not Applicable	C48660		radiation	Chest Wall	-608	-621					
+radiotherapy	radiotherapy.63361620	Partial Response	C18058	MSB-07179		5000	Not Applicable	C48660		SBRT	Right Lung	-32	-46					
+radiotherapy	radiotherapy.63362605	Progressive Disease	C35571	MSB-03226		800	Radiation, NOS	C15313	Once	Radiation Therapy to the left mandible and right ilium.	Mandible	736	736					
+radiotherapy	radiotherapy.63362617	Progressive Disease	C35571	MSB-03226		300	Radiation, NOS	C15313	Daily	Radiation Therapy to C1-C2 (30 Gy in 10 Fractions at 3 Gy per fraction)	Cervical Spine	755	742					
+radiotherapy	radiotherapy.63469761	Too Early	C222061	MSB-00083		60	Not Applicable	C48660	Daily	Radiation	Prostate Gland	685	658					
+radiotherapy	radiotherapy.63470209	Complete Response	C159946	MSB-06094		250	Radiation, NOS	C15313	Daily	External beam radiation therapy - delivering 7000 cGy to the prostate/SV - 4620 cGy to the pelvis with an integrated boost to 5880 cGy to involved lymph nodes - all delivered in 28 fractions.	Prostate Gland	-18	-56					
+radiotherapy	radiotherapy.63563457			MSB-09692			Not Applicable	C48660		IMRT and VMAT / Arc Therap	Right Lung	-59	-100					
+radiotherapy	radiotherapy.63698117	Partial Response	C18058	MSB-06510		30	Extensive Radiation	C16230	Twice a week	IMRT Radiation Therapy	Right Lung	-57	-80					
+radiotherapy	radiotherapy.63938189			MSB-04588		3000	Not Applicable	C48660		radiation	Brain	33	-39					
+radiotherapy	radiotherapy.63938942	Stable Disease	C18213	MSB-06077		40.5	Radiation, NOS	C15313	Daily	Radiation to the esophagus and stomach with 6MV Photons	Stomach	347	327					
+radiotherapy	radiotherapy.64660485			MSB-05767		2000	Not Applicable	C48660	Daily	Rt Rib  radiation	Rib	-418	-424					
+radiotherapy	radiotherapy.64698576			MSB-07358			Not Applicable	C48660		Radiation	Prostate Gland	-4318	-4352					
+radiotherapy	radiotherapy.65528046	Not Assessed	C139527	MSB-00773		6000	Not Applicable	C48660		VMAT	Left Lung	-155	-200					
+radiotherapy	radiotherapy.65556220	Partial Response	C18058	MSB-09505		200	Not Applicable	C48660	Daily	VMAT / Arc Therapy	Right Lung	-96	-139					
+radiotherapy	radiotherapy.65667997	Progressive Disease	C35571	MSB-06071		6480	Radiation, NOS	C15313	Every twenty four hours	Radiotherapy	Ovary	-94	-129					
+radiotherapy	radiotherapy.65967653	Not Assessed	C139527	MSB-00858		2	Not Applicable	C48660	Daily	conventional fractionation	Breast	-1379	-1414					
+radiotherapy	radiotherapy.65973133			MSB-02457		3000	Not Applicable	C48660		Radiation therapy	Right Lung	112	99					
+radiotherapy	radiotherapy.65993193			MSB-03638		2000	Not Applicable	C48660	Daily	radiation therapy	Scalp	-87	-91					
+radiotherapy	radiotherapy.66008646			MSB-01857			Not Applicable	C48660	Three times a week	Three-dimensional conformal radiotherapy with mixture of 6- and 23-MV photons	Chest Wall	-2550	-2606					
+radiotherapy	radiotherapy.66016622			MSB-00063			Not Applicable	C48660		Radiation	Pelvis	-1511	-1563					
+radiotherapy	radiotherapy.66019567			MSB-04864			Not Applicable	C48660		Proton Therapy and Radiation Therapy	Back	-24	-24					
+radiotherapy	radiotherapy.66029508	Stable Disease	C18213	MSB-08864		30	Not Applicable	C48660		XRT Pelvis	Pelvis	194	181					
+radiotherapy	radiotherapy.66397743			MSB-05326		6000	Not Applicable	C48660		radiation	Right Lung	-34	-75					
+radiotherapy	radiotherapy.66400832			MSB-09917			Not Applicable	C48660		Radiation	Lung	-480	-519					
+radiotherapy	radiotherapy.66408546			MSB-03592		3000	Not Applicable	C48660		consolidative radiation to thorax	Right Lung, Middle Lobe, Medial Segment	-6	-17					
+radiotherapy	radiotherapy.66409700			MSB-07727		30	Not Applicable	C48660		radiation	Brain	-30	-43					
+radiotherapy	radiotherapy.66424030	Unknown	C17998	MSB-05718		800	Radiation, NOS	C15313	Once	Palliative radiation therapy - 800 cGy in a single fraction to lumbar spine	Lumbar Spine	1	1					
+radiotherapy	radiotherapy.66499250	Stable Disease	C18213	MSB-01056		66	Not Applicable	C48660		XRT VMAT ARC Right Upper Lung	Upper Lobe of the Right Lung	-84	-123					
+radiotherapy	radiotherapy.66508131	Not Assessed	C139527	MSB-05428		50	Not Applicable	C48660	Daily	EBRT to breast and draining lymphatics	Breast	-472	-524					
+radiotherapy	radiotherapy.66593968	Not Assessed	C139527	MSB-01687		50.4	Radiation, NOS	C15313	Daily	IMRT	Chest Wall	-85	-141					
+radiotherapy	radiotherapy.66601869	Unknown	C17998	MSB-08214		unk	Radiation, NOS	C15313	Weekly	Radiation therapy	Breast	-3890	-3951					
+radiotherapy	radiotherapy.66821397			MSB-09138			Not Applicable	C48660		external beam radiation		-117	-144					
+radiotherapy	radiotherapy.66833848	Progressive Disease	C35571	MSB-08327		650	Limited Radiation	C54225	Weekly	Radiation therapy	Adrenal Gland	-2	-22					
+radiotherapy	radiotherapy.66967601			MSB-02120			Not Applicable	C48660		3DCRT	Right Lung	-31	-63					
+radiotherapy	radiotherapy.67107149			MSB-01896		2500	Not Applicable	C48660	Daily	L femur radiation	Femur	-94	-98					
+radiotherapy	radiotherapy.67443494	Partial Response	C18058	MSB-02367		6000	Limited Radiation	C54225		radiation therapy	Lower Lobe of the Left Lung	-109	-148					
+radiotherapy	radiotherapy.67759254	Stable Disease	C18213	MSB-02199		20	Not Applicable	C48660		T-T10 XRT for palliative symptom control	Thoracic Spine	-215	-222					
+radiotherapy	radiotherapy.67850317	Unknown	C17998	MSB-05138		1100	Limited Radiation	C54225	Daily	SBRT	Lung	250	241					
+radiotherapy	radiotherapy.67854304	Unknown	C17998	MSB-08626		200	Extensive Radiation	C16230	Daily	Adjuvant RT to Right Breast & Lymphatics w/ boost.	Breast	-769	-812					
+radiotherapy	radiotherapy.67886797			MSB-08867		45	Not Applicable	C48660	Daily	IMRT	Thorax	0	-20					
+radiotherapy	radiotherapy.67939774	Too Early	C222061	MSB-08309		18	Radiation, NOS	C15313	Daily	Radiation Treatment	C1 Vertebra	8	-1					
+radiotherapy	radiotherapy.67995137			MSB-05714		2000	Not Applicable	C48660		radiation	Thoracic Spine	-118	-124					
+radiotherapy	radiotherapy.68156413			MSB-02120			Not Applicable	C48660		3D CRT	Hip	-31	-63					
+radiotherapy	radiotherapy.68285151	Stable Disease	C18213	MSB-07403		45	Radiation, NOS	C15313	Daily	EBRT	Thoracic Spine	-664	-700					
+radiotherapy	radiotherapy.68599763			MSB-06482		3000	Not Applicable	C48660		radiation therapy	Brain	-49	-62					
+radiotherapy	radiotherapy.68651017			MSB-02428		3000	Not Applicable	C48660	Daily	whole brain radiation	Brain	-7	-20					
+radiotherapy	radiotherapy.68676512			MSB-08789		3000	Not Applicable	C48660		3D CRT: Right Neck	Neck	-657	-670					
+radiotherapy	radiotherapy.68732043	Too Early	C222061	MSB-08309		3625	Radiation, NOS	C15313	Daily	Stereotactic Body Radiation Therapy	Prostate Gland	8	-1					
+radiotherapy	radiotherapy.68732207	Too Early	C222061	MSB-08309		1000	Radiation, NOS	C15313	Daily	Stereotactic Body Radiation Therapy	Xiphoid Process	8	-1					
+radiotherapy	radiotherapy.68733853			MSB-02428		2000	Not Applicable	C48660	Daily	L Spine Radiation	Lumbar Spine	-13	-19					
+radiotherapy	radiotherapy.68734131			MSB-04962			Not Applicable	C48660		IMRT	Thorax	-371	-441					
+radiotherapy	radiotherapy.68935889	Stable Disease	C18213	MSB-08215		54	Extensive Radiation	C16230	Every five days	XRT	Anus	-1162	-1206					
+radiotherapy	radiotherapy.69474001			MSB-01896		2500	Not Applicable	C48660	Daily	R Femur radiation	Femur	-94	-98					
+radiotherapy	radiotherapy.69474020			MSB-01896		2000	Not Applicable	C48660	Daily	T9 - L5 radiation	Femur	-132	-138					
+radiotherapy	radiotherapy.69474024			MSB-01896		5000	Not Applicable	C48660	Daily	Lt CW_LN radiation		-691	-725					
+radiotherapy	radiotherapy.69524319			MSB-09518		6000	Not Applicable	C48660		RUL LN radiation	Lymph Node	-36	-78					
+radiotherapy	radiotherapy.69566818			MSB-03638		2500	Not Applicable	C48660	Daily	whole brain radiation	Brain	-343	-356					
+radiotherapy	radiotherapy.69566820			MSB-03638		4500	Not Applicable	C48660	Daily	left lung radiation	Left Lung	-336	-356					
+radiotherapy	radiotherapy.69566822			MSB-03638		2000	Not Applicable	C48660	Daily	R Front Parietal bone	Parietal Lobe	58	52					
+radiotherapy	radiotherapy.69627493			MSB-05767		2400	Not Applicable	C48660	Daily	Lt Brain SRS radiation	Brain	-40	-40					
+radiotherapy	radiotherapy.69627503			MSB-05767		2000	Not Applicable	C48660	Daily	L spine radiation	Lumbar Spine	37	31					
+radiotherapy	radiotherapy.69778210	Partial Response	C18058	MSB-09119		2000	Not Applicable	C48660		radiation	Axilla	-1081	-1087					
+radiotherapy	radiotherapy.69900574			MSB-02506		5040	Not Applicable	C48660		radiation	Right Lung	-2218	-2256					
+radiotherapy	radiotherapy.69902074			MSB-02506		5000	Not Applicable	C48660		SBRT	Right Lung	-1149	-1161					
+radiotherapy	radiotherapy.70106840			MSB-05858			Not Applicable	C48660		Comprehensive left post mastectomy radiation	Chest Wall	-1263	-1295					
+radiotherapy	radiotherapy.70118289			MSB-09960		2200	Not Applicable	C48660		radiation	Brain	-346	-357					
+radiotherapy	radiotherapy.70118291			MSB-09960		2000	Not Applicable	C48660		radiation	Chest Wall	-6	-12					
+radiotherapy	radiotherapy.70146808			MSB-03108		4500	Not Applicable	C48660		radiation therapy	Left Lung	-66	-87					
+radiotherapy	radiotherapy.70316839			MSB-01762			Not Applicable	C48660	Weekly	3D CRT	Pelvic bones	-495	-503					
+radiotherapy	radiotherapy.70441562			MSB-09876		540	Not Applicable	C48660		radiation boost	Prostate Gland	-1379	-1383					
+radiotherapy	radiotherapy.70761274			MSB-06556			Not Applicable	C48660		Palliative Radiation to L2 spine and Sacroiliac joint	Lumbar Spine	536	532					
+radiotherapy	radiotherapy.70780702	Not Assessed	C139527	MSB-08005		45	Not Applicable	C48660	Daily	Esophageal VMAT	Esophagus	-387	-422					
+radiotherapy	radiotherapy.70788800	Partial Response	C18058	MSB-08782		3000	Limited Radiation	C54225	Daily	Palliative radiation	Spinal Cord	46	35					
+radiotherapy	radiotherapy.70799364			MSB-03080		2700	Not Applicable	C48660	Daily	SRT	Brain	-4	-8					
+radiotherapy	radiotherapy.70806856			MSB-05517		700	Not Applicable	C48660	Once	L5 SBRT	Lumbar Spine	117	117					
+radiotherapy	radiotherapy.71704461			MSB-06433		3000	Not Applicable	C48660		3D CRT: Right Chest Wall	Chest Wall	-303	-316					
+radiotherapy	radiotherapy.71731004	Not Assessed	C139527	MSB-07313		3000	Not Applicable	C48660	Daily	Radiation therapy to left hemipelvis.  3000 cGy in 10 fractions	Pelvic bones	-637	-650					
+radiotherapy	radiotherapy.71848178	Partial Response	C18058	MSB-07313		2000	Not Applicable	C48660	Daily	Radiation therapy to thoracic spine. 2000cGy in 5 fractions	Thoracic Spine	-570	-574					
+radiotherapy	radiotherapy.72005081			MSB-00504		5040	Not Applicable	C48660		radiation	Pelvis	-1665	-1707					
+radiotherapy	radiotherapy.72005545			MSB-00504		900	Not Applicable	C48660		radiation	Pelvis	-1657	-1664					
+radiotherapy	radiotherapy.72057413			MSB-05326		2000	Not Applicable	C48660	Once	Ft Frontal SRS	Frontal Lobe	126	125					
+radiotherapy	radiotherapy.73811515	Complete Response	C159946	MSB-04286		4000	Not Applicable	C48660	Daily	IGRT	Neck	735	707					
+radiotherapy	radiotherapy.73811527	Too Early	C222061	MSB-04286		30	Not Applicable	C48660	Every other day	stereotactic radiation therapy	Thalamus	1064	1050					
+radiotherapy	radiotherapy.74156844	Stable Disease	C18213	MSB-02936		60	Not Applicable	C48660		RADIATION	Upper Lobe of the Right Lung	-543	-586					
+radiotherapy	radiotherapy.74266169	Unknown	C17998	MSB-04627		81	Not Applicable	C48660		XRT	Prostate Gland	-1267	-1487					
+radiotherapy	radiotherapy.74503813			MSB-01776			Not Applicable	C48660		IMRT: Right Brain - Overlapping sites	Brain	-447	-462					
+radiotherapy	radiotherapy.74614219	Unknown	C17998	MSB-07049		8	Not Applicable	C48660		single fraction radiation therapy	Lumbar Spine	23	23					
+radiotherapy	radiotherapy.74943550	Partial Response	C18058	MSB-07456		6000	Limited Radiation	C54225		RADIATION THERAPY	Upper Lobe of the Right Lung	74	39					
+radiotherapy	radiotherapy.76416514			MSB-03475		6000	Not Applicable	C48660	Daily	radiation therapy	Lymph Node Hilum	-1591	-1639					
+radiotherapy	radiotherapy.76519912			MSB-04186		5000	Not Applicable	C48660	Daily	VMAT / Arc Therapy	Retroperitoneal Lymph Node	-1008	-1048					
+radiotherapy	radiotherapy.76520305			MSB-00552		6000	Limited Radiation	C54225		3 Field radiation	Chest Wall	-133	-181					
+radiotherapy	radiotherapy.76521455	Not Assessed	C139527	MSB-09119		400	Not Applicable	C48660	Daily	Palliative radiation	Axilla	119	118					
+radiotherapy	radiotherapy.76785198	Complete Response	C159946	MSB-05815		30	Not Applicable	C48660		HS WB_VMAT	Brain	-529	-543					
+radiotherapy	radiotherapy.76997665			MSB-00552		4500	Limited Radiation	C54225		3 field radiation	Supraclavicular Fossa	-133	-181					
+radiotherapy	radiotherapy.76998038	Stable Disease	C18213	MSB-06093		unknown	Limited Radiation	C54225		Plaque brachy therapy r eye	Eye	-5853	-5860					
+radiotherapy	radiotherapy.76999635			MSB-00710		50	Not Applicable	C48660		RADIATION	Chest Wall	-754	-797					
+radiotherapy	radiotherapy.77139757	Progressive Disease	C35571	MSB-02538		3600	Not Applicable	C48660		prostate radiation	Prostate Gland	-350	-385					
+radiotherapy	radiotherapy.78351848			MSB-07132			Not Applicable	C48660	Daily	3D CRT: Midline Spine - Lumbar, Right Hip	Lumbar Spine	-493	-503					
+radiotherapy	radiotherapy.79993654	Not Assessed	C139527	MSB-07975		4	Limited Radiation	C54225	Daily	Radiation Therapy	Lumbar Region	-98	-104					
+radiotherapy	radiotherapy.81431065	Stable Disease	C18213	MSB-03420		20	Not Applicable	C48660		XRT T2-T6	Thoracic Spine	11	-3					
+radiotherapy	radiotherapy.81638789	Progressive Disease	C35571	MSB-01469		2	Limited Radiation	C54225	Daily	Radiation	Right Lung	-139	-181					
+radiotherapy	radiotherapy.81767435	Not Assessed	C139527	MSB-05450		20	Limited Radiation	C54225	Once	radiation treatment	Cerebellum	448	448					
+radiotherapy	radiotherapy.81769369			MSB-08899		2700	Radiation, NOS	C15313		3D CONFORMAL- spine, 2D_Plan to brain	Brain	112	98					
+radiotherapy	radiotherapy.81829718	Partial Response	C18058	MSB-09710		6000	Not Applicable	C48660		RADIATION THERAPY	Upper Lobe of the Right Lung	-1003	-1045					
+radiotherapy	radiotherapy.82556940			MSB-07162		1800	Not Applicable	C48660		Radiation treatment	Lumbar Spine	-4	-4					
+radiotherapy	radiotherapy.82595803	Too Early	C222061	MSB-06469		30	Not Applicable	C48660	Daily	Radiation	Gastroesophageal Junction	292	270					
+radiotherapy	radiotherapy.82654065			MSB-02368		3000	Not Applicable	C48660	Daily	January	Lumbar Spine	301	287					
+radiotherapy	radiotherapy.82804526			MSB-02457		2400	Not Applicable	C48660	Once	SRS Radiation Therapy	Brain	289	289					
+radiotherapy	radiotherapy.82805292			MSB-03408			Not Applicable	C48660		Radiation treatment	Nasal Cavity	-1531	-1598					
+radiotherapy	radiotherapy.82806068	Unknown	C17998	MSB-03755		200	Radiation, NOS	C15313	Once	Total body irradiation (TBI)	Body	-1009	-1009					
+radiotherapy	radiotherapy.83140181	Stable Disease	C18213	MSB-03767		66	Not Applicable	C48660		Left Lung IMRT	Left Lung	-368	-410					
+radiotherapy	radiotherapy.83229982	Not Assessed	C139527	MSB-03903		3000	Radiation, NOS	C15313	Daily	3DCRT	Brain	-24	-35					
+radiotherapy	radiotherapy.83248976			MSB-02936		20	Not Applicable	C48660	Once	radiation	Occipital Lobe	-230	-230					
+radiotherapy	radiotherapy.83448025			MSB-06935			Not Applicable	C48660		Radiosurgery	Head	-303	-316					
+radiotherapy	radiotherapy.83458055			MSB-03105		1000	Not Applicable	C48660	Daily	radation	Liver	175	171					
+radiotherapy	radiotherapy.83463158	Unknown	C17998	MSB-00047		2400	Not Applicable	C48660	Three times a week	SRT	Brain	-74	-79					
+radiotherapy	radiotherapy.83464291	Complete Response	C159946	MSB-07990		4	Limited Radiation	C54225	Daily	palliative radiotherapy	Thoracic Spine	-1046	-1047					
+radiotherapy	radiotherapy.83955512	Not Assessed	C139527	MSB-08408		20	Radiation, NOS	C15313	Daily	Radiotherapy	Chest	-518	-524					
+radiotherapy	radiotherapy.84168273	Complete Response	C159946	MSB-07990		3	Limited Radiation	C54225	Daily	palliative radiotherapy	Thoracic Spine	-1039	-1043					
+radiotherapy	radiotherapy.84168291	Complete Response	C159946	MSB-07990		3	Limited Radiation	C54225	Daily	palliative radiotherapy	Thoracic Spine	-1035	-1036					
+radiotherapy	radiotherapy.84255743	Not Assessed	C139527	MSB-02636		3	Limited Radiation	C54225	Daily	Radiation	Hip	-45761	-390					
+radiotherapy	radiotherapy.84341346			MSB-00258		2000	Not Applicable	C48660	Daily	radiation Left shoulder	Shoulder	23	17					
+radiotherapy	radiotherapy.84342597			MSB-07289		180	Not Applicable	C48660	Daily	radiation to pelvis	Pelvis	99	64					
+radiotherapy	radiotherapy.84487069	Not Assessed	C139527	MSB-02933		20	Limited Radiation	C54225	Weekly	Gamma Knife SRS	Brain	132	125					
+radiotherapy	radiotherapy.84740375	Partial Response	C18058	MSB-06151		6000	Not Applicable	C48660		Photon - IMRT/VMAT	Right Lung, Inferior Lobe, Medial Basal Segment	-224	-267					
+radiotherapy	radiotherapy.85000786	Complete Response	C159946	MSB-01496		6000	Radiation, NOS	C15313		3D conformal	Chest Wall	239	199					
+radiotherapy	radiotherapy.85053648			MSB-09047			Not Applicable	C48660		Palliative Radiation to Left Femur	Femur	123	119					
+radiotherapy	radiotherapy.85065487	Not Assessed	C139527	MSB-01340		300	Radiation, NOS	C15313	Weekly	Radio therapy	Base of the Skull	-12	-12					
+radiotherapy	radiotherapy.85066042	Complete Response	C159946	MSB-04180		2700	Radiation, NOS	C15313		excision cavity radiation therapy	Right Cerebral Hemisphere	65	63					
+radiotherapy	radiotherapy.85127385	Stable Disease	C18213	MSB-08366		400	Not Applicable	C48660	Daily	Radiation Treatment	Thoracic Spine	-288	-294					
+radiotherapy	radiotherapy.85132768			MSB-04163			Not Applicable	C48660		Gamma knife surgery	Brain	-267	-267					
+radiotherapy	radiotherapy.85220970	Progressive Disease	C35571	MSB-01212		30	Radiation, NOS	C15313	Daily	Radiation	Neck	-28	-41					
+radiotherapy	radiotherapy.85264422			MSB-00710		200	Not Applicable	C48660	Daily	RADIATION BOOST	Chest Wall	-754	-758					
+radiotherapy	radiotherapy.85298801			MSB-03183		400	Not Applicable	C48660	Daily	radiation - left side	Clavicle	-144	-150					
+radiotherapy	radiotherapy.85301690	Not Assessed	C139527	MSB-09617		4000	Not Applicable	C48660	Daily	Lumbar and Thoracic Spine Radiation	Lumbar Spine	-84	-88					
+radiotherapy	radiotherapy.85302410	Unknown	C17998	MSB-06204		60	Not Applicable	C48660		RADIATION  right upper lobe lung mass and right hilar and mediastinal lymph nodes.	Upper Lobe of the Right Lung	-651	-693					
+radiotherapy	radiotherapy.85303102	Partial Response	C18058	MSB-02167		30	Not Applicable	C48660	Daily	Open field AP/PA beam arrangement was used to deliver 30 Gy in 10 equal fractions daily to fields encompassing T2 through L5, including the metastatic lesion at T4.	Thoracic Spine	-731	-742					
+radiotherapy	radiotherapy.85375762			MSB-00258		2000	Not Applicable	C48660	Daily	Radiation R rib	Rib	23	17					
+radiotherapy	radiotherapy.85378166			MSB-03578			Not Applicable	C48660		3D CRT	Humerus	-51	-64					
+radiotherapy	radiotherapy.85708348			MSB-05120		180	Not Applicable	C48660	Daily	VMAT Esophagus	Esophagus	-168	-202					
+radiotherapy	radiotherapy.85709018	Not Assessed	C139527	MSB-00031		2200	Radiation, NOS	C15313		Radiotherapy	Brain	-28	-28					
+radiotherapy	radiotherapy.85709346			MSB-05758		2000	Not Applicable	C48660		Radiation	Lumbar Spine	-133	-141					
+radiotherapy	radiotherapy.86083121			MSB-09518		400	Not Applicable	C48660	Daily	Radiation	Bladder	252	246					
+radiotherapy	radiotherapy.86102489			MSB-03183		400	Not Applicable	C48660	Daily	radiation	T10 Vertebra	-144	-150					
+radiotherapy	radiotherapy.86102494			MSB-03183		400	Not Applicable	C48660	Daily	radiation	Lumbar Spine	-140	-144					
+radiotherapy	radiotherapy.86102506			MSB-03183		400	Not Applicable	C48660	Daily	radiation, left side	Ilium	14	10					
+radiotherapy	radiotherapy.86102522			MSB-03183		400	Not Applicable	C48660	Daily	radiation - right side	Ilium	14	10					
+radiotherapy	radiotherapy.86102524			MSB-03183		400	Not Applicable	C48660	Daily	radiation - right side	Sacrum	14	10					
+radiotherapy	radiotherapy.86121746	Not Assessed	C139527	MSB-08767		8	Not Applicable	C48660	Once	radiotherapy	Rib 6	-749	-749					
+radiotherapy	radiotherapy.86161211			MSB-08854		300	Not Applicable	C48660	Daily	Radiation 3000 cGy R hip 3000 cGy L hip	Hip Joint	-76	-92					
+radiotherapy	radiotherapy.86267704	Complete Response	C159946	MSB-06312		70	Not Applicable	C48660		XRT Prostate/SV/Pelvis	Prostate Gland	-398	-435					
+radiotherapy	radiotherapy.86269394			MSB-07162		600	Not Applicable	C48660	Three times a week	Radiation treatment	Maxillary Sinus	49	40					
+radiotherapy	radiotherapy.86273845	Partial Response	C18058	MSB-07617		3000	Limited Radiation	C54225	Daily	Radiation	Clavicle	-342	-346					
+radiotherapy	radiotherapy.86293907			MSB-04808			Not Applicable	C48660		S/p palliative RT to T6-L1 spine at a dose of 2200 cGY		-46	-59					
+radiotherapy	radiotherapy.86298613	Stable Disease	C18213	MSB-09598		66	Radiation, NOS	C15313	Daily	Intensity Modulated Rapid ARc Radiation	Right Lung	-326	-371					
+radiotherapy	radiotherapy.86328747			MSB-04446			Not Applicable	C48660		Radiation	Breast	140	89					
+radiotherapy	radiotherapy.86352540	Not Assessed	C139527	MSB-09516		70	Radiation, NOS	C15313	Daily	Radiation	Left Lung	329	329					
+radiotherapy	radiotherapy.86377898	Not Assessed	C139527	MSB-02920		60	Not Applicable	C48660		SRS	Chest	-753	-796					
+radiotherapy	radiotherapy.86386610	Not Assessed	C139527	MSB-00124		18	Not Applicable	C48660	Once	SRS	Brain Ventricle	-76	-76					
+radiotherapy	radiotherapy.86642173	Not Assessed	C139527	MSB-01896		800	Radiation, NOS	C15313		radiation therapy	Humerus	336	336					
+radiotherapy	radiotherapy.86768479	Partial Response	C18058	MSB-07975		2000	Not Applicable	C48660	Daily	Radiation	Rib 7	61	55					
+radiotherapy	radiotherapy.86946175	Unknown	C17998	MSB-06839			Not Applicable	C48660		Whole Breast Radiation	Breast	-5218	-5308					
+radiotherapy	radiotherapy.87272328	Stable Disease	C18213	MSB-03425		2000	Not Applicable	C48660	Once	Rt Parietal SRS	Parietal Lobe	-113	-113					
+radiotherapy	radiotherapy.87327264			MSB-02626			Not Applicable	C48660		Radiation	Pelvis	-20	-61					
+radiotherapy	radiotherapy.87380717	Not Assessed	C139527	MSB-05573		30	Radiation, NOS	C15313	Every other day	Radiation	Vagina	257	244					
+radiotherapy	radiotherapy.87386710			MSB-03068		2000	Not Applicable	C48660	Daily	Radiation	Lumbar Spine	56	50					
+radiotherapy	radiotherapy.87487724	Stable Disease	C18213	MSB-07878		266	Radiation, NOS	C15313	Daily	RT to Left Chest Wall and Lymph Node	Chest Wall	276	248					
+radiotherapy	radiotherapy.87488405	Unknown	C17998	MSB-00260		60	Radiation, NOS	C15313	Daily	radiation	Lung	-51	-99					
+radiotherapy	radiotherapy.87488797			MSB-09760		200	Not Applicable	C48660	Once	Radiation	Left Lung	-3333	-3333					
+radiotherapy	radiotherapy.87496392	Unknown	C17998	MSB-02805		40.05	Not Applicable	C48660		SRS	Chest	-200	-222					
+radiotherapy	radiotherapy.87499564			MSB-09760		400	Not Applicable	C48660	Daily	Radiation	Breast	-3136	-3143					
+radiotherapy	radiotherapy.87499567			MSB-09760		400	Not Applicable	C48660		radiation	Pelvis	-3221	-3227					
+radiotherapy	radiotherapy.87499573			MSB-09760		400	Not Applicable	C48660		Radiation	Thigh	-3221	-3221					
+radiotherapy	radiotherapy.87499575			MSB-09760		400	Not Applicable	C48660		Radiation	Arm	-2606	-2673					
+radiotherapy	radiotherapy.87499577			MSB-09760		300	Not Applicable	C48660		Radiation	Pelvis	-73	-86					
+radiotherapy	radiotherapy.87522687	Stable Disease	C18213	MSB-07888		20	Not Applicable	C48660	Daily	Radiation	Femur	74	-295					
+radiotherapy	radiotherapy.87606590			MSB-08600		180	Not Applicable	C48660		Radiation	Pelvis	119	83					
+radiotherapy	radiotherapy.87606597			MSB-08600		180	Not Applicable	C48660		radiation-pelvis boost	Pelvis	124	120					
+radiotherapy	radiotherapy.87653314	Partial Response	C18058	MSB-09710		20	Not Applicable	C48660	Once	RADIATION THERAPY	Brain	-799	-799					
+radiotherapy	radiotherapy.87665035	Stable Disease	C18213	MSB-09710		20	Not Applicable	C48660	Once	RADIATION THERAPY	Frontal Lobe	-597	-597					
+radiotherapy	radiotherapy.87665679	Progressive Disease	C35571	MSB-09710		20	Not Applicable	C48660	Once	RADIATION THERAPY	Brain	-93	-93					
+radiotherapy	radiotherapy.87665753	Progressive Disease	C35571	MSB-09710		20	Not Applicable	C48660	Once	RADIATION THERAPY	Brain	40	40					
+radiotherapy	radiotherapy.87665758	Not Assessed	C139527	MSB-09710		1500	Not Applicable	C48660		RADIATION THERAPY	Brain	139	133					
+radiotherapy	radiotherapy.87692022			MSB-04807		200	Not Applicable	C48660	Daily	Radiation	Breast	-145	-178					
+radiotherapy	radiotherapy.87709978	Partial Response	C18058	MSB-02805		22	Not Applicable	C48660	Once	SRS	Occipital Lobe	-146	-146					
+radiotherapy	radiotherapy.87710026	Unknown	C17998	MSB-02805		35	Not Applicable	C48660		SRS	Liver	-1125	-1133					
+radiotherapy	radiotherapy.87712739	Partial Response	C18058	MSB-02920		30	Limited Radiation	C54225	Every other day	Radiation therapy for brain metastasis	Cerebellum	57	43					
+radiotherapy	radiotherapy.87974672	Too Early	C222061	MSB-05888		300	Not Applicable	C48660	Daily	Radiation	Hip	41	22					
+radiotherapy	radiotherapy.87979104	Unknown	C17998	MSB-09054		4500	Not Applicable	C48660	Daily	RADIATION THERAPY TO PELVIS	Pelvis	-1084	-1119					
+radiotherapy	radiotherapy.88080738			MSB-01772		4000	Not Applicable	C48660	Daily	L spine and R Iliac radiation	Back	333	325					
+radiotherapy	radiotherapy.88080744			MSB-01772		4000	Not Applicable	C48660	Daily	L Spine and R Hip	Pelvis	496	489					
+radiotherapy	radiotherapy.88080754			MSB-01772		4000	Not Applicable	C48660	Daily	R Ischium and PTV L Iliac	Pelvis	640	573					
+radiotherapy	radiotherapy.88087930	Too Early	C222061	MSB-01792		1800	Not Applicable	C48660	Daily	Radiation	Brain	-22	-29					
+radiotherapy	radiotherapy.88262337	Not Assessed	C139527	MSB-00369		10710	Radiation, NOS	C15313		IMRT	Inferior Pubic Ramus	-832	-861					
+radiotherapy	radiotherapy.88265536	Stable Disease	C18213	MSB-07888		400	Not Applicable	C48660	Daily	Radiation	Lumbar Spine	-189	-196					
+radiotherapy	radiotherapy.88265968			MSB-08707		70	Not Applicable	C48660	Daily	Radiation	Prostate Gland	-208	-246					
+radiotherapy	radiotherapy.88267076	Unknown	C17998	MSB-09054		540	Not Applicable	C48660	Three times a week	RADIATION THERAPY TO RECTUM	Rectum	17	-1083					
+radiotherapy	radiotherapy.88267088	Unknown	C17998	MSB-09054		360	Not Applicable	C48660	Twice a week	RADIATION THERAPY TO SEMINAL VESICLES	Seminal Vesicle	19	-1078					
+radiotherapy	radiotherapy.88267093	Unknown	C17998	MSB-09054		2520	Not Applicable	C48660	Daily	RADIATION THERAPY TO PROSTATE	Prostate Gland	-1057	-1076					
+radiotherapy	radiotherapy.88268751	Not Assessed	C139527	MSB-00369		3000	Radiation, NOS	C15313		SBRT	Sternum	-609	-614					
+radiotherapy	radiotherapy.88268783			MSB-00369		2700	Radiation, NOS	C15313		SBRT	Tibia	-271	-279					
+radiotherapy	radiotherapy.88268814	Not Assessed	C139527	MSB-00369		2700	Radiation, NOS	C15313		VMAT	Tibia	-116	-122					
+radiotherapy	radiotherapy.88268859	Not Assessed	C139527	MSB-00369		2700	Radiation, NOS	C15313		SBRT	Cervical Spine	-98	-103					
+radiotherapy	radiotherapy.88277840			MSB-01677		266	Not Applicable	C48660	Daily	radiation	Chest Wall	-309	-331					
+radiotherapy	radiotherapy.88282344			MSB-07289		180	Not Applicable	C48660	Daily	Radiation boost to prostate	Prostate Gland	127	100					
+radiotherapy	radiotherapy.88287827	Unknown	C17998	MSB-05767		2000	Limited Radiation	C54225	Once	Radiation	Cerebellum	500	500					
+radiotherapy	radiotherapy.88310636	Partial Response	C18058	MSB-09993		2200-L 3000-R	Not Applicable	C48660	Daily	Fractionated SRS to the right frontal lobe (3000cGy/5fractions) and SRS to the left frontal lobe (2200cGy)	Frontal Lobe	36	27					
+radiotherapy	radiotherapy.88352407			MSB-08999		200	Extensive Radiation	C16230	Every three days	Radiation Therapy Rt Chest Wall	Chest Wall	-1723	-1759					
+radiotherapy	radiotherapy.88357287			MSB-02538		600	Not Applicable	C48660	Twice a week	T6 SBRT	Thoracic Vertebra	52	24					
+radiotherapy	radiotherapy.88357325			MSB-02538		600	Not Applicable	C48660	Twice a week	Rt Illium SBRT	Ilium	52	39					
+radiotherapy	radiotherapy.88373324	Unknown	C17998	MSB-06525		300	Limited Radiation	C54225	Daily	radiation - SBRT	Prostate Gland	-48	-73					
+radiotherapy	radiotherapy.88375550	Not Assessed	C139527	MSB-06203		60	Radiation, NOS	C15313	Daily	Radiation	Right Lung	41	18					
+radiotherapy	radiotherapy.88381466	Not Assessed	C139527	MSB-08747		700	Not Applicable	C48660	Every other day	SBRT	Rib 8	-92	-106					
+radiotherapy	radiotherapy.88381598	Unknown	C17998	MSB-05030		60	Radiation, NOS	C15313	Daily	Radiation	Left Lung	-646	-646					
+radiotherapy	radiotherapy.88536657	Stable Disease	C18213	MSB-08859		6400	Not Applicable	C48660		RADIATION	Upper Lobe of the Right Lung	-959	-986					
+radiotherapy	radiotherapy.88539909			MSB-02457		300	Not Applicable	C48660	Daily	Radiation therapy	Brain	411	392					
+radiotherapy	radiotherapy.88550809			MSB-01677		250	Not Applicable	C48660	Daily	scar boost radiation	Skin of the Chest	-303	-308					
+radiotherapy	radiotherapy.88717337	Partial Response	C18058	MSB-07866		270	Not Applicable	C48660	Daily	VMAT BILATERAL LUNG	Lung	-919	-954					
+radiotherapy	radiotherapy.88718085	Not Assessed	C139527	MSB-00784		2400	Not Applicable	C48660		SBRT	Thoracic Spine	-1508	-1514					
+radiotherapy	radiotherapy.88742676			MSB-05517		1200	Not Applicable	C48660	Once	L5 SBRT 12 Gy	Lumbar Spine	119	119					
+radiotherapy	radiotherapy.88748971			MSB-08221		1000	Not Applicable	C48660	Daily	LUL SBRT	Left Lung	-1798	-1807					
+radiotherapy	radiotherapy.88751571	Stable Disease	C18213	MSB-01975		20	Not Applicable	C48660	Once	SRS	Temporal Lobe	-454	-454					
+radiotherapy	radiotherapy.88757119			MSB-06324		200	Not Applicable	C48660	Daily	Esophagus PTV 50	Esophagus	-714	-749					
+radiotherapy	radiotherapy.88761339	Stable Disease	C18213	MSB-06077		40.5	Radiation, NOS	C15313	Daily	radiation to the esophagus and stomach with 6MV Photons	Esophagus	347	327					
+radiotherapy	radiotherapy.88765125	Unknown	C17998	MSB-06019		400	Not Applicable	C48660	Daily	3D CRT right posterior fossa 5 FRACTIONS	Head	-883	-889					
+radiotherapy	radiotherapy.88871626			MSB-08221		212	Not Applicable	C48660	Every other day	Left tonsil radiation	Tonsil	-1742	-1792					
+radiotherapy	radiotherapy.88871719			MSB-08221		1000	Not Applicable	C48660	Every other day	RUL SBRT	Right Lung	-580	-594					
+radiotherapy	radiotherapy.88871723			MSB-08221		500	Not Applicable	C48660	Every other day	R 6th Rib	Rib 6	-305	-316					
+radiotherapy	radiotherapy.88968346	Stable Disease	C18213	MSB-08427		2000	Radiation, NOS	C15313	Daily	XRT to Femur	Femur	114	110					
+radiotherapy	radiotherapy.88996562	Unknown	C17998	MSB-09345		200	Not Applicable	C48660	Daily	RADIATION 10 FRACTIONS	Radius Bone	-1337	-1350					
+radiotherapy	radiotherapy.89051175			MSB-02393		11013.3	Not Applicable	C48660		photon beam	Chest Wall	-420	-475					
+radiotherapy	radiotherapy.89058160	Partial Response	C18058	MSB-06356		200	Not Applicable	C48660		RAD Onc IMRT/RA QA	Thorax	-45975	18					
+radiotherapy	radiotherapy.89282447			MSB-02393		10081	Not Applicable	C48660		photon beam	Axillary Lymph Node	-435	-475					
+radiotherapy	radiotherapy.89292056	Not Assessed	C139527	MSB-08604		3000	Not Applicable	C48660		VMAT	Brain	-120	-133					
+radiotherapy	radiotherapy.89300120	Complete Response	C159946	MSB-06312		58.8	Not Applicable	C48660		XRT Prostate/SV/Pelvis	Seminal Vesicle	-398	-435					
+radiotherapy	radiotherapy.89300123	Complete Response	C159946	MSB-06312		50.4	Not Applicable	C48660		XRT Prostate/SV/ Pelvis	Pelvis	-398	-435					
+radiotherapy	radiotherapy.89301100	Unknown	C17998	MSB-02199		20	Not Applicable	C48660		L5-S3 XRT for Palliative Symptom management	Lumbar Spine	128	119					
+radiotherapy	radiotherapy.89302559	Stable Disease	C18213	MSB-05815		30	Not Applicable	C48660		VMAT Thorax	Lung	-529	-543					
+radiotherapy	radiotherapy.89302563	Stable Disease	C18213	MSB-05815		30	Not Applicable	C48660		SBRT Liver	Liver	-3	-9					
+radiotherapy	radiotherapy.89314719			MSB-04174		2200	Not Applicable	C48660		Radiation	Brain	-13	-13					
+radiotherapy	radiotherapy.89425821			MSB-02546		300	Not Applicable	C48660	Daily	radiation	Esophagus	-101	-114					
+radiotherapy	radiotherapy.89601310			MSB-07989		3000	Not Applicable	C48660		RADIATION	Thoracic Spine	-1278	-1295					
+radiotherapy	radiotherapy.89664496			MSB-07092		3000	Not Applicable	C48660		RADIATION	Thoracic Spine	-2267	-2282					
+radiotherapy	radiotherapy.89810005			MSB-01772		400	Not Applicable	C48660	Daily	SBRT	Iliac Crest	675	669					
+radiotherapy	radiotherapy.91318129			MSB-05570		1800	Not Applicable	C48660	Once	stereotactic radiosurgery	Brain	-28	-28					
+radiotherapy	radiotherapy.91318434	Less than Partial Response	C151961	MSB-02391		600	Limited Radiation	C54225	Daily	SBRT	Adrenal Gland	-88	-99					
+radiotherapy	radiotherapy.91344468	Not Assessed	C139527	MSB-05280		5500	Not Applicable	C48660		EBRT to prostate	Prostate Gland	-539	-569					
+radiotherapy	radiotherapy.91344765			MSB-06280		400	Not Applicable	C48660	Daily	3D-Isodose Plan	Thigh	-1183	-1189					
+radiotherapy	radiotherapy.91347424	Not Assessed	C139527	MSB-05280		2700	Not Applicable	C48660		SBRT to pelvic lymph nodes	Pelvic Lymph Node	-562	-568					
+radiotherapy	radiotherapy.91367264	Complete Response	C159946	MSB-03475		1000	Not Applicable	C48660	Every other day	SBRT	Left Lung	302	293					
+radiotherapy	radiotherapy.91396219	Unknown	C17998	MSB-01212		20	Radiation, NOS	C15313	Daily	Radiation	Hip	-476	-482					
+radiotherapy	radiotherapy.91416669			MSB-00971			Not Applicable	C48660		Radiation with tissue boost	Prostate Gland	-493	-529					
+radiotherapy	radiotherapy.91455553	Not Assessed	C139527	MSB-08747		700	Not Applicable	C48660	Every other day	SBRT	Skull	-8	-18					
+radiotherapy	radiotherapy.91487178	Unknown	C17998	MSB-03006		250	Not Applicable	C48660	Daily	whole brain radiation	Brain	-13	-24					
+radiotherapy	radiotherapy.91640056	Stable Disease	C18213	MSB-07866		200	Not Applicable	C48660	Daily	VMAT RUL AND LYMPH NODES 30 FRACTIONS	Upper Lobe of the Right Lung	-80	-134					
+radiotherapy	radiotherapy.91777919			MSB-06280		400	Not Applicable	C48660	Daily	3D Isodose plan	Pelvis	-84	-90					
+radiotherapy	radiotherapy.92464419			MSB-01792		20	Not Applicable	C48660	Daily	Radiation	Rib	169	163					
+radiotherapy	radiotherapy.92471756			MSB-00404		4256	Not Applicable	C48660	Daily	radiation	Chest Wall	19	-3					
+radiotherapy	radiotherapy.92692707			MSB-04119		1000	Not Applicable	C48660	Three times a week	SBRT RT RLL	Right Lung	-175	-311					
+radiotherapy	radiotherapy.92879781			MSB-07092		3000	Not Applicable	C48660		RADIATION	Lumbar Spine	-2267	-2282					
+radiotherapy	radiotherapy.92879785			MSB-07092		1600	Not Applicable	C48660		RADIATION	Femoral Neck	-2267	-2282					
+radiotherapy	radiotherapy.92879790			MSB-07092		1600	Not Applicable	C48660		RADIATION	Pelvis	-2267	-2282					
+radiotherapy	radiotherapy.92881395			MSB-09345		2000	Not Applicable	C48660		3D CRT	Hip	113	107					
+radiotherapy	radiotherapy.92881397			MSB-09345		2000	Not Applicable	C48660		3D CRT	Lumbar Spine	113	107					
+radiotherapy	radiotherapy.92885309	Not Assessed	C139527	MSB-05570		300	Limited Radiation	C54225	Daily	CONSOLIDATIVE THORACIC IRRADIATION Left Hilum	Hilar Area of the Lung	105	83					
+radiotherapy	radiotherapy.92897188			MSB-08334			Not Applicable	C48660		Radiation	Pelvis	127	63					
+radiotherapy	radiotherapy.92900849			MSB-00063			Not Applicable	C48660		SBRT	L1 Vertebra	-622	-637					
+radiotherapy	radiotherapy.92900851			MSB-00063			Not Applicable	C48660		SBRT	Rib	415	411					
+radiotherapy	radiotherapy.92936658			MSB-04206		3000	Not Applicable	C48660		3D CRT	Rectosigmoid Colon	-784	-798					
+radiotherapy	radiotherapy.93033600			MSB-07989		3000	Not Applicable	C48660		RADIATION	Lumbar Spine	-1278	-1295					
+radiotherapy	radiotherapy.93033604			MSB-07989		2000	Not Applicable	C48660		RADIATION	Humerus	-1278	-1295					
+radiotherapy	radiotherapy.93033609			MSB-07989		800	Not Applicable	C48660		RADIATION	Rib	-1278	-1295					
+radiotherapy	radiotherapy.93225637			MSB-09782		800	Not Applicable	C48660		Radiation	Hip	-283	-283					
+radiotherapy	radiotherapy.93239118			MSB-01307		4500	Not Applicable	C48660		Radiation	Adrenal Gland	534	530					
+radiotherapy	radiotherapy.93244652			MSB-08324			Not Applicable	C48660		Radiation	Pelvis	387	367					
+radiotherapy	radiotherapy.93268848	Partial Response	C18058	MSB-00958		6600	Not Applicable	C48660		RADIATION- LUL AND LYMPH NODES	Upper Lobe of the Left Lung	-244	-294					
+radiotherapy	radiotherapy.93277388	Stable Disease	C18213	MSB-08853		200	Radiation, NOS	C15313	Daily	IMRT 4D CT	Upper Lobe of the Left Lung	-54	-97					
+radiotherapy	radiotherapy.93284317			MSB-08289		300	Not Applicable	C48660		Radiation	Neck	354	341					
+radiotherapy	radiotherapy.93288314			MSB-05460		30	Not Applicable	C48660		Radiation	Brain	309	296					
+radiotherapy	radiotherapy.93289047			MSB-03408		3000	Not Applicable	C48660		palliative radiation therapy	Sacrum	299	285					
+radiotherapy	radiotherapy.93299715	Stable Disease	C18213	MSB-08859		6000	Not Applicable	C48660		RADIATION	Upper Lobe of the Left Lung	-959	-986					
+radiotherapy	radiotherapy.93349737	Not Assessed	C139527	MSB-08371		4600	Not Applicable	C48660	Daily	VMAT	Pelvic Lymph Node	-217	-247					
+radiotherapy	radiotherapy.93350105	Partial Response	C18058	MSB-02562		200	Radiation, NOS	C15313	Daily	VMAT/Arc Therapy 4D CT	Upper Lobe of the Left Lung	-145	-184					
+radiotherapy	radiotherapy.93352563	Partial Response	C18058	MSB-02408		6000	Not Applicable	C48660		RADIATION- HIGRT RLL, RUL	Lung	-835	-848					
+radiotherapy	radiotherapy.93355250	Partial Response	C18058	MSB-02408		5000	Not Applicable	C48660		RADIATION HIGRT	Inguinal Lymph Node	-835	-848					
+radiotherapy	radiotherapy.93355257	Partial Response	C18058	MSB-02408		500	Not Applicable	C48660		HIGRT  L MEDIAL LUNG	Left Lung, Inferior Lobe, Medial Basal Segment	-721	-736					
+radiotherapy	radiotherapy.93358417	Not Assessed	C139527	MSB-08371		8000	Not Applicable	C48660	Daily	VMAT	Prostate Gland	-191	-216					
+radiotherapy	radiotherapy.93692689	Stable Disease	C18213	MSB-07353		8500	Radiation, NOS	C15313		therapy plaque consisting of 13 iodine 125 seeds	Sclera	-102	-106					
+radiotherapy	radiotherapy.93779158	Too Early	C222061	MSB-07864		1200	Not Applicable	C48660	Daily	Radiation		803	790					
+radiotherapy	radiotherapy.93922417			MSB-04163			Not Applicable	C48660		Gamma knife surgery	Brain	-265	-265					
+radiotherapy	radiotherapy.94210600			MSB-08631		60	Not Applicable	C48660		Proton Beam Radiation to LLL	Left Lung	508	488					
+radiotherapy	radiotherapy.94210633			MSB-08631		40	Not Applicable	C48660		SBRT to LLL	Left Lung	531	520					
+radiotherapy	radiotherapy.94210637			MSB-08631		40	Not Applicable	C48660		Proton beam radiation to RLL	Right Lung	625	615					
+radiotherapy	radiotherapy.94210640			MSB-08631		34.98	Not Applicable	C48660		Proton beam radiation to L iliac bone	Iliac Crest	794	783					
+radiotherapy	radiotherapy.94237182			MSB-00906		20	Not Applicable	C48660	Daily	IMRT	Jejunum	875	868					
+radiotherapy	radiotherapy.94237200			MSB-00906		2000	Not Applicable	C48660	Daily	SRS Gamma Knife	Brain	880	880					
+radiotherapy	radiotherapy.94237209			MSB-00906		2000	Not Applicable	C48660	Daily	SRS Gamma Knife	Brain	883	883					
+radiotherapy	radiotherapy.95356652			MSB-08999		200	Extensive Radiation	C16230	Every three days	RT Chest Wall	Chest Wall	-1722	-1760					
+radiotherapy	radiotherapy.95356655			MSB-08999		200	Extensive Radiation	C16230	Daily	RT chest wall boost scar	Chest Wall	-1718	-1718					
+radiotherapy	radiotherapy.95356659			MSB-08999		200	Extensive Radiation	C16230	Every other day	RT SCLV Axilla	Chest	-1722	-1760					
+radiotherapy	radiotherapy.95356665			MSB-08999		200	Extensive Radiation	C16230	Daily	RT IMN boost	Chest	-1714	-1718					
+radiotherapy	radiotherapy.95356673			MSB-08999		400	Limited Radiation	C54225	Daily	Whole Brain	Brain	224	218					
+radiotherapy	radiotherapy.95520785			MSB-01772		400	Not Applicable	C48660	Daily	radiation	Humerus	866	860					
+radiotherapy	radiotherapy.95605909	Partial Response	C18058	MSB-09737		1100	Not Applicable	C48660	Daily	SBRT RLL Lung	Lung	1151	1147					
+radiotherapy	radiotherapy.95605911	Partial Response	C18058	MSB-09737		1100	Not Applicable	C48660	Daily	SBRT RUL Lung	Lung	1151	1147					
+radiotherapy	radiotherapy.95605920	Stable Disease	C18213	MSB-09737		1000	Not Applicable	C48660	Daily	SBRT hepatic segment 3	Liver	1340	1336					
+radiotherapy	radiotherapy.95971311			MSB-04808		3000	Not Applicable	C48660		whole brain radiation with concurrent memantine	Brain	305	294					
+radiotherapy	radiotherapy.95999199	Not Assessed	C139527	MSB-06203		30	Radiation, NOS	C15313	Daily	radiation	Brain	235	235					
+radiotherapy	radiotherapy.95999285	Not Assessed	C139527	MSB-05030		30	Radiation, NOS	C15313	Daily	Radiation	Right Lung	161	157					
+radiotherapy	radiotherapy.96009571	Unknown	C17998	MSB-03105		5000	Not Applicable	C48660	Daily	Radiation	Left Lung	427	423					
+radiotherapy	radiotherapy.96081009			MSB-00047		2400	Not Applicable	C48660	Once	SRS	Occipital Lobe	440	440					
+radiotherapy	radiotherapy.96125783	Stable Disease	C18213	MSB-09027		55	Radiation, NOS	C15313	Daily	SRS to Right Upper Lung Nodule	Right Lung	1535	1531					
+radiotherapy	radiotherapy.96128044	Not Assessed	C139527	MSB-08853		600	Radiation, NOS	C15313	Once	SRS/SBRT CT	Frontal Lobe	36	36					
+radiotherapy	radiotherapy.96128061	Not Assessed	C139527	MSB-08853		900	Radiation, NOS	C15313	Once	SRS/SBRT CT	Parietal Lobe	36	36					
+radiotherapy	radiotherapy.96128069	Not Assessed	C139527	MSB-08853		900	Radiation, NOS	C15313	Once	SRS/SBRT CT	Parietal Lobe	36	36					
+radiotherapy	radiotherapy.96128088	Not Assessed	C139527	MSB-08853		2200	Radiation, NOS	C15313	Once	SRS/SBRT CT	Occipital Lobe	36	36					
+radiotherapy	radiotherapy.96128094	Not Assessed	C139527	MSB-08853		2200	Radiation, NOS	C15313	Once	SRS/SBRT CT	Parietal Lobe	36	36					
+radiotherapy	radiotherapy.96128103	Not Assessed	C139527	MSB-08853		2200	Radiation, NOS	C15313	Once	SRS/SBRT CT	Temporal Lobe	36	36					
+radiotherapy	radiotherapy.96128139	Not Assessed	C139527	MSB-08853		700	Radiation, NOS	C15313	Daily	SRS/SBRT CT	Frontal Lobe	47	42					
+radiotherapy	radiotherapy.96128152	Not Assessed	C139527	MSB-08853		550	Radiation, NOS	C15313	Daily	SRS/SBRT CT	Parietal Lobe	47	42					
+radiotherapy	radiotherapy.96128168	Not Assessed	C139527	MSB-08853		550	Radiation, NOS	C15313	Daily	SRS/SBRT CT	Parietal Lobe	47	42					
+radiotherapy	radiotherapy.96128185	Not Assessed	C139527	MSB-08853		600	Radiation, NOS	C15313	Daily	SRS/SBRT CT	Frontal Lobe	47	42					
+radiotherapy	radiotherapy.96128229	Not Assessed	C139527	MSB-08853		2200	Radiation, NOS	C15313	Once	SRS/SBRT CT	Parietal Lobe	100	100					
+radiotherapy	radiotherapy.96371507	Stable Disease	C18213	MSB-05815		25	Not Applicable	C48660		WBRT ReTx FIF	Brain	392	374					
+radiotherapy	radiotherapy.97284531	Not Assessed	C139527	MSB-09516		30	Radiation, NOS	C15313	Daily	Whole Brain	Brain	-276	-287					
+radiotherapy	radiotherapy.97775591	Partial Response	C18058	MSB-02920		20	Limited Radiation	C54225	Once	Radiation therapy for metastatic disease to brain	Frontal Lobe	57	57					
+radiotherapy	radiotherapy.98242895	Unknown	C17998	MSB-02805		20	Limited Radiation	C54225	Once	radiation	Brain	55	55					
+radiotherapy	radiotherapy.98248228	Unknown	C17998	MSB-02805			Not Applicable	C48660	Every other day	radiation	Adrenal Gland	95	55					
