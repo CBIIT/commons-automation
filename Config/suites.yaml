@@ -14,13 +14,13 @@
 #
 # Apps not listed here keep legacy markers: all cases regression; TC01_* also smoke.
 
-# CCDI functional controls are run explicitly by folder/file. Preserve the
-# existing static smoke/regression selection without external-site checks.
+# CCDI regression includes static pages and functional controls.
 CCDI:
   smoke:
     - "static/TC01_*.xlsx"
   regression:
     - "static/TC*.xlsx"
+    - "functional/TC*.xlsx"
 
 # ---------------------------------------------------------------------------
 # GC — General Commons

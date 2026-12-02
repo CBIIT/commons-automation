@@ -1,7 +1,7 @@
 """Navigation helper checks against a local HTTP fixture; no external sites."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Thread
+from threading import Event, Thread
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -19,11 +19,18 @@ ROOT = Path(__file__).resolve().parents[2]
 
 @pytest.fixture
 def control_site():
+    release_image = Event()
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_args):
             pass
 
         def do_GET(self):
+            if self.path in ("/pending.gif", "/pending.js"):
+                release_image.wait(timeout=5)
+                self.send_response(204)
+                self.end_headers()
+                return
             if self.path == "/redirect":
                 self.send_response(302)
                 self.send_header("Location", "/right")
@@ -35,6 +42,8 @@ def control_site():
             body = '''<html><head><title>Local navigation fixture</title></head><body>
                 <h1 class="introTextTitle1">Home navigation fixture</h1>
                 <a id="good" href="/right">Good</a>
+                <a id="loading" href="/loading">Loading media</a>
+                <a id="loading-script" href="/loading-script">Loading script</a>
                 <a id="wrong" href="/right" onclick="event.preventDefault();location.href='/wrong'">Wrong</a>
                 <a id="redirect" href="/redirect" target="_blank">Redirect</a>
                 <a id="missing" href="/missing" target="_blank">Missing</a>
@@ -43,12 +52,17 @@ def control_site():
                     src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
                 </a>
                 </body></html>'''
+            if self.path == "/loading":
+                body = body.replace("</body>", '<img src="/pending.gif"></body>')
+            if self.path == "/loading-script":
+                body = body.replace("</body>", '<script src="/pending.js"></script></body>')
             self.wfile.write(body.encode())
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     yield f"http://127.0.0.1:{server.server_port}"
+    release_image.set()
     server.shutdown()
     server.server_close()
     thread.join(timeout=3)
@@ -66,6 +80,7 @@ def functional_app(page, control_site, tmp_path):
     app.failures = []
     app.results = []
     app.CONTROL_TIMEOUT_MS = 1000
+    app.NAVIGATION_TIMEOUT_MS = 1000
     page.goto(app.settings.url)
     return app
 
@@ -83,6 +98,13 @@ def test_verified_redirect_passes_and_new_tab_is_closed(functional_app, control_
     assert not functional_app.failures
     assert "HTTP redirect verified" in functional_app._control_checks[0][2]
     assert len(functional_app.page.context.pages) == 1
+
+
+@pytest.mark.parametrize("key", ["loading", "loading-script"])
+def test_visible_destination_passes_while_external_assets_are_loading(functional_app, control_site, key):
+    functional_app.verify_link_navigation(key, control_site + "/" + key)
+    assert not functional_app.failures
+    assert functional_app._control_checks[0][2] == control_site + "/" + key
 
 
 def test_configured_spa_landing_is_verified_explicitly(functional_app, control_site):
@@ -128,12 +150,13 @@ def test_destination_comparison_rejects_wrong_host_fragment_and_query(actual, ex
 def test_functional_case_is_discoverable_and_does_not_invoke_static_checks():
     path = ROOT / "Testcases/CCDI/functional/TC01_CCDI_Verify_HomePage_Controls.xlsx"
     assert profile_for_case_path(path).fixture == "ccdi"
-    assert suite_markers_for_excel_case(path) == frozenset()
+    assert suite_markers_for_excel_case(path) == frozenset({"regression"})
     wb = openpyxl.load_workbook(path, read_only=True)
     try:
         rows = list(wb["Steps"].values)[2:]
         assert all(row[1] not in ("verify_static_data", "verify_home_page", "verify_home_controls") for row in rows)
         assert all(not str(row[4] or "").lower().startswith("mailto:") for row in rows)
-        assert sum(row[1] in ("verify_link_navigation", "verify_carousel_link", "verify_home_control_action") for row in rows) == 79
+        assert all(row[3] != "SocialInstagramLink" for row in rows)
+        assert sum(row[1] in ("verify_link_navigation", "verify_carousel_link", "verify_home_control_action") for row in rows) == 78
     finally:
         wb.close()
