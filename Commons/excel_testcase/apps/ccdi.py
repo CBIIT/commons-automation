@@ -14,6 +14,15 @@ if TYPE_CHECKING:
     from Commons.apps.base import BaseApp
 
 CCDI_EXCEL_ACTIONS = [
+    "load_news_source",
+    "select_news_category",
+    "verify_news_category_content",
+    "verify_news_category_filtering",
+    "verify_news_data_update_controls",
+    "verify_news_pagination",
+    "verify_news_article_links",
+    "write_news_results",
+
     "accept_banner",
     "click",
     "verify_static_data",
@@ -21,6 +30,12 @@ CCDI_EXCEL_ACTIONS = [
     "verify_home_controls",
     "verify_about_page_data",
     "verify_link_navigation",
+    "verify_resource_link_navigation",
+    "write_resource_control_results",
+    "load_release_notes_source",
+    "open_news_release_notes",
+    "verify_news_release_notes_data",
+    "write_release_notes_results",
     "verify_carousel_link",
     "verify_home_control_action",
     "write_home_control_results",
@@ -78,12 +93,20 @@ def _ccdi_method_to_step() -> dict:
         "verify_home_controls": lambda _a: ("verify_home_controls", "", "", ""),
         "verify_about_page_data": lambda _a: ("verify_about_page_data", "", "", ""),
         "verify_link_navigation": lambda a: _control("verify_link_navigation", a),
+        "verify_resource_link_navigation": lambda a: _control("verify_resource_link_navigation", a),
+        "write_resource_control_results": lambda _a: ("write_resource_control_results", "", "", ""),
+        "load_release_notes_source": lambda a: ("load_release_notes_source", "", str_arg(a[0]), ""),
+        "open_news_release_notes": lambda _a: ("open_news_release_notes", "", "", ""),
+        "verify_news_release_notes_data": lambda _a: ("verify_news_release_notes_data", "", "", ""),
+        "write_release_notes_results": lambda _a: ("write_release_notes_results", "", "", ""),
         "verify_carousel_link": lambda a: _control("verify_carousel_link", a),
         "verify_home_control_action": lambda a: _control("verify_home_control_action", a),
         "write_home_control_results": lambda _a: ("write_home_control_results", "", "", ""),
     }
     for action in ("load_publications_source", "select_publication_category", "verify_publications_category", "verify_publications_partition", "search_publications", "submit_publications_search", "clear_publications_search", "verify_publications_search", "verify_publications_reset", "verify_empty_publications_search", "write_publication_results"):
         methods[action] = lambda args, action=action: _publication(action, args)
+    for action in ('load_news_source', 'select_news_category', 'verify_news_category_content', 'verify_news_category_filtering', 'verify_news_data_update_controls', 'verify_news_pagination', 'verify_news_article_links', 'write_news_results'):
+        methods[action] = lambda args, action=action: (action, "", str_arg(args[0]) if args else "", "")
     return methods
 
 
@@ -119,11 +142,26 @@ register_profile(
         parse_test_function=_parse_ccdi_test_function,
         case_subdirs=CCDI_CASE_SUBDIRS,
         extra_handlers={
+            "load_news_source": lambda app, _p, a, _f, _e: app.load_news_source(a),
+            "select_news_category": lambda app, _p, a, _f, _e: app.select_news_category(a),
+            "verify_news_category_content": lambda app, _p, a, _f, _e: app.verify_news_category_content(a),
+            "verify_news_category_filtering": lambda app, _p, a, _f, _e: app.verify_news_category_filtering(),
+            "verify_news_data_update_controls": lambda app, _p, a, _f, _e: app.verify_news_data_update_controls(),
+            "verify_news_pagination": lambda app, _p, a, _f, _e: app.verify_news_pagination(),
+            "verify_news_article_links": lambda app, _p, a, _f, _e: app.verify_news_article_links(),
+            "write_news_results": lambda app, _p, a, _f, _e: app.write_news_results(_e),
+
             "click": _click_step,
             "verify_home_page": lambda app, _p, _a, _f, _e: app.verify_home_page(),
             "verify_home_controls": lambda app, _p, _a, _f, _e: app.verify_home_controls(),
             "verify_about_page_data": lambda app, _p, _a, _f, _e: app.verify_about_page_data(),
             "verify_link_navigation": lambda app, p, a, f, _e: app.verify_link_navigation(repo_key(p, a), f),
+            "verify_resource_link_navigation": lambda app, p, a, f, _e: app.verify_resource_link_navigation(repo_key(p, a), f),
+            "write_resource_control_results": lambda app, _p, _a, _f, _e: app.write_resource_control_results(),
+            "load_release_notes_source": lambda app, _p, a, _f, _e: app.load_release_notes_source(a or "news/releaseNotesData.md"),
+            "open_news_release_notes": lambda app, _p, _a, _f, _e: app.open_news_release_notes(),
+            "verify_news_release_notes_data": lambda app, _p, _a, _f, _e: app.verify_news_release_notes_data(),
+            "write_release_notes_results": lambda app, _p, _a, _f, _e: app.write_release_notes_results(),
             "verify_carousel_link": lambda app, p, a, f, _e: app.verify_carousel_link(repo_key(p, a), f),
             "verify_home_control_action": lambda app, p, a, f, _e: app.verify_home_control_action(repo_key(p, a), f),
             "write_home_control_results": lambda app, _p, _a, _f, _e: app.write_home_control_results(),
