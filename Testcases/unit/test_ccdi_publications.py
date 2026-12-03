@@ -8,7 +8,7 @@ from unittest.mock import Mock, call
 import pytest
 
 from Commons.apps.ccdi import CCDI
-from Commons.apps.ccdi.publications import load_release_publications, normalize, publication_urls_match, review_publications, summary_matches
+from Commons.apps.ccdi.publications import load_release_publications, normalize_publication_text, publication_urls_match, review_publications, publication_summaries_match
 from Commons.excel_testcase.runner import run_testcase_excel
 
 pytestmark = pytest.mark.unit
@@ -51,15 +51,15 @@ def test_release_updates_override_format_equivalent_ids_and_skip_drafts(monkeypa
     ("Shortened without an ellipsis", "Shortened without an ellipsis and more", False),
 ])
 def test_summary_comparison_requires_exact_text_or_explicit_matching_truncation(actual, expected, match):
-    assert summary_matches(actual, expected) is match
+    assert publication_summaries_match(actual, expected) is match
 
 
 def test_pdf_filename_and_url_comparisons_do_not_accept_wrong_destinations():
     assert publication_urls_match("https://assets.example/Study%20report.pdf", "Study report.pdf")
     assert not publication_urls_match("https://assets.example/Wrong.pdf", "Study report.pdf")
     assert not publication_urls_match("https://wrong.example/Study.pdf", "https://right.example/Study.pdf")
-    assert normalize("\ufeff\u2060ID\u00a0") == "ID"
-    assert normalize("CCDI-Ecosystem") != normalize("CCDI Ecosystem")
+    assert normalize_publication_text("\ufeff\u2060ID\u00a0") == "ID"
+    assert normalize_publication_text("CCDI-Ecosystem") != normalize_publication_text("CCDI Ecosystem")
 
 
 def test_review_reports_changes_without_mutating_the_expected_baseline():
@@ -75,10 +75,10 @@ def test_review_reports_changes_without_mutating_the_expected_baseline():
 def test_pagination_does_not_accept_repeated_cards_as_complete_results():
     app = CCDI.__new__(CCDI)
     app.page = Mock()
-    app._publication_count = Mock(return_value=2)
-    app._read_publication_page = Mock(return_value=[{"id": "duplicate"}, {"id": "duplicate"}])
+    app._read_publication_result_count = Mock(return_value=2)
+    app._read_publications_on_current_page = Mock(return_value=[{"id": "duplicate"}, {"id": "duplicate"}])
     with pytest.raises(AssertionError, match="Repeated publication"):
-        app._collect_publication_pages()
+        app._collect_publications_across_pages()
 
 
 def test_publication_excel_exposes_navigation_and_loads_source_explicitly():

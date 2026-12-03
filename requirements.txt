@@ -8,3 +8,4 @@ PyYAML>=6.0
 neo4j>=5.20              # Bolt driver: Memgraph (C3DC, GC) and Neo4j (ICDC, Bento)
 Pillow>=10.0            # Validate downloaded chart image content
 pypdf>=5.0              # Validate downloaded chart PDF documents
+markdown-it-py>=3.0     # Parse approved CCDI release-note Markdown

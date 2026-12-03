@@ -46,6 +46,9 @@ class HomePageControls:
 
     # These opt-in Excel actions use the app's page, settings and result storage.
     CONTROL_TIMEOUT_MS = 15000
+    # A popup is reported after its initial response starts loading. External
+    # resources can need longer than local Home controls to reach that point.
+    NAVIGATION_TIMEOUT_MS = 30000
 
     @staticmethod
     def _control_url_matches(actual, expected, *, document=False):
@@ -130,6 +133,7 @@ class HomePageControls:
         """
         assert urlsplit(expected).scheme in ("http", "https"), "Only web links are included; email/signup are excluded"
         source = source or expected
+        timeout = self.NAVIGATION_TIMEOUT_MS
         assert urlsplit(source).scheme in ("http", "https"), "Email links are excluded from functional checks"
         xpath = self.repo.xpath(key)
         raw = self.ui.loc(xpath).first
@@ -169,15 +173,16 @@ class HomePageControls:
         self.page.context.on("response", capture)
         try:
             if el.get_attribute("target") == "_blank":
-                with self.page.expect_popup(timeout=self.CONTROL_TIMEOUT_MS) as event:
+                with self.page.expect_popup(timeout=timeout) as event:
                     click_target.click(timeout=self.CONTROL_TIMEOUT_MS, no_wait_after=True)
                 destination = event.value
             else:
                 click_target.click(timeout=self.CONTROL_TIMEOUT_MS, no_wait_after=True)
                 destination = self.page
             self._control_destination = destination
-            destination.wait_for_url(lambda url: self._control_url_matches(str(url), expected) or redirected(destination), timeout=self.CONTROL_TIMEOUT_MS)
-            destination.wait_for_load_state("domcontentloaded", timeout=self.CONTROL_TIMEOUT_MS)
+            # External scripts/media can hold lifecycle events after content is
+            # visible. Wait for navigation to commit, then assert usable content.
+            destination.wait_for_url(lambda url: self._control_url_matches(str(url), expected) or redirected(destination), wait_until="commit", timeout=timeout)
             expect(destination.locator("body")).to_be_visible(timeout=self.CONTROL_TIMEOUT_MS)
             expect(destination.locator("body")).not_to_have_text(re.compile(r"^\s*$"), timeout=self.CONTROL_TIMEOUT_MS)
             for response in documents:

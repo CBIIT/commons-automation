@@ -8,13 +8,16 @@ from Commons.base_app import BaseApp, StatSpec
 from Commons.apps.ccdi.aboutpage import AboutPage
 from Commons.apps.ccdi.homepage import HomePageControls
 from Commons.apps.ccdi.publications import PublicationsPage
+from Commons.apps.ccdi.resources import ResourcesPageControls
+from Commons.apps.ccdi.news import NewsPage
+from Commons.apps.ccdi.release_notes import ReleaseNotesPage
 
 # ---------------------------------------------------------------------------
 # App adapter (static pages + handoff to C3DC Explore)
 # ---------------------------------------------------------------------------
 
 
-class CCDI(HomePageControls, AboutPage, PublicationsPage, BaseApp):
+class CCDI(NewsPage, HomePageControls, AboutPage, PublicationsPage, ResourcesPageControls, ReleaseNotesPage, BaseApp):
     NAME = "CCDI"
     BANNER_KEYS = ["Navbar/WarningBan_Continue_Btn"]
     STATIC_DATA_EXCEL = "CCDI_StaticData.xlsx"
