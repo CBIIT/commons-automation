@@ -1,4 +1,5 @@
 """Navigation helper checks against a local HTTP fixture; no external sites."""
+from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Event, Thread
@@ -41,6 +42,11 @@ def control_site():
             self.end_headers()
             body = '''<html><head><title>Local navigation fixture</title></head><body>
                 <h1 class="introTextTitle1">Home navigation fixture</h1>
+                <button id="resources-menu" onclick="const m=document.getElementById('resources-menu-items');m.hidden=!m.hidden">Resources</button>
+                <div id="resources-menu-items" hidden>
+                  <a id="resource-internal" href="/right">Internal resource</a>
+                  <a id="resource-external" href="/right" target="_blank">External resource</a>
+                </div>
                 <a id="good" href="/right">Good</a>
                 <a id="loading" href="/loading">Loading media</a>
                 <a id="loading-script" href="/loading-script">Loading script</a>
@@ -98,6 +104,40 @@ def test_verified_redirect_passes_and_new_tab_is_closed(functional_app, control_
     assert not functional_app.failures
     assert "HTTP redirect verified" in functional_app._control_checks[0][2]
     assert len(functional_app.page.context.pages) == 1
+
+
+def test_resources_menu_handles_new_tabs_and_same_tab_navigation(functional_app, control_site):
+    app = functional_app
+    app.repo.xpath.side_effect = lambda key: (
+        "//button[@id='resources-menu']" if key == "Navbar/Resources-Btn" else
+        f"//a[@id='{key.rsplit('/', 1)[-1]}']" if key.startswith("Static/ResourcesPage/") else
+        "//h1")
+    for link in ("resource-external", "resource-external", "resource-internal", "resource-external"):
+        app.verify_resource_link_navigation("Static/ResourcesPage/" + link, control_site + "/right")
+    assert not app.failures
+    assert len(app._control_checks) == 4
+    assert len(app.page.context.pages) == 1
+    assert app.page.url == control_site + "/home"
+    app.write_resource_control_results()
+    assert (app.output_dir / "Output_TC03_CCDI_Verify_ResourcesPage_Controls.xlsx").exists()
+    assert not (app.output_dir / "Output_TC01_CCDI_Verify_HomePage_Controls.xlsx").exists()
+
+
+def test_resources_case_covers_every_dropdown_link_and_is_in_regression():
+    path = ROOT / "Testcases/CCDI/functional/TC03_CCDI_Verify_ResourcesPage_Controls.xlsx"
+    assert profile_for_case_path(path).fixture == "ccdi"
+    assert suite_markers_for_excel_case(path) == frozenset({"regression"})
+    with closing(openpyxl.load_workbook(path, read_only=True)) as wb:
+        assert wb["Steps"]["A2"].value is None
+        rows = list(wb["Steps"].values)[2:]
+    with closing(openpyxl.load_workbook(ROOT / "InputFiles/CCDI/CCDI_StaticData.xlsx", read_only=True)) as wb:
+        links = {row[0] for row in list(wb["ResourcesPage"].values)[1:] if row[0]}
+    checks = [row for row in rows if row[1] == "verify_resource_link_navigation"]
+    assert len(checks) == len(links) == 11
+    assert {row[3] for row in checks} == links
+    assert all(row[2] == "Static/ResourcesPage" and row[4] for row in checks)
+    assert all(row[1] != "verify_static_data" for row in rows)
+    assert [row[1] for row in rows[-2:]] == ["write_resource_control_results", "assert_no_failures"]
 
 
 @pytest.mark.parametrize("key", ["loading", "loading-script"])

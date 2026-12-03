@@ -1,0 +1,6 @@
+{
+  "source_url": "https://github.com/CBIIT/CCDI_Hub_Static_Contents/blob/dev/releaseNotesData.md",
+  "sha256": "6ec8adbc78abc30d13c6ecd34d65ef7465d115ee473792e93f8ba4c3d844e425",
+  "baseline": "User-provided approved snapshot; verified against dev before implementation.",
+  "maintenance": "Replace the Markdown with the approved deployed content and review its diff. Optionally update sha256 after approval. A hash change is informational; tests compare the current input with the UI and record both hashes without fetching or updating the baseline."
+}
