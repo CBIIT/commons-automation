@@ -1,0 +1,6 @@
+{
+  "source_url": "https://github.com/CBIIT/CCDI_Hub_Static_Contents/blob/qa/faqData.md",
+  "sha256": "faf3bd7acff91ef3c0ce2e1ac90baaaa5721151e8dd11e6cf1dcaf60a62d3d9f",
+  "baseline": "User-provided QA branch content snapshot. Expected data is never replaced from UI observations.",
+  "maintenance": "Replace with reviewed deployed Markdown. Hash changes are informational; source and UI mismatches remain failures."
+}

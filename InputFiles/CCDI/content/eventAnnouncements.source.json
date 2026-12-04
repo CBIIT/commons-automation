@@ -1,0 +1,6 @@
+{
+  "source_url": "https://github.com/CBIIT/CCDI_Hub_Static_Contents/blob/qa/eventAnnouncements.md",
+  "sha256": "7cc9624b55a6f47f1819f03d4695110b7c5638b2499d8cb961b311351fc8d63a",
+  "baseline": "User-provided QA branch content snapshot. Expected data is never replaced from UI observations.",
+  "maintenance": "Replace with reviewed deployed Markdown. Hash changes are informational; source and UI mismatches remain failures."
+}

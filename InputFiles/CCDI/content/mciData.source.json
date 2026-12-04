@@ -1,0 +1,6 @@
+{
+  "source_url": "https://github.com/CBIIT/CCDI_Hub_Static_Contents/blob/qa/mciData.md",
+  "sha256": "f85c21a98e790a760acfc2343a446ba602217d9765c81e573c9f5ee5cb4bdae0",
+  "baseline": "User-provided QA branch content snapshot. Expected data is never replaced from UI observations.",
+  "maintenance": "Replace with reviewed deployed Markdown. Hash changes are informational; source and UI mismatches remain failures."
+}

@@ -12,6 +12,8 @@ from typing import Dict, List, Optional
 
 from Commons import action_log
 from Commons.file_cart import FileCartApp
+from Commons.global_search import GlobalSearchApp
+from Commons.apps.c3dc.global_search import C3DCGlobalSearch
 from Commons.result_tabs import ResultTabsApp
 from Commons.apps.c3dc.result_tabs import C3DCResultTabs
 from Commons.apps.c3dc.file_cart import C3DCFileCart
@@ -40,7 +42,8 @@ def _tab(name, label, input_tab, stat, ui, db, max_pages=2):
 # ---------------------------------------------------------------------------
 
 
-class C3DC(ResultTabsApp, FileCartApp, BaseApp):
+class C3DC(GlobalSearchApp, ResultTabsApp, FileCartApp, BaseApp):
+    GLOBAL_SEARCH_CLASS = C3DCGlobalSearch
     RESULT_TABS_CLASS = C3DCResultTabs
     FILE_CART_CLASS = C3DCFileCart
     NAME = "C3DC"
