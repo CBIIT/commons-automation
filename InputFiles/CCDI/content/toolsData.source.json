@@ -1,0 +1,6 @@
+{
+  "source_url": "https://github.com/CBIIT/CCDI_Hub_Static_Contents/blob/qa/toolsData.md",
+  "sha256": "010c1b43d5276c532909033928fec0a4404ecbdf8a47b51101548e97de91d397",
+  "baseline": "User-provided QA branch content snapshot. Expected data is never replaced from UI observations.",
+  "maintenance": "Replace with reviewed deployed Markdown. Hash changes are informational; source and UI mismatches remain failures."
+}

@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from Commons.apps.base import BaseApp
 
 C3DC_EXCEL_ACTIONS = [
+    'verify_global_search_results', 'verify_global_search_participant_navigation', 'write_global_search_results',
     *c3dc_cart_handlers(),
     "download_result_tab", "verify_result_tab_download",
     "verify_explore_help_content",
@@ -96,6 +97,7 @@ C3DC_EXCEL_ACTIONS = [
 C3DC_STATIC_DATA_FILE = "C3DC_StaticData.xlsx"
 
 C3DC_CASE_SUBDIRS = (
+    'global_search',
     "studies",
     "result_tabs",
     "file_cart",
@@ -281,6 +283,9 @@ register_profile(
         parse_test_function=_parse_c3dc_test_function,
         case_subdirs=C3DC_CASE_SUBDIRS,
         extra_handlers={
+            'verify_global_search_results': lambda app, tab, query, state, _e: app.global_search.verify_results(tab, query, state or 'found'),
+            'verify_global_search_participant_navigation': lambda app, _p, _a, _f, _e: app.global_search.verify_participant_navigation(),
+            'write_global_search_results': lambda app, _p, _a, _f, case: app.global_search.write_results(case),
             **c3dc_cart_handlers(),
             "download_result_tab": lambda app, tab, fmt, _f, case: app.result_tabs.download(tab, fmt, case),
             "verify_result_tab_download": lambda app, tab, fmt, _f, _e: app.result_tabs.verify_download(tab, fmt),

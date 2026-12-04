@@ -214,7 +214,7 @@ class PublicationsPage:
             expect(tab.first).to_have_class(re.compile("tabListItemActive"))
         else:
             self.page.locator(".tabDropdownItem.first:visible").click()
-            self.ui.visible(f"//li[normalize_publication_text-space()='{category}']").first.click()
+            self.ui.visible(f"//li[normalize-space()='{category}']").first.click()
             expect(self.page.locator(".tabDropdownItem.first:visible")).to_contain_text(category)
         count = self.ui.visible(self.repo.xpath("Publications/ResultsCount")).first
         expect(count).to_have_text(re.compile(r"^[\d,]+$"))
@@ -248,7 +248,7 @@ class PublicationsPage:
             assert urlsplit(record["url"]).scheme in ("http", "https"), f"Invalid Read More URL: {record['id']}"
         return records
 
-    def _collect_publications_across_pages(self):
+    def _collect_publications_across_pages(self, on_record=None):
         """Traverse every result page; fail on repeated IDs, gaps or wrong page sizes."""
         total = self._read_publication_result_count()
         if total == 0:
@@ -276,6 +276,8 @@ class PublicationsPage:
                 assert record["id"] not in seen, f"Repeated publication {record['id']} on page {number}"
                 seen.add(record["id"])
                 records.append(record)
+                if on_record is not None:
+                    on_record(record)
             with action_log.pytest_table_output_live():
                 print(f"[Publications page] {number}/{pages}: {len(current)} cards", flush=True)
         assert len(records) == total, f"Collected {len(records)} cards; displayed count is {total}"
