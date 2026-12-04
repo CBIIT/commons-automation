@@ -1,0 +1,6 @@
+{
+  "source_url": "https://github.com/CBIIT/CCDI_Hub_Static_Contents/blob/qa/dataUsagePolicies.md",
+  "sha256": "b267be8cab25861ff5f34a3b074cc36427c7257be48ac0f5ba79bb0268ec9de5",
+  "baseline": "User-provided QA branch content snapshot. Expected data is never replaced from UI observations.",
+  "maintenance": "Replace with reviewed deployed Markdown. Hash changes are informational; source and UI mismatches remain failures."
+}

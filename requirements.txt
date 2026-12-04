@@ -7,5 +7,6 @@ XlsxWriter>=3.2
 PyYAML>=6.0
 neo4j>=5.20              # Bolt driver: Memgraph (C3DC, GC) and Neo4j (ICDC, Bento)
 Pillow>=10.0            # Validate downloaded chart image content
-pypdf>=5.0              # Validate downloaded chart PDF documents
+pypdf[crypto]>=5.0      # Validate chart PDFs and permission-protected CCDI forms
 markdown-it-py>=3.0     # Parse approved CCDI release-note Markdown
+linkify-it-py>=2.0      # CCDI Markdown bare-URL links match the UI renderer

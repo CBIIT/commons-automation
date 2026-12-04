@@ -14,6 +14,36 @@ if TYPE_CHECKING:
     from Commons.apps.base import BaseApp
 
 CCDI_EXCEL_ACTIONS = [
+    "load_resource_navigation_sources",
+    "verify_resource_section_navigation",
+    "load_global_search_source",
+    "verify_global_search_results",
+    "verify_global_search_no_results",
+    "verify_global_search_participant_navigation",
+    "write_global_search_results",
+    "verify_global_search_entity_navigation",
+    "verify_global_search_broader_participants",
+    "verify_global_search_mapping_actions",
+    "verify_global_search_responsive",
+    "verify_global_search_keyboard",
+    "verify_global_search_accessible_names",
+
+    "open_mci_gene_search",
+    "verify_mci_gene_search",
+    "verify_mci_gene_search_clear",
+    "verify_rare_cancer_contact_download",
+    "verify_news_release_pdf_downloads",
+    "verify_news_read_more",
+
+    "load_page_content_source",
+    "verify_resource_page_content",
+    "verify_faq_page_content",
+    "verify_publications_markdown_content",
+    "verify_publication_link_navigation",
+    "verify_mci_reference_tables",
+    "verify_mci_enrollment_content",
+    "write_page_content_results",
+
     "load_news_source",
     "select_news_category",
     "verify_news_category_content",
@@ -65,6 +95,14 @@ def _click_step(app: "BaseApp", page: str, params: str, _flt, _excel) -> None:
     app.click(key)
 
 
+def _verify_global_search_results_step(app, tab, query, expected_state, _excel):
+    """Entity tabs use the shared adapter; blank Page retains the About corpus flow."""
+    if tab:
+        app.global_search.verify_results(tab, query, expected_state or 'found')
+    else:
+        app.verify_global_search_results(query, expected_state)
+
+
 def _ccdi_method_to_step() -> dict:
     def _click(args: list[ast.AST]) -> StepRow:
         key = str_arg(args[0])
@@ -107,6 +145,13 @@ def _ccdi_method_to_step() -> dict:
         methods[action] = lambda args, action=action: _publication(action, args)
     for action in ('load_news_source', 'select_news_category', 'verify_news_category_content', 'verify_news_category_filtering', 'verify_news_data_update_controls', 'verify_news_pagination', 'verify_news_article_links', 'write_news_results'):
         methods[action] = lambda args, action=action: (action, "", str_arg(args[0]) if args else "", "")
+    for action in ('load_page_content_source', 'verify_resource_page_content', 'verify_faq_page_content', 'verify_publications_markdown_content', 'verify_publication_link_navigation', 'verify_mci_reference_tables', 'verify_mci_enrollment_content', 'write_page_content_results'):
+        methods[action] = lambda args, action=action: (action, "", str_arg(args[0]) if args else "", "")
+    for action in ('open_mci_gene_search', 'verify_mci_gene_search', 'verify_mci_gene_search_clear', 'verify_rare_cancer_contact_download', 'verify_news_release_pdf_downloads', 'verify_news_read_more'):
+        methods[action] = lambda args, action=action: (action, "", str_arg(args[0]) if args else "", "")
+    for action in ('load_resource_navigation_sources', 'verify_resource_section_navigation', 'load_global_search_source', 'verify_global_search_results', 'verify_global_search_no_results'):
+        methods[action] = lambda args, action=action: (action, "", str_arg(args[0]) if args else "", "")
+    methods["verify_global_search_results"] = lambda args: ("verify_global_search_results", "", str_arg(args[0]), str_arg(args[1]))
     return methods
 
 
@@ -142,6 +187,36 @@ register_profile(
         parse_test_function=_parse_ccdi_test_function,
         case_subdirs=CCDI_CASE_SUBDIRS,
         extra_handlers={
+            "load_resource_navigation_sources": lambda app, _p, a, f, _e: app.load_resource_navigation_sources(),
+            "verify_resource_section_navigation": lambda app, _p, a, f, _e: app.verify_resource_section_navigation(a),
+            "load_global_search_source": lambda app, _p, a, f, _e: app.load_global_search_source(a),
+            "verify_global_search_results": _verify_global_search_results_step,
+            "verify_global_search_no_results": lambda app, _p, a, f, _e: app.verify_global_search_no_results(a),
+            "verify_global_search_participant_navigation": lambda app, _p, _a, _f, _e: app.global_search.verify_participant_navigation(),
+            "write_global_search_results": lambda app, _p, _a, _f, case: app.global_search.write_results(case),
+            "verify_global_search_entity_navigation": lambda app, tab, _a, _f, _e: app.global_search.verify_entity_navigation(tab),
+            "verify_global_search_broader_participants": lambda app, _p, query, mode, _e: app.global_search.verify_broader_participant_search(query, mode),
+            "verify_global_search_mapping_actions": lambda app, _p, _a, _f, _e: app.global_search.verify_participant_mapping_actions(),
+            "verify_global_search_responsive": lambda app, _p, _a, _f, _e: app.global_search.verify_responsive_search(),
+            "verify_global_search_keyboard": lambda app, _p, _a, _f, _e: app.global_search.verify_keyboard_search(),
+            "verify_global_search_accessible_names": lambda app, _p, _a, _f, _e: app.global_search.verify_search_accessible_names(),
+
+            "open_mci_gene_search": lambda app, _p, a, _f, _e: app.open_mci_gene_search(),
+            "verify_mci_gene_search": lambda app, _p, a, _f, _e: app.verify_mci_gene_search(a),
+            "verify_mci_gene_search_clear": lambda app, _p, a, _f, _e: app.verify_mci_gene_search_clear(),
+            "verify_rare_cancer_contact_download": lambda app, _p, a, _f, _e: app.verify_rare_cancer_contact_download(),
+            "verify_news_release_pdf_downloads": lambda app, _p, a, _f, _e: app.verify_news_release_pdf_downloads(),
+            "verify_news_read_more": lambda app, _p, a, _f, _e: app.verify_news_read_more(),
+
+            "load_page_content_source": lambda app, _p, a, _f, _e: app.load_page_content_source(a),
+            "verify_resource_page_content": lambda app, _p, a, _f, _e: app.verify_resource_page_content(a),
+            "verify_faq_page_content": lambda app, _p, a, _f, _e: app.verify_faq_page_content(),
+            "verify_publication_link_navigation": lambda app, _p, a, _f, _e: app.verify_publication_link_navigation(),
+            "verify_publications_markdown_content": lambda app, _p, a, _f, _e: app.verify_publications_markdown_content(),
+            "verify_mci_reference_tables": lambda app, _p, a, _f, _e: app.verify_mci_reference_tables(),
+            "verify_mci_enrollment_content": lambda app, _p, a, _f, _e: app.verify_mci_enrollment_content(),
+            "write_page_content_results": lambda app, _p, a, _f, _e: app.write_page_content_results(_e),
+
             "load_news_source": lambda app, _p, a, _f, _e: app.load_news_source(a),
             "select_news_category": lambda app, _p, a, _f, _e: app.select_news_category(a),
             "verify_news_category_content": lambda app, _p, a, _f, _e: app.verify_news_category_content(a),

@@ -62,6 +62,7 @@ C3DC:
     - "studies/phs004490/TC03_C3DC_phs004490_SampleSite-ChestWall.xlsx"
     - "studies/phs004490/TC04_C3DC_phs004490_TrtType-Chemo.xlsx"
   regression:
+    - "global_search/TC*.xlsx"
     - "studies/**/TC*.xlsx"
     - "static/TC*.xlsx"
     - "study_listing/TC*.xlsx"

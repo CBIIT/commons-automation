@@ -1,0 +1,6 @@
+{
+  "source_url": "https://github.com/CBIIT/CCDI_Hub_Static_Contents/blob/qa/aboutSearchContent.md",
+  "sha256": "285af47fa28a04463231abf664c020ee2877e332aa4cc8c5da64bbb9f3244f7a",
+  "baseline": "User-provided QA branch About search corpus. Expected source matches and destinations are independent of UI results.",
+  "maintenance": "Replace with reviewed deployed corpus. Fuzzy hit ranking is not inferred from the source file."
+}
