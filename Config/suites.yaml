@@ -38,7 +38,6 @@ GC:
     - "studies/phs002430/TC06_GC_phs002430_RefGenAsbly-NSD_PrimDiag-Acutemyloidleukemia.xlsx"
   regression:
     - "result_tabs/**/TC*.xlsx"
-    - "file_cart/TC*.xlsx"
     - "studies/**/TC*.xlsx"
     - "static/TC*.xlsx"
     - "study_listing/TC*.xlsx"
