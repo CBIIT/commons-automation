@@ -162,15 +162,15 @@ def test_imaging_export_compares_each_series_within_the_same_study():
     import json
     helper = C3DCResultTabs(None)
     headers = list(helper.EXPORTS['ImagingData'].headers)
-    rows = [['study', series, 'phs001', json.dumps([participant]), json.dumps([sample]),
-             'https://viewer/' + series, 'Slide Microscopy', 'H&E', 'FFPE', '40X']
+    rows = [['phs001', json.dumps([participant]), json.dumps([sample]), 'https://viewer/' + series,
+             'Slide Microscopy', 'H&E', 'FFPE', '40X', 'study', series]
             for series, participant, sample in [('series1', 'p1', 's1'), ('series2', 'p2', 's2')]]
     actual = [list(row) for row in rows]
     for row in actual:
-        row[3], row[4] = json.loads(row[3])[0], json.loads(row[4])[0]
+        row[1], row[2] = json.loads(row[1])[0], json.loads(row[2])[0]
     expected, exported = helper.prepare_comparison('ImagingData', Table(headers, rows), Table(headers, actual))
     assert not any(compare_export(expected, exported, ('Study UID', 'Series UID')).values())
-    actual[0][4] = 'wrong-sample'
+    actual[0][2] = 'wrong-sample'
     expected, exported = helper.prepare_comparison('ImagingData', Table(headers, rows), Table(headers, actual))
     assert all(compare_export(expected, exported, ('Study UID', 'Series UID')).values())
 

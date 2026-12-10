@@ -104,10 +104,10 @@ def attach_participant_file(app, path):
 
 
 def clear_participant_upload(app):
-    """Clear the current draft and wait for the dialog to close."""
+    """Clear the current draft while keeping the dialog open."""
     dialog = _dialog(app)
     _control(app, 'Clear', dialog).click()
-    expect(dialog).not_to_be_visible()
+    expect(dialog).to_be_visible()
 
 
 def cancel_participant_upload(app):
@@ -265,11 +265,10 @@ def fetch_upload_source_ids(app, count):
     return ids[:count]
 
 
-def _upload_boundary_file(app, expected, folder, label, reset=False):
+def _upload_boundary_file(app, expected, folder, label, require_empty=False):
     open_participant_upload(app)
-    if reset:
-        clear_participant_upload(app)
-        open_participant_upload(app)
+    if require_empty:
+        verify_participant_upload_empty(app)
     path = write_participant_file(folder / f'{label}.txt', expected.submitted)
     attach_participant_file(app, path)
 
@@ -316,7 +315,7 @@ def verify_participant_upload_limit(app, limit, report_name):
     ids = fetch_upload_source_ids(app, limit + 1)
     allowed, excessive = ParticipantUpload(ids[:limit]), ParticipantUpload(ids)
     folder = app.output_dir / Path(report_name).stem
-    _upload_boundary_file(app, allowed, folder, 'at_limit', reset=True)
+    _upload_boundary_file(app, allowed, folder, 'at_limit', require_empty=True)
     verify_upload_preview(app, allowed)
     submit_participant_upload(app)
     verify_uploaded_participant_count(app, limit)

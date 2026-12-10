@@ -439,7 +439,6 @@ def _wait_for_analyzer_participants(app):
         for response in reversed(app._analyzer_responses):
             if response not in checked:
                 try:
-                    response.finished()
                     rows = (response.json().get('data') or {}).get('participantOverview') or []
                     checked[response] = {(row['participant_id'], row['study_id']) for row in rows}
                 except PlaywrightError:
@@ -552,7 +551,13 @@ def verify_analyzer_comparison(app, category):
     _save_evidence(app, 'venn_' + category.replace(' ', '_'), {
         'category': category, 'cohorts': ordered,
         'expected': {mask: sorted(values) for mask, values in expected.items()}, 'rendered': actual})
-    assert {mask: int(label['text'].replace(',', '')) for mask, label in actual.items()} == {mask: len(values) for mask, values in expected.items()}, f'{category} Venn counts differ from cohort source data'
+    actual_counts = {mask: int(label['text'].replace(',', '')) for mask, label in actual.items()}
+    differences = []
+    for mask, values in expected.items():
+        if actual_counts[mask] != len(values):
+            names = ' / '.join(name for i, name in enumerate(ordered) if mask & (1 << i))
+            differences.append(f'{names} (expected {len(values)}, rendered {actual_counts[mask]})')
+    assert not differences, f'{category} Venn counts differ from cohort source data: ' + ', '.join(differences)
     app._analyzer_venn_order = ordered
     _record(app, category + ' comparison', 'All exclusive and overlapping Venn region counts verified')
 
