@@ -144,7 +144,7 @@ def test_analyzer_readiness_ignores_null_and_unrelated_participant_responses(mon
     monkeypatch.setattr('Commons.apps.c3dc.cohort_analyzer._expected_members', lambda _: {('P1', 'S1')})
     _wait_for_analyzer_participants(app)
     for response in (valid, empty, other):
-        response.finished.assert_called_once()
+        response.json.assert_called_once()
 
 
 def test_analyzer_readiness_rejects_a_response_for_another_cohort(monkeypatch):
