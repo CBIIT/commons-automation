@@ -148,6 +148,7 @@ def test_limit_check_uses_files_and_counts_without_reading_results_table(tmp_pat
     source.assert_called_once_with(app, 4)
     table.assert_not_called()
     assert enter.call_args_list[0].args[1].matched == ('001A', '002B', '003C')
+    assert enter.call_args_list[0].kwargs == {'require_empty': True}
     assert enter.call_args_list[1].args[1].matched == ('001A', '002B', '003C', '004D')
 
 
@@ -177,6 +178,11 @@ def test_tc06_checks_cancel_close_clear_and_chip_removal():
     app.clear_participant_upload.assert_called_once_with()
     app.remove_participant_upload.assert_called_once_with()
     app.verify_participant_upload_empty.assert_called_once_with()
+    actions = [call[0] for call in app.method_calls]
+    clear = actions.index('clear_participant_upload')
+    assert actions[clear + 1:clear + 4] == [
+        'verify_participant_upload_empty', 'verify_participant_upload_cleared', 'type_participant_ids',
+    ]
     assert app.verify_participant_upload_cleared.call_count == 2
     assert app.verify_uploaded_participants.call_count == 3
 

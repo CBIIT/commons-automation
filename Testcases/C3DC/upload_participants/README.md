@@ -62,19 +62,19 @@ upload.submit_participant_upload(app)
 upload.verify_uploaded_participants(app, expected.matched, report_name)
 ```
 
-`attach_participant_file(app, path)` selects a file; `clear_participant_upload`
-and `cancel_participant_upload` handle draft controls. Clear closes the dialog;
-call `open_participant_upload` to continue with a fresh upload. File uploads are covered
-by TC02 (text) and TC03 (CSV). Helpers do not navigate automatically, so callers can
-reuse them after cohort or Analyzer workflows return to Explore.
+`attach_participant_file(app, path)` selects a file. Clear empties the draft
+and keeps the dialog open. File uploads are covered by TC02 (text) and TC03
+(CSV). Helpers do not navigate automatically, so callers can reuse them after
+cohort or Analyzer workflows return to Explore.
 
 TC01 uses uppercase source-style participant IDs from the current page. CPI IDs
 shown in Explore may have different upload matching semantics; CPI mapping is
 not asserted by this happy-path case. Exact source and result membership are
 saved in `OutputFiles/C3DC/<ENV>/<testcase>/participant_upload.json`.
 
-QA text-file check: 1,500 IDs were accepted, but 1,501 were also accepted without
-limit validation. TC04 currently fails that rejection check (about 22 seconds).
+QA text-file check: 1,500 IDs were accepted. Submitting 1,501 IDs closed the
+dialog without showing limit validation, and Explore showed 1,501 participants.
+TC04 currently fails the rejection check.
 
 TC07 QA: exact unmatched IDs, zero matches, no participant filter and unchanged
 Explore total passed. The button remains Upload Participants Set after Submit,
