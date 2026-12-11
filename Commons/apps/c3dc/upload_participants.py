@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 import json
 import re
+import time
 from uuid import uuid4
 from urllib.parse import parse_qs, urlparse
 
@@ -94,6 +95,22 @@ def write_participant_file(path, participant_ids, separator='\n'):
     return target
 
 
+def read_participant_upload_file(path, expected_count):
+    """Read the known matching IDs before uploading the same fixture in the UI."""
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        if path.suffix == '.csv':
+            values = (cell for row in csv.reader(stream, strict=True) for cell in row)
+        elif path.suffix == '.txt':
+            values = stream
+        else:
+            raise ValueError(f'Expected a TXT or CSV upload fixture: {path.name}')
+        ids = tuple(value.strip() for value in values if value.strip())
+    assert expected_count > 0 and len(ids) == expected_count, (
+        f'{path.name}: expected {expected_count:,} IDs, found {len(ids):,}')
+    assert len(set(ids)) == len(ids), f'{path.name} contains duplicate participant IDs'
+    return ParticipantUpload(ids)
+
+
 def attach_participant_file(app, path):
     """Select a local file without a native file-picker dependency."""
     source = Path(path).expanduser().resolve()
@@ -148,12 +165,16 @@ def verify_upload_preview(app, expected):
     dialog = _dialog(app)
     submitted = len(set(expected.submitted))
     message = rf'{submitted} submitted Participant IDs mapped to {len(set(expected.matched))} unique CCDI Participant IDs'
-    expect(dialog).to_contain_text(re.compile(message), timeout=app.ui.timeout_ms)
+    expect(_control(app, 'Summary', dialog)).to_have_text(re.compile(message), timeout=app.ui.timeout_ms)
     actual = {key: read_upload_summary(app, key) for key in ('matched', 'unmatched')}
     for key, values in actual.items():
         wanted = getattr(expected, key)
-        assert len(values) == len(set(wanted)), f'{key} preview count differs: {values}'
-        assert set(values) == set(wanted), f'{key} preview: expected {wanted}, actual {values}'
+        assert len(values) == len(set(wanted)), (
+            f'{key} preview count differs: expected {len(set(wanted)):,}, actual {len(values):,}')
+        missing, unexpected = set(wanted) - set(values), set(values) - set(wanted)
+        assert not missing and not unexpected, (
+            f'{key} preview: {len(missing):,} missing {sorted(missing)[:5]}, '
+            f'{len(unexpected):,} unexpected {sorted(unexpected)[:5]}')
     action_log.ui_action('Participant upload preview: exact matched and unmatched IDs verified.')
     return actual
 
@@ -245,34 +266,6 @@ def verify_uploaded_participants(app, participant_ids, report_name='participant_
 # Participant limit boundaries (the limit is supplied by the testcase).
 # ---------------------------------------------------------------------------
 
-def fetch_upload_source_ids(app, count):
-    """Reuse the UI's participant lookup request to prepare a file without paging."""
-    expect(_control(app, 'ExploreRows').first).to_be_visible(timeout=app.ui.timeout_ms)
-    observed = getattr(app, '_cohort_participant_response', None)
-    assert observed, 'Open Explore before preparing the upload file'
-    request = observed[0].request
-    payload = json.loads(request.post_data)
-    variables = payload.setdefault('variables', {})
-    direction = str(variables.get('sort_direction', 'asc'))
-    variables.update(first=count * 2, offset=0, sort_direction='DESC' if direction.isupper() else 'desc')
-    response = app.page.request.post(request.url, data=payload)
-    assert response.ok, f'Participant fixture request failed: HTTP {response.status}'
-    data = response.json()
-    assert not data.get('errors'), f'Participant fixture lookup failed: {data.get("errors")}'
-    rows = (data.get('data') or {}).get('participantOverview') or []
-    ids = tuple(dict.fromkeys(row['participant_id'] for row in rows if row['participant_id'] == row['participant_id'].upper()))
-    assert len(ids) >= count, f'Need {count} source IDs; lookup returned {len(ids)}'
-    return ids[:count]
-
-
-def _upload_boundary_file(app, expected, folder, label, require_empty=False):
-    open_participant_upload(app)
-    if require_empty:
-        verify_participant_upload_empty(app)
-    path = write_participant_file(folder / f'{label}.txt', expected.submitted)
-    attach_participant_file(app, path)
-
-
 def verify_uploaded_participant_count(app, count):
     """Verify an applied set using its stat count and View Participants Set control."""
     expect(app.page.locator(app.repo.xpath('Statbar/Participants-Count'))).to_have_text(f'{count:,}', timeout=app.ui.timeout_ms)
@@ -280,53 +273,65 @@ def verify_uploaded_participant_count(app, count):
     action_log.ui_action(f'Uploaded participant stat count verified: {count}.')
 
 
-def verify_upload_limit_rejected(app, limit, folder):
-    """Require limit feedback and prevent the over-limit set from being applied."""
-    dialog = _dialog(app)
-    submit = _control(app, 'Submit', dialog)
-    # Give client-side validation an opportunity to finish before Submit.
-    app.ui.wait_idle()
-    if submit.is_enabled():
-        submit.click()
-        app.ui.wait_idle()
-    xpath = app.repo.xpath('UploadParticipants/LimitFeedback').format(limit=limit, formatted_limit=f'{limit:,}')
-    feedback = app.page.locator(f'xpath={xpath}')
-    try:
-        expect(dialog).to_be_visible()
-        expect(feedback).to_be_visible(timeout=app.ui.timeout_ms)
-        message = feedback.inner_text()
-        assert re.search(rf'\b{limit:,}\b|\b{limit}\b', message), message
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / 'limit_validation.json').write_text(json.dumps({'limit': limit, 'message': message}, indent=2), encoding='utf-8')
-    except AssertionError as error:
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / 'limit_failure.txt').write_text(app.page.locator('body').inner_text(), encoding='utf-8')
-        actual_count = app.page.locator(app.repo.xpath('Statbar/Participants-Count')).inner_text()
-        app._fail(f'Upload limit ({folder.name}, maximum {limit}): over-limit input was not rejected with visible validation. Observed participant count: {actual_count}. {error}')
-    finally:
-        if dialog.is_visible():
-            cancel_participant_upload(app)
+def verify_uploaded_participant_filter(app, participant_ids, report_name):
+    """Check the complete filter sent by Explore and its applied count."""
+    expected = set(participant_ids)
+    assert expected, 'Use a nonempty expected set for submitted-result verification'
+    verify_uploaded_participant_count(app, len(expected))
+
+    # Explore clears the query string after applying the upload. Its stat count
+    # can update before the filtered Participants table response arrives.
+    deadline = time.monotonic() + app.ui.timeout_ms / 1000
+    while time.monotonic() < deadline:
+        observed = getattr(app, '_cohort_participant_response', None)
+        if observed and (actual := observed[1].get('participant_ids')):
+            response = observed[0]
+            break
+        app.page.wait_for_timeout(50)
+    else:
+        raise AssertionError('Explore did not return Participants results for an applied upload filter')
+
+    missing, unexpected = expected - set(actual), set(actual) - expected
+    assert len(actual) == len(expected) and not missing and not unexpected, (
+        f'Applied upload filter differs: expected {len(expected):,} IDs, got {len(actual):,}; '
+        f'{len(missing):,} missing {sorted(missing)[:5]}, '
+        f'{len(unexpected):,} unexpected {sorted(unexpected)[:5]}')
+    assert response.ok, f'Filtered Participants request failed: HTTP {response.status}'
+    errors = response.json().get('errors')
+    assert not errors, f'Filtered Participants request failed: {errors}'
+    folder = app.output_dir / Path(report_name).stem
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / 'participant_upload.json').write_text(json.dumps({
+        'expected': sorted(expected), 'applied_filter': sorted(actual),
+    }, indent=2), encoding='utf-8')
+    app.results.append({'check': 'Participant set upload', 'status': 'PASSED',
+                        'detail': f'Applied filter matches all {len(expected):,} participant IDs'})
 
 
-def verify_participant_upload_limit(app, limit, report_name):
-    """Test the inclusive text-file limit and one-over boundary, without table reads."""
+def verify_participant_upload_limit(app, path, limit, report_name):
+    """Attach an over-limit fixture and require visible validation before submission."""
     if limit < 1:
         raise ValueError('Provide a positive limit')
-    ids = fetch_upload_source_ids(app, limit + 1)
-    allowed, excessive = ParticipantUpload(ids[:limit]), ParticipantUpload(ids)
+    dialog = open_participant_upload(app)
+    attach_participant_file(app, path)
+
+    feedback = _control(app, 'LimitFeedback', dialog)
+    message = f'Total number of participants exceeds the maximum of {limit} participants.'
+    expect(feedback).to_be_visible(timeout=app.ui.timeout_ms)
+    expect(feedback).to_have_text(message)
+    expect(feedback).to_have_css('color', 'rgb(255, 0, 0)')
+    expect(_control(app, 'Submit', dialog)).to_be_disabled()
+    matched_count = int(_control(app, 'MatchedCount', dialog).inner_text().replace(',', ''))
+    assert matched_count > limit, f'Expected more than {limit:,} matches, got {matched_count:,}'
+
     folder = app.output_dir / Path(report_name).stem
-    _upload_boundary_file(app, allowed, folder, 'at_limit', require_empty=True)
-    verify_upload_preview(app, allowed)
-    submit_participant_upload(app)
-    verify_uploaded_participant_count(app, limit)
-    applied_url = app.page.url
-    _upload_boundary_file(app, excessive, folder, 'over_limit')
-    failures_before = len(app.failures)
-    verify_upload_limit_rejected(app, limit, folder)
-    if len(app.failures) == failures_before:
-        assert app.page.url == applied_url, 'Rejected upload changed the applied participant set'
-        verify_uploaded_participant_count(app, limit)
-        app.results.append({'check': 'Text-file participant limit', 'status': 'PASSED', 'detail': f'{limit} accepted; {limit + 1} rejected'})
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / 'limit_validation.json').write_text(json.dumps({
+        'file': Path(path).name, 'limit': limit, 'matched_count': matched_count,
+        'message': message, 'submit_disabled': True,
+    }, indent=2), encoding='utf-8')
+    app.results.append({'check': 'Participant upload limit', 'status': 'PASSED',
+                        'detail': f'{matched_count:,} matches. Red limit error displayed and Submit disabled.'})
 
 
 # ---------------------------------------------------------------------------
@@ -378,39 +383,37 @@ def verify_participant_upload_cleared(app, expected_count):
 
 
 # ---------------------------------------------------------------------------
-# Unmatched participant submission (C3DC-391)
+# Submit availability with no matches (C3DC-2565)
 # ---------------------------------------------------------------------------
 
-def _check_unmatched_submission(app, baseline):
-    """An unmatched set must leave Explore unfiltered and expose View Set."""
-    filters = parse_qs(urlparse(app.page.url).query)
-    total = int(app.page.locator(app.repo.xpath('Statbar/Participants-Count')).inner_text().replace(',', ''))
-    view_visible = _control(app, 'View').is_visible()
-    if filters.get('u') or _control(app, 'InputSet').is_visible():
-        app._fail('Unmatched participants: Submit applied a participant filter')
-    if total != baseline:
-        app._fail(f'Unmatched participants: Explore total changed from {baseline} to {total}')
-    if not view_visible:
-        app._fail('Unmatched participants: expected View Participants Set after Submit (C3DC-391)')
-    return {'participant_filter': filters.get('u', []), 'participant_count': total, 'baseline_count': baseline, 'view_set_visible': view_visible}
-
-
 def verify_unmatched_participants(app, count, report_name):
-    """Submit generated unknown IDs; verify exact preview and unchanged Explore."""
+    """Check Submit availability before input and after an all-unmatched preview."""
     if count < 1:
         raise ValueError('Provide at least one unmatched participant ID')
-    baseline = read_upload_baseline_count(app)
     expected = ParticipantUpload((), tuple('AUTOTEST-' + uuid4().hex.upper() for _ in range(count)))
-    open_participant_upload(app)
+    dialog = open_participant_upload(app)
+    submit = _control(app, 'Submit', dialog)
+    expect(submit).to_be_visible()
+    initially_disabled = submit.is_disabled()
+    if not initially_disabled:
+        app._fail('C3DC-2565: Submit is enabled when the empty upload dialog opens')
+
     type_participant_ids(app, expected.submitted)
     preview = verify_upload_preview(app, expected)
-    submit_participant_upload(app)
-    app.ui.wait_idle()
-    failures_before = len(app.failures)
-    evidence = _check_unmatched_submission(app, baseline)
-    evidence.update({'submitted_ids': expected.submitted, 'preview': preview})
+    disabled_with_zero_matches = submit.is_disabled()
+    if not disabled_with_zero_matches:
+        app._fail('C3DC-2565: Submit is enabled after validation reports zero matches')
+
+    evidence = {
+        'submitted_ids': expected.submitted,
+        'preview': preview,
+        'summary': _control(app, 'Summary', dialog).inner_text(),
+        'submit_disabled_on_open': initially_disabled,
+        'submit_disabled_with_zero_matches': disabled_with_zero_matches,
+    }
     folder = app.output_dir / Path(report_name).stem
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'unmatched_participants.json').write_text(json.dumps(evidence, indent=2), encoding='utf-8')
-    if len(app.failures) == failures_before:
-        app.results.append({'check': 'Unmatched participants', 'status': 'PASSED', 'detail': 'Zero matches; no participant filter; Explore total unchanged; View Set available'})
+    if initially_disabled and disabled_with_zero_matches:
+        app.results.append({'check': 'Unmatched participants', 'status': 'PASSED',
+                            'detail': 'Submit disabled on open and after the zero-match preview'})

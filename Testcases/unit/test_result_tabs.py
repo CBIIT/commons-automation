@@ -293,7 +293,7 @@ def test_file_json_preserves_nulls_and_duplicates_and_requires_database_name_ali
 def test_study_json_checks_every_ranked_item_beyond_top_five():
     record = {
         '__typename': 'StudyOverViewResult', 'id': 'study-guid', 'Study ID': 'phs001',
-        'PubMed ID': [], 'Grant ID': [], 'Manifest': 'phs001', 'Study Name': 'Study',
+        'PubMed ID': [], 'Grant ID': [], 'dbgap_accession': 'phs001', 'Study Name': 'Study',
         'Study Phase': 'Active', 'Principal Investigator(s)': ['Smith, MD'],
         'Diagnosis (Top 5)': ['Tumor, NOS (' + str(i) + ')' for i in range(1, 8)],
         'Diagnosis Anatomic Site (Top 5)': ['blood (7)'], 'Number of Participants': '7',

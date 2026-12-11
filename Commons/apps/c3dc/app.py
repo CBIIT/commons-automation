@@ -660,9 +660,12 @@ class C3DC(GlobalSearchApp, ResultTabsApp, FileCartApp, BaseApp):
         from Commons.apps.c3dc.upload_participants import verify_unmatched_participants
         return verify_unmatched_participants(self, count, report_name)
 
-    def verify_participant_upload_limit(self, limit, report_name):
+    def verify_participant_upload_limit(self, filename, limit, report_name):
+        from pathlib import Path
+        from Commons.settings import input_dir
         from Commons.apps.c3dc.upload_participants import verify_participant_upload_limit
-        return verify_participant_upload_limit(self, limit, report_name)
+        path = input_dir(self.NAME) / 'UploadParticipantsSets' / Path(filename).name
+        return verify_participant_upload_limit(self, path, limit, report_name)
 
     def remember_participant_upload_baseline(self):
         from Commons.apps.c3dc.upload_participants import read_upload_baseline_count
@@ -726,6 +729,14 @@ class C3DC(GlobalSearchApp, ResultTabsApp, FileCartApp, BaseApp):
         self._participant_upload_file = write_participant_file(target, self._participant_upload.submitted)
         return self._participant_upload_file
 
+    def load_participant_upload_file(self, filename, expected_count):
+        from pathlib import Path
+        from Commons.settings import input_dir
+        from Commons.apps.c3dc.upload_participants import read_participant_upload_file
+        path = input_dir(self.NAME) / 'UploadParticipantsSets' / Path(filename).name
+        self._participant_upload = read_participant_upload_file(path, expected_count)
+        self._participant_upload_file = path
+
     def attach_participant_file(self, path=None):
         from Commons.apps.c3dc.upload_participants import attach_participant_file
         source = self._participant_upload_file if path is None else path
@@ -751,6 +762,10 @@ class C3DC(GlobalSearchApp, ResultTabsApp, FileCartApp, BaseApp):
         from Commons.apps.c3dc.upload_participants import verify_uploaded_participants
         ids = self._participant_upload.matched if participant_ids is None else participant_ids
         return verify_uploaded_participants(self, ids, report_name)
+
+    def verify_uploaded_participant_filter(self, report_name):
+        from Commons.apps.c3dc.upload_participants import verify_uploaded_participant_filter
+        return verify_uploaded_participant_filter(self, self._participant_upload.matched, report_name)
 
     # -----------------------------------------------------------------------
     # Cohort Analyzer (cohort_analyzer.py)

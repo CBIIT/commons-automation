@@ -21,7 +21,7 @@ CPI_FIELDS = ('__typename', 'associated_id', 'repository_of_synonym_id', 'domain
 JSON_RECORD_SCHEMAS = {
     'Studies': {
         'typename': 'StudyOverViewResult',
-        'fields': ('__typename', 'id', 'Study ID', 'PubMed ID', 'Grant ID', 'Manifest',
+        'fields': ('__typename', 'id', 'Study ID', 'PubMed ID', 'Grant ID', 'dbgap_accession',
                    'Study Name', 'Study Phase', 'Principal Investigator(s)',
                    'Diagnosis (Top 5)', 'Diagnosis Anatomic Site (Top 5)',
                    'Number of Participants', 'Number of Samples', 'Number of Files',
