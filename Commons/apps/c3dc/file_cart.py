@@ -64,6 +64,9 @@ class C3DCFileCart(FileCart):
         """Reselect the same source files after C3DC clears the submitted selection."""
         original = dict(self.selected)
         assert original and original.keys() <= self.expected.keys()
+        checked = self.visible('SourceTable').locator('tbody input[type=checkbox]:checked')
+        expect(checked).to_have_count(0, timeout=self.app.ui.timeout_ms)
+        expect(self.visible('AddSelected')).to_be_disabled(timeout=self.app.ui.timeout_ms)
         self.selected.clear()
         self.select_files(len(original))
         assert self.selected.keys() == original.keys(), 'The duplicate-addition fixture selected different source files'

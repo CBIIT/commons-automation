@@ -252,6 +252,19 @@ def test_c3dc_unknown_sample_age_uses_indexed_numeric_sentinel():
     assert_sorted([rule.key(value,'asc') for value in ('Not Reported','2','10')],'asc')
 
 
+def test_gc_participant_samples_sort_by_count_with_sample_id_ties():
+    from Commons.apps.gc.table_sorting import sorting_options
+    options = sorting_options(Mock(), 'Participants')
+    rule = options.rules['Samples']
+    cells = ['', 'RMS2267', 'RMS2203', 'RMS2201, RMS2202', 'RMS2151; RMS2152; RMS2153']
+    keys = [rule.key(options.cell_values('Samples', '', cell), 'asc') for cell in cells]
+    assert keys == [0, 1, 1, 2, 3]
+    assert_sorted(keys, 'asc')
+    assert_sorted(keys[::-1], 'desc')
+    with pytest.raises(AssertionError):
+        assert_sorted([0, 1, 2, 1, 3], 'asc')
+
+
 def test_c3dc_files_without_collection_metadata_sort_as_missing():
     from Commons.apps.c3dc.table_sorting import sorting_options
     rule=sorting_options(Mock(),'Files').rules['Age at Collection']
