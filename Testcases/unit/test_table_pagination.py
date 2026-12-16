@@ -127,6 +127,7 @@ def test_application_specific_size_change_policy(page,tmp_path,policy):
 def test_range_formats_and_resize_math():
     assert parse_page_range('Showing 1 to 25 of 1,139 entries')==(1,25,1139)
     assert parse_page_range('101–139 of 139')==(101,139,139)
+    assert parse_page_range('RESULTS PER PAGE:\n\n50\n\n1-3 OF 3') == (1, 3, 3)
     assert parse_page_range('0-0 of 0')==(0,0,0)
     for text in ('10-5 of 10','0-10 of 10','1-20 of 10','No rows'):
         with pytest.raises(AssertionError):parse_page_range(text)

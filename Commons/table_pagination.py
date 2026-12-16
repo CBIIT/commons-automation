@@ -29,7 +29,7 @@ class PaginationOptions(NavigationOptions):
 
 
 def parse_page_range(text):
-    match = re.search(r'([\d,]+)\s*(?:[-–—]|\bto\b)\s*([\d,]+)\s*(?:of|/)\s*([\d,]+)', text)
+    match = re.search(r'([\d,]+)\s*(?:[-–—]|\bto\b)\s*([\d,]+)\s*(?:of|/)\s*([\d,]+)', text, re.IGNORECASE)
     assert match, f'Unrecognized pagination range: {text!r}'
     start, end, total = (int(value.replace(',', '')) for value in match.groups())
     valid = (start, end) == (0, 0) if total == 0 else 1 <= start <= end <= total

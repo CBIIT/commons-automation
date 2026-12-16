@@ -10,6 +10,7 @@ elements:
   Clear: .//button[@id='local_find_upload_clear']
   Cancel: .//button[@id='local_find_upload_cancel']
   Submit: .//button[@id='local_find_upload_submit']
+  Summary: .//*[@id='uploadCaseSetSummaryCount']
   Matched: .//*[@id='uploadCaseSetMatched']
   MatchedCount: .//*[@id='uploadCaseSetMatchedCount']
   MatchedTable: .//*[@id='uploadCaseSetMatchedTable']
@@ -19,7 +20,7 @@ elements:
   ExploreRows: //*[@id='participant_tab_table']//tbody/tr
   PreviousPage: (.//button[@aria-label='Previous page'])[1]
   NextPage: (.//button[@aria-label='Next page'])[1]
-  LimitFeedback: //*[@role='alert' or self::p or self::span][(contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'maximum') or contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'exceed') or contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'limit') or contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'up to')) and (contains(.,'{formatted_limit}') or contains(.,'{limit}')) and not(.//*[contains(.,'{formatted_limit}') or contains(.,'{limit}')])]
+  LimitFeedback: .//*[@id='uploadCaseSetSummaryCount']/following-sibling::p[1]
   Upload: //button[starts-with(translate(normalize-space(.),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),'UPLOAD PARTICIPANTS SET')]
   Close: .//h1//img[@alt='close icon']
   InputSet: //*[translate(normalize-space(text()),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ')='INPUT PARTICIPANT SET']

@@ -1,3 +1,4 @@
 page: Static/ReleaseNotesPage
 elements:
   ViewerTitle: //iframe[@title='C3DC Release Notes PDF']
+  ReleaseNotesLink: //a[contains(concat(' ', normalize-space(@class), ' '), ' dropdownItem ') and normalize-space(.)='Release Notes']

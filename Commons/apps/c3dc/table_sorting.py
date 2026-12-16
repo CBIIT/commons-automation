@@ -91,9 +91,9 @@ def sorting_options(app, tab):
     operation, identity_column, identity_field = SORT_RESPONSES[tab]
     reference_rows = {}
 
-    # Multi-value keyword fields use minimum/maximum values; counts and ages stay numeric.
+    # Use per-field rules for keyword arrays, numeric fields, and combined text.
     array_columns = {
-        'Participants': ('Diagnosis', 'Diagnosis Category', 'Anatomic Site', 'Treatment Type'),
+        'Participants': ('Diagnosis', 'Diagnosis Category'),
         'Studies': ('PubMed ID', 'Principal Investigator(s)', 'Grant ID'),
         'Samples': ('Anatomic Site',),
         'GeneticAnalysis': (),
@@ -102,8 +102,7 @@ def sorting_options(app, tab):
         'ImagingData': ('Participant ID', 'Sample ID'),
     }
     numeric_columns = {
-        'Participants': ('Age at Diagnosis (days)', 'Age at Last Known Survival Status',
-                         'Age at Treatment Start'),
+        'Participants': ('Age at Last Known Survival Status',),
         'Studies': ('Number of Participants', 'Number of Samples', 'Number of Files'),
         'Samples': ('Participant Age at Collection (days)',),
         'GeneticAnalysis': (), 'Files': ('Age at Collection',), 'ImagingData': (),
@@ -111,6 +110,10 @@ def sorting_options(app, tab):
     rules = {name: SortRule(separator=';') for name in array_columns[tab]}
     rules.update({name: SortRule(kind='number', separator=';', missing=('', 'Not Reported'))
                   for name in numeric_columns[tab]})
+    if tab == 'Participants':
+        # These fields are indexed as complete strings, including combined ages.
+        rules.update({name: SortRule(nulls_smallest=True) for name in
+                      ('Age at Diagnosis (days)', 'Anatomic Site', 'Treatment Type', 'Age at Treatment Start')})
     if tab == 'Samples':
         # The model indexes unknown collection ages as -999, rather than a missing field.
         rules['Participant Age at Collection (days)'] = SortRule(
@@ -150,7 +153,14 @@ def sorting_options(app, tab):
         assert category_text_matches(displayed, values), f'{name}: displayed values differ from the sort response'
         return values
 
+    def participant_values(name, _identity, displayed):
+        if name in ('Age at Diagnosis (days)', 'Age at Treatment Start'):
+            # Restore the indexed unknown age while keeping the full string in order.
+            return '; '.join('-999' if value == 'Not Reported' else value
+                             for value in displayed.split('; '))
+        return displayed
+
     return SortingOptions(rules=rules, identity_column=identity_column,
                           response_matches=response_matches, response_ids=response_ids,
                           link_columns=('IDC Histopathology Viewer',) if tab == 'ImagingData' else (),
-                          cell_values=study_values if tab == 'Studies' else None)
+                          cell_values={'Participants': participant_values, 'Studies': study_values}.get(tab))

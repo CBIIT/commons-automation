@@ -30,14 +30,18 @@ def test_page_helpers_reuse_static_engine_and_configured_navigation(module, shee
     app.verify_static_data.assert_called_once_with(sheet)
 
 
-@pytest.mark.parametrize('number,page,open_action,verify_action', [
-    (3, 'ReleaseNotes', 'open_release_notes', 'verify_release_notes_content'),
-    (4, 'UserGuide', 'open_user_guide', 'verify_user_guide_content'),
+@pytest.mark.parametrize('filename,actions', [
+    ('TC03_C3DC_Verify_ReleaseNotes_Content', ['verify_release_notes_archive']),
+    ('TC04_C3DC_Verify_UserGuide_Content', ['open_user_guide', 'verify_user_guide_content']),
+    ('TC07_C3DC_Verify_ReleaseNotes_Navigation', ['verify_release_notes_navigation']),
+    ('TC08_C3DC_Verify_ReleaseNotes_PDF', ['verify_release_notes_archive_pdf']),
 ])
-def test_document_cases_dispatch_independently(number, page, open_action, verify_action):
+def test_document_cases_dispatch_independently(filename, actions):
     app = Mock(spec=C3DC)
-    run_testcase_excel(app, ROOT / f'Testcases/C3DC/static/TC{number:02}_C3DC_Verify_{page}_Content.xlsx')
-    assert [call[0] for call in app.method_calls] == ['accept_banner', open_action, verify_action, 'assert_no_failures']
+    run_testcase_excel(app, ROOT / 'Testcases/C3DC/static' / f'{filename}.xlsx')
+    assert [call[0] for call in app.method_calls] == ['accept_banner', *actions, 'assert_no_failures']
+    if 'verify_release_notes_archive' in actions:
+        app.verify_release_notes_archive.assert_called_once_with('releaseNotesData.md')
 
 
 @pytest.mark.parametrize('content_type,body,ok,passes', [

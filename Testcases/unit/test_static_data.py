@@ -4,9 +4,21 @@ from unittest.mock import Mock
 
 import pytest
 
-from Commons.static_data import verify_static_page
+from Commons.static_data import _hrefs_match, _link_href_for_env, verify_static_page
 
 pytestmark = pytest.mark.unit
+
+
+@pytest.mark.parametrize('env,other_env', [
+    ('qa', 'qa2'), ('qa2', 'qa'), ('stage', 'prod'), ('prod', 'stage'),
+])
+def test_environment_placeholder_requires_the_configured_branch(env, other_env):
+    repo = 'https://raw.githubusercontent.com/CBIIT/bento-cds-static-content'
+    guide = 'about/GeneralCommonsUserGuide.pdf'
+    expected = _link_href_for_env(f'{repo}/{{env}}/{guide}', env)
+
+    assert _hrefs_match(f'{repo}/{env}/{guide}', expected)
+    assert not _hrefs_match(f'{repo}/{other_env}/{guide}', expected)
 
 
 @pytest.mark.parametrize('attribute_header', ['verificationAttribute', 'Notes'])

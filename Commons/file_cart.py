@@ -299,6 +299,10 @@ class FileCart:
 
     def set_sort(self, field, direction):
         """Set direction, optionally waiting for asynchronously rendered rows."""
+        baseline = self.expected.values()
+        if self.wait_for_sorted_rows and any(field not in dict(record.values) for record in baseline):
+            # Some source tables omit fields such as file size that are present in the cart.
+            baseline = self.snapshot()
         table = self.visible('Table')
         label = self.cart_columns[field]
         header = table.get_by_role('columnheader', name=label, exact=True)
@@ -315,10 +319,9 @@ class FileCart:
         expect(header).to_have_attribute('direction', direction)
         if not self.wait_for_sorted_rows:
             return
-        # Some tables update the indicator before replacing tbody. The expected source
-        # values provide a real readiness condition without a fixed sleep.
+        # The indicator can change before the rows. Wait for the sorted first page.
         key = file_size_bytes if field == 'size' else str.casefold
-        values = sorted((dict(record.values)[field] for record in self.expected.values()),
+        values = sorted((dict(record.values)[field] for record in baseline),
                         key=key, reverse=direction == 'desc')
         headers = table.locator('thead tr').last.locator(':scope > *').all_inner_texts()
         index = [' '.join(text.split()).casefold() for text in headers].index(label.casefold())
