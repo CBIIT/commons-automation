@@ -74,19 +74,27 @@ def test_file_writer_rejects_single_string_instead_of_writing_characters(tmp_pat
         upload.write_participant_file(tmp_path / 'participants.txt', '001A')
 
 
-@pytest.mark.parametrize('case_name,filename', [
-    ('TC02_C3DC_Verify_Upload_Participants_TextFile.xlsx', 'participants.txt'),
-    ('TC03_C3DC_Verify_Upload_Participants_CsvFile.xlsx', 'participants.csv'),
+@pytest.mark.parametrize('case_name,filename,count', [
+    ('TC02_C3DC_Verify_Upload_Participants_TextFile_Small.xlsx', 'small_upload_participants_set_100.txt', 100),
+    ('TC03_C3DC_Verify_Upload_Participants_CsvFile_Small.xlsx', 'small_upload_participants_set_100.csv', 100),
+    ('TC04_C3DC_Verify_Upload_Participants_TextFile_Large.xlsx', 'large_upload_participants_set_4500.txt', 4500),
+    ('TC05_C3DC_Verify_Upload_Participants_CsvFile_Large.xlsx', 'large_upload_participants_set_4500.csv', 4500),
 ])
-def test_file_case_creates_and_attaches_generated_file(case_name, filename):
+def test_file_case_loads_and_attaches_supplied_fixture(case_name, filename, count):
     app = Mock(spec=C3DC)
     path = ROOT / 'Testcases/C3DC/upload_participants' / case_name
     run_testcase_excel(app, path)
-    app.create_participant_upload_file.assert_called_once_with(path.name, filename)
+    app.load_participant_upload_file.assert_called_once_with(filename, count)
+    app.create_participant_upload_file.assert_not_called()
     app.attach_participant_file.assert_called_once_with(None)
     app.type_participant_ids.assert_not_called()
     app.verify_upload_preview.assert_called_once_with()
-    app.verify_uploaded_participants.assert_called_once_with(path.name)
+    if count == 4500:
+        app.verify_uploaded_participant_filter.assert_called_once_with(path.name)
+    else:
+        app.verify_uploaded_participants.assert_called_once_with(path.name)
+    fixture = ROOT / 'InputFiles/C3DC/UploadParticipantsSets' / filename
+    assert len(upload.read_participant_upload_file(fixture, count).matched) == count
 
 
 def test_csv_file_has_comma_delimited_ids_and_preserves_leading_zeros(tmp_path):
@@ -96,6 +104,26 @@ def test_csv_file_has_comma_delimited_ids_and_preserves_leading_zeros(tmp_path):
     assert path.read_text(encoding='utf-8').strip() == '001A,002B,UNMATCHED'
     with path.open(encoding='utf-8', newline='') as stream:
         assert list(csv.reader(stream)) == [list(ids)]
+
+
+def test_uploaded_filter_waits_for_filtered_participant_response(tmp_path):
+    app = Mock(output_dir=tmp_path, results=[])
+    app.ui.timeout_ms = 1000
+    response = Mock(ok=True)
+    response.json.return_value = {'data': {'participantOverview': []}}
+    app._cohort_participant_response = (Mock(), {'first': 50})
+
+    def load_results(_ms):
+        app._cohort_participant_response = (response, {'participant_ids': ['002B', '001A']})
+
+    app.page.wait_for_timeout.side_effect = load_results
+    with patch.object(upload, 'verify_uploaded_participant_count') as count:
+        upload.verify_uploaded_participant_filter(app, ('001A', '002B'), 'upload.xlsx')
+
+    count.assert_called_once_with(app, 2)
+    app.page.wait_for_timeout.assert_called_once()
+    response.json.assert_called_once_with()
+    assert app.results[0]['status'] == 'PASSED'
 
 
 def test_update_fixture_captures_disjoint_sets_before_filtering():
@@ -108,9 +136,9 @@ def test_update_fixture_captures_disjoint_sets_before_filtering():
     assert prepare.call_args.args[1:] == (4, 2)
 
 
-def test_tc05_verifies_retained_input_and_both_result_sets():
+def test_tc07_verifies_retained_input_and_both_result_sets():
     app = Mock(spec=C3DC)
-    path = ROOT / 'Testcases/C3DC/upload_participants/TC05_C3DC_Verify_View_Update_Participants_Set.xlsx'
+    path = ROOT / 'Testcases/C3DC/upload_participants/TC07_C3DC_Verify_View_Update_Participants_Set.xlsx'
     run_testcase_excel(app, path)
     app.prepare_participant_upload_update.assert_called_once_with(2, 1)
     app.use_replacement_participant_upload.assert_called_once_with()
@@ -120,57 +148,47 @@ def test_tc05_verifies_retained_input_and_both_result_sets():
     app.cancel_participant_upload.assert_called_once_with()
 
 
-def test_limit_case_dispatches_text_file_check_only():
+def test_limit_case_dispatches_supplied_csv_and_current_maximum():
     app = Mock(spec=C3DC)
-    path = ROOT / 'Testcases/C3DC/upload_participants/TC04_C3DC_Verify_Upload_Participants_Limit.xlsx'
+    path = ROOT / 'Testcases/C3DC/upload_participants/TC06_C3DC_Verify_Upload_Participants_Limit.xlsx'
     run_testcase_excel(app, path)
-    app.verify_participant_upload_limit.assert_called_once_with(1500, path.name)
+    app.verify_participant_upload_limit.assert_called_once_with(
+        'large_upload_participants_set_over_limit.csv', 5000, path.name)
+    app.submit_participant_upload.assert_not_called()
     app.assert_no_failures.assert_called_once_with()
 
 
 def test_limit_check_rejects_invalid_configuration():
     with pytest.raises(ValueError, match='positive limit'):
-        upload.verify_participant_upload_limit(Mock(), 0, 'boundary')
+        upload.verify_participant_upload_limit(Mock(), Path('over_limit.csv'), 0, 'boundary')
 
 
-def test_limit_check_uses_files_and_counts_without_reading_results_table(tmp_path):
-    from contextlib import ExitStack
-    app = Mock()
-    app.output_dir = tmp_path
-    app.failures = []
-    with ExitStack() as stack:
-        enter = stack.enter_context(patch.object(upload, '_upload_boundary_file'))
-        source = stack.enter_context(patch.object(upload, 'fetch_upload_source_ids', return_value=('001A', '002B', '003C', '004D')))
-        table = stack.enter_context(patch.object(upload, 'read_uploaded_participant_ids'))
-        for name in ('verify_upload_preview', 'submit_participant_upload', 'verify_uploaded_participant_count', 'verify_upload_limit_rejected'):
-            stack.enter_context(patch.object(upload, name))
-        upload.verify_participant_upload_limit(app, 3, 'boundary.xlsx')
-    source.assert_called_once_with(app, 4)
-    table.assert_not_called()
-    assert enter.call_args_list[0].args[1].matched == ('001A', '002B', '003C')
-    assert enter.call_args_list[0].kwargs == {'require_empty': True}
-    assert enter.call_args_list[1].args[1].matched == ('001A', '002B', '003C', '004D')
+def test_over_limit_upload_checks_feedback_and_disabled_submit(tmp_path):
+    app = Mock(output_dir=tmp_path, results=[])
+    path = Path('over_limit.csv')
+    feedback, submit, count = Mock(), Mock(), Mock()
+    count.inner_text.return_value = '5,003'
+    controls = {'LimitFeedback': feedback, 'Submit': submit, 'MatchedCount': count}
+    feedback_expect, submit_expect = Mock(), Mock()
+    with (
+        patch.object(upload, 'open_participant_upload'),
+        patch.object(upload, 'attach_participant_file') as attach,
+        patch.object(upload, '_control', side_effect=lambda app, name, dialog: controls[name]),
+        patch.object(upload, 'expect', side_effect={feedback: feedback_expect, submit: submit_expect}.__getitem__),
+    ):
+        upload.verify_participant_upload_limit(app, path, 5000, 'boundary.xlsx')
+    attach.assert_called_once_with(app, path)
+    feedback_expect.to_be_visible.assert_called_once()
+    feedback_expect.to_have_text.assert_called_once_with(
+        'Total number of participants exceeds the maximum of 5000 participants.')
+    feedback_expect.to_have_css.assert_called_once_with('color', 'rgb(255, 0, 0)')
+    submit_expect.to_be_disabled.assert_called_once_with()
+    submit.click.assert_not_called()
 
 
-def test_boundary_source_reuses_request_with_one_api_call():
-    import json
-    app = Mock()
-    request = Mock()
-    request.url = 'https://example.test/graphql'
-    request.post_data = json.dumps({'variables': {'first': 50, 'offset': 100, 'sort_direction': 'asc'}})
-    app._cohort_participant_response = (Mock(request=request), {})
-    response = app.page.request.post.return_value
-    response.ok = True
-    response.json.return_value = {'data': {'participantOverview': [{'participant_id': '001A'}, {'participant_id': '002B'}, {'participant_id': 'hashlower'}]}}
-    with patch.object(upload, 'expect'), patch.object(upload, '_control'):
-        assert upload.fetch_upload_source_ids(app, 2) == ('001A', '002B')
-    app.page.request.post.assert_called_once()
-    assert app.page.request.post.call_args.kwargs['data']['variables'] == {'first': 4, 'offset': 0, 'sort_direction': 'desc'}
-
-
-def test_tc06_checks_cancel_close_clear_and_chip_removal():
+def test_tc08_checks_cancel_close_clear_and_chip_removal():
     app = Mock(spec=C3DC)
-    path = ROOT / 'Testcases/C3DC/upload_participants/TC06_C3DC_Verify_Participants_Set_Clear_Cancel_Remove.xlsx'
+    path = ROOT / 'Testcases/C3DC/upload_participants/TC08_C3DC_Verify_Participants_Set_Clear_Cancel_Remove.xlsx'
     run_testcase_excel(app, path)
     app.remember_participant_upload_baseline.assert_called_once_with()
     app.cancel_participant_upload.assert_called_once_with()
@@ -206,30 +224,48 @@ def test_remove_upload_refuses_to_clear_other_active_filters():
     control.assert_not_called()
 
 
-def test_tc07_dispatches_documented_unmatched_scenario():
+def test_tc09_dispatches_documented_unmatched_scenario():
     app = Mock(spec=C3DC)
-    name = 'TC07_C3DC_Verify_Unmatched_Participants.xlsx'
+    name = 'TC09_C3DC_Verify_Unmatched_Participants.xlsx'
     run_testcase_excel(app, ROOT / 'Testcases/C3DC/upload_participants' / name)
     app.verify_unmatched_participants.assert_called_once_with(3, name)
     app.assert_no_failures.assert_called_once_with()
 
 
-@pytest.mark.parametrize('query,view_visible,total,marker,errors', [
-    ('', True, '66,756', False, 0),
-    ('?u=INVALID', True, '66,756', False, 1),
-    ('', True, '66,756', True, 1),
-    ('', True, '1', False, 1),
-    ('', False, '66,756', False, 1),
+@pytest.mark.parametrize('disabled_on_open,disabled_after_preview,errors', [
+    (True, True, 0),
+    (False, True, 1),
+    (True, False, 1),
+    (False, False, 2),
 ])
-def test_unmatched_submission_requires_no_filter_unchanged_total_and_view(query, view_visible, total, marker, errors):
-    app = Mock()
-    app.page.url = 'https://example.test/exploreParticipants' + query
-    app.page.locator.return_value.inner_text.return_value = total
-    controls = {'View': Mock(), 'InputSet': Mock()}
-    controls['View'].is_visible.return_value = view_visible
-    controls['InputSet'].is_visible.return_value = marker
-    with patch.object(upload, '_control', side_effect=lambda app, name: controls[name]):
-        upload._check_unmatched_submission(app, 66756)
+def test_unmatched_preview_checks_submit_before_and_after_entry(
+        disabled_on_open, disabled_after_preview, errors, tmp_path):
+    app = Mock(output_dir=tmp_path, results=[])
+    submit, summary = Mock(), Mock()
+    submit.is_disabled.side_effect = [disabled_on_open, disabled_after_preview]
+    summary.inner_text.return_value = '3 submitted Participant IDs mapped to 0 unique CCDI Participant IDs'
+    controls = {'Submit': submit, 'Summary': summary}
+
+    def preview(_app, expected):
+        submit.is_disabled.assert_called_once()
+        assert not expected.matched
+        return {'matched': (), 'unmatched': expected.submitted}
+
+    with (
+        patch.object(upload, 'open_participant_upload'),
+        patch.object(upload, 'expect'),
+        patch.object(upload, '_control', side_effect=lambda app, name, dialog: controls[name]),
+        patch.object(upload, 'type_participant_ids') as enter,
+        patch.object(upload, 'verify_upload_preview', side_effect=preview) as verify,
+        patch.object(upload, 'submit_participant_upload') as submit_upload,
+    ):
+        upload.verify_unmatched_participants(app, 3, 'case.xlsx')
+    entered = enter.call_args.args[1]
+    assert len(set(entered)) == 3
+    assert verify.call_args.args[1].unmatched == entered
+    assert submit.is_disabled.call_count == 2
+    submit.click.assert_not_called()
+    submit_upload.assert_not_called()
     assert app._fail.call_count == errors
 
 
@@ -243,9 +279,9 @@ def test_formatted_ids_preserve_case_zeros_and_deliberate_duplicates():
     assert upload.format_participant_ids(('001A',), separator=';', repetitions=1, padding='', trailing_separator=False) == '001A'
 
 
-def test_tc08_submits_formatted_ids_against_unique_baseline():
+def test_tc10_submits_formatted_ids_against_unique_baseline():
     app = Mock(spec=C3DC)
-    name = 'TC08_C3DC_Verify_Participants_Set_Duplicates_Formatting.xlsx'
+    name = 'TC10_C3DC_Verify_Participants_Set_Duplicates_Formatting.xlsx'
     run_testcase_excel(app, ROOT / 'Testcases/C3DC/upload_participants' / name)
     app.prepare_participant_upload.assert_called_once_with(2, 0)
     app.type_formatted_participant_ids.assert_called_once_with(2)

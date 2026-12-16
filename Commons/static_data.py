@@ -1,7 +1,8 @@
 """
 Static marketing/info pages: compare UI text and links to InputFiles/<app>/*_StaticData.xlsx.
-Each sheet (e.g. HomePage) lists object names, expected copy, and optional link URLs (QA host in file;
-stage/prod URLs are derived when the object name contains Link).
+Each sheet (e.g. HomePage) lists object names, expected copy, and optional link URLs.
+For objects whose name contains Link, URLs can use an explicit {env} placeholder
+or the existing QA hostname convention.
 An optional verificationAttribute column selects an element attribute instead of its text.
 """
 import re
@@ -85,13 +86,15 @@ def _hrefs_match(got: str, want: str) -> bool:
     return False
 
 
-def _link_href_for_env(qa_href: str, env: str) -> str:
-    """Map QA link from the sheet to the current test environment."""
+def _link_href_for_env(expected_href: str, env: str) -> str:
+    """Resolve the workbook link for the current UI environment."""
+    if "{env}" in expected_href:
+        return expected_href.replace("{env}", env)
     if env == "qa":
-        return qa_href
+        return expected_href
     if env == "stage":
-        return qa_href.replace("-qa", "-stage")
-    return qa_href.replace("-qa", "")  # prod
+        return expected_href.replace("-qa", "-stage")
+    return expected_href.replace("-qa", "")  # prod
 
 
 # ---------------------------------------------------------------------------
@@ -155,7 +158,7 @@ def verify_static_page(app: "BaseApp", sheet_name: str) -> List[str]:
                 print(f"  Expected URL:  {want}", flush=True)
                 print(f"  Actual URL:    {got if got is not None else '<not available>'}", flush=True)
             print(f"  Result: {'PASSED' if ok else 'FAILED'}", flush=True)
-        out_rows.append([obj, expected_text, expected_url, str(ok).lower()])
+        out_rows.append([obj, expected_text, want if want is not None else expected_url, str(ok).lower()])
 
     excel_writer.write_sheet(
         app.output_dir / f"Output_{app.STATIC_DATA_EXCEL}",
