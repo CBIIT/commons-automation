@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from Commons.apps.base import BaseApp
 
 C3DC_EXCEL_ACTIONS = [
+    "verify_release_notes_navigation", "verify_release_notes_archive", "verify_release_notes_archive_pdf",
     'verify_global_search_results', 'verify_global_search_participant_navigation', 'write_global_search_results',
     *c3dc_cart_handlers(),
     "download_result_tab", "verify_result_tab_download",
@@ -246,6 +247,9 @@ def _c3dc_method_to_step() -> dict:
         "verify_about_page_content": lambda _a: ("verify_about_page_content", "", "", ""),
         "open_release_notes": lambda _a: ("open_release_notes", "", "", ""),
         "verify_release_notes_content": lambda _a: ("verify_release_notes_content", "", "", ""),
+        "verify_release_notes_navigation": lambda _a: ("verify_release_notes_navigation", "", "", ""),
+        "verify_release_notes_archive": lambda a: ("verify_release_notes_archive", "", str_arg(a[0]), ""),
+        "verify_release_notes_archive_pdf": lambda _a: ("verify_release_notes_archive_pdf", "", "", ""),
         "open_user_guide": lambda _a: ("open_user_guide", "", "", ""),
         "verify_user_guide_content": lambda _a: ("verify_user_guide_content", "", "", ""),
         "verify_explore_help_content": lambda a: ("verify_explore_help_content", "", str_arg(a[0]), ""),
@@ -304,6 +308,9 @@ register_profile(
             "verify_about_page_content": lambda app, _p, _a, _f, _e: app.verify_about_page_content(),
             "open_release_notes": lambda app, _p, _a, _f, _e: app.open_release_notes(),
             "verify_release_notes_content": lambda app, _p, _a, _f, _e: app.verify_release_notes_content(),
+            "verify_release_notes_navigation": lambda app, _p, _a, _f, _e: app.verify_release_notes_navigation(),
+            "verify_release_notes_archive": lambda app, _p, a, _f, _e: app.verify_release_notes_archive(a),
+            "verify_release_notes_archive_pdf": lambda app, _p, _a, _f, _e: app.verify_release_notes_archive_pdf(),
             "open_user_guide": lambda app, _p, _a, _f, _e: app.open_user_guide(),
             "verify_user_guide_content": lambda app, _p, _a, _f, _e: app.verify_user_guide_content(),
             "verify_explore_help_content": lambda app, _p, sheet, _f, _e: app.verify_explore_help_content(sheet),

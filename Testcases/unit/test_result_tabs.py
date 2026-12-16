@@ -70,7 +70,7 @@ def test_query_workbook_parameters_are_passed_to_bolt_without_interpolation():
         cypher = query.query_for_tab(tab)
         assert '$diagnosis' in cypher
         assert '$study' not in cypher
-        assert ':study' not in cypher
+        assert 'WHERE filter_d.diagnosis = $diagnosis' in cypher
     source = MemgraphSource('bolt://localhost:7687', 'user', 'password')
     source.run_cypher_as_table = Mock(return_value=Table())
     source.fetch_tab_table(query, 'ParticipantsExportTab', apply_row_limit=False)
@@ -189,12 +189,18 @@ def test_json_parser_rejects_invalid_structure_duplicate_keys_and_numbers(tmp_pa
 def participant_json_fixture():
     return {
         '__typename': 'ParticipantOverViewResult', 'id': 'guid1', 'Participant ID': 'p1',
-        'Sex at Birth': 'Female', 'Diagnosis': ['First', 'Second'],
+        'Sex at Birth': 'Female', 'Diagnosis': 'First; Second',
         'Diagnosis Category': ['Neoplasms, NOS', 'Other'],
-        'Age at Diagnosis (days)': '1; 2', 'Anatomic Site': ['blood', 'blood'],
+        'Age at Diagnosis (days)': '1; 2', 'Anatomic Site': 'blood; blood',
         'Last Known Survival Status': None, 'Age at Last Known Survival Status': None,
-        'Treatment Type': ['Surgery', 'Surgery'], 'Age at Treatment Start': '1; 2',
-        'Available CPI Mapping': [{
+        'Treatment Type': 'Surgery; Surgery', 'Age at Treatment Start': '1; 2',
+        'Study ID': 'phs001', 'Diagnosis Comment': 'Not Reported',
+        'Tumor Classification': 'Local', 'Toronto Childhood Cancer Staging': 'Not Reported',
+        'Tumor Grade': 'Not Reported', 'Tumor Stage Clinical T': 'Not Reported',
+        'Tumor Stage Clinical N': 'Not Reported', 'Tumor Stage Clinical M': 'Not Reported',
+        'Chemotherapy Treatment Agent': '', 'Radiation Therapy Type': '',
+        'Beam Radiation Type': None, 'Surgery Type': 'Resection', 'Other Treatment Type': '',
+        'cpi_data': [{
             '__typename': 'CPIOverViewResult', 'associated_id': 'subject1',
             'repository_of_synonym_id': 'dbgap_subject_id', 'domain_description': 'Subject ID',
             'domain_category': 'organizational_identifier', 'data_location': 'https://example.org/',
@@ -209,12 +215,14 @@ def test_json_comparison_preserves_types_duplicates_and_ordered_clinical_values(
     reordered = copy.deepcopy(record)
     reordered['Diagnosis Category'].reverse()
     assert canonical_participant_json(record) == canonical_participant_json(reordered)
-    for key, value in [('Last Known Survival Status', ''), ('Treatment Type', ['Surgery']),
-                       ('Diagnosis', ['Second', 'First'])]:
+    for key, value in [('Last Known Survival Status', ''), ('Treatment Type', 'Surgery'),
+                       ('Diagnosis', 'Second; First'), ('Beam Radiation Type', ['Not Reported']),
+                       ('Tumor Classification', 'Regional')]:
         changed = copy.deepcopy(record)
         changed[key] = value
         assert canonical_participant_json(record) != canonical_participant_json(changed)
-    for key, value in [('Diagnosis', 'First, Second'), ('id', 1), ('Unknown', 'value')]:
+    for key, value in [('Diagnosis', ['First', 'Second']), ('id', 1), ('Unknown', 'value'),
+                       ('Beam Radiation Type', 'Not Reported')]:
         changed = copy.deepcopy(record)
         changed[key] = value
         with pytest.raises(AssertionError):
@@ -226,7 +234,7 @@ def test_json_reference_combines_database_records_and_exact_cpi_api_values(tmp_p
     import json
     record = participant_json_fixture()
     database = copy.deepcopy(record)
-    del database['Available CPI Mapping']
+    del database['cpi_data']
     app = Mock(query_file=read_query_file('C3DC', 'C3DC_ResultTabDownloads.xlsx'))
     app.settings.url = 'https://example.org/'
     app.ui.timeout_ms = 30000
@@ -235,7 +243,7 @@ def test_json_reference_combines_database_records_and_exact_cpi_api_values(tmp_p
     response = app.page.request.post.return_value
     response.ok = True
     response.json.return_value = {'data': {'participantOverview': [
-        {'participant_id': 'p1', 'cpi_data': record['Available CPI Mapping']}]}}
+        {'participant_id': 'p1', 'cpi_data': record['cpi_data']}]}}
     helper = C3DCResultTabs(app)
     expected = helper.expected_table('Participants', 'JSON')
     assert app.source.fetch_tab_table.call_args_list[0].args[1] == 'ParticipantsJSONExportTab'
@@ -245,7 +253,7 @@ def test_json_reference_combines_database_records_and_exact_cpi_api_values(tmp_p
     path.write_text(json.dumps([record]))
     actual = helper.read_export('Participants', 'JSON', path)
     assert not any(compare_export(expected, actual, ('Participant ID',)).values())
-    record['Available CPI Mapping'][0]['data_location'] = 'https://wrong.example.org/'
+    record['cpi_data'][0]['data_location'] = 'https://wrong.example.org/'
     path.write_text(json.dumps([record]))
     actual = helper.read_export('Participants', 'JSON', path)
     assert all(compare_export(expected, actual, ('Participant ID',)).values())

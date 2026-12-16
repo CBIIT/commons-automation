@@ -252,6 +252,23 @@ def test_c3dc_unknown_sample_age_uses_indexed_numeric_sentinel():
     assert_sorted([rule.key(value,'asc') for value in ('Not Reported','2','10')],'asc')
 
 
+@pytest.mark.parametrize('column,cells', [
+    ('Age at Diagnosis (days)', ('1059', '146', '621')),
+    ('Anatomic Site', ('Not Reported', 'abdomen connective tissue; abdomen connective tissue', 'abdomen; abdomen')),
+    ('Treatment Type', ('', 'Chemotherapy', 'Surgery', 'Surgery; Chemotherapy')),
+    ('Age at Treatment Start', ('Not Reported', 'Not Reported; Not Reported', '4602', '7487; 10884')),
+])
+def test_c3dc_participant_columns_sort_by_complete_indexed_text(column, cells):
+    from Commons.apps.c3dc.table_sorting import sorting_options
+    options = sorting_options(Mock(), 'Participants')
+    rule = options.rules[column]
+    for direction, ordered_cells in [('asc', cells), ('desc', cells[::-1])]:
+        keys = [rule.key(options.cell_values(column, '', cell), direction) for cell in ordered_cells]
+        assert_sorted(keys, direction, rule.nulls_smallest)
+        with pytest.raises(AssertionError):
+            assert_sorted(keys[::-1], direction, rule.nulls_smallest)
+
+
 def test_gc_participant_samples_sort_by_count_with_sample_id_ties():
     from Commons.apps.gc.table_sorting import sorting_options
     options = sorting_options(Mock(), 'Participants')

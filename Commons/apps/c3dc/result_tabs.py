@@ -7,12 +7,16 @@ from Commons.db_source import Table
 from Commons.result_tabs import ResultTabs, ResultTabExportSpec, read_json_records, category_text_matches
 
 
-PARTICIPANT_JSON_FIELDS = (
-    '__typename', 'id', 'Participant ID', 'Sex at Birth', 'Diagnosis', 'Diagnosis Category',
+PARTICIPANT_CSV_HEADERS = (
+    'Participant ID', 'Sex at Birth', 'Diagnosis', 'Diagnosis Category',
     'Age at Diagnosis (days)', 'Anatomic Site', 'Last Known Survival Status',
     'Age at Last Known Survival Status', 'Treatment Type', 'Age at Treatment Start',
-    'Available CPI Mapping',
+    'Study ID', 'Diagnosis Comment', 'Tumor Classification', 'Toronto Childhood Cancer Staging',
+    'Tumor Grade', 'Tumor Stage Clinical T', 'Tumor Stage Clinical N', 'Tumor Stage Clinical M',
+    'Chemotherapy Treatment Agent', 'Radiation Therapy Type', 'Beam Radiation Type', 'Surgery Type',
+    'Other Treatment Type',
 )
+PARTICIPANT_JSON_FIELDS = ('__typename', 'id', *PARTICIPANT_CSV_HEADERS, 'cpi_data')
 CPI_FIELDS = ('__typename', 'associated_id', 'repository_of_synonym_id', 'domain_description',
               'domain_category', 'data_location', 'data_type', 'p_id')
 
@@ -70,22 +74,26 @@ JSON_RECORD_SCHEMAS = {
 
 
 def canonical_participant_json(record):
-    """Preserve JSON types and ordered clinical arrays; sort only unordered mappings/categories."""
-    assert isinstance(record, dict) and set(record) == set(PARTICIPANT_JSON_FIELDS), \
-        'Participants JSON fields differ from the export schema'
-    arrays = ('Diagnosis', 'Diagnosis Category', 'Anatomic Site', 'Treatment Type')
+    """Preserve clinical strings and arrays, and sort only unordered mappings and categories."""
+    assert isinstance(record, dict), 'Participants JSON records must be objects'
+    missing = sorted(set(PARTICIPANT_JSON_FIELDS) - record.keys())
+    extra = sorted(record.keys() - set(PARTICIPANT_JSON_FIELDS))
+    assert not (missing or extra), f'Participants JSON fields differ: missing={missing}, extra={extra}'
+    arrays = ('Diagnosis Category', 'Beam Radiation Type')
     nullable = ('Sex at Birth', 'Last Known Survival Status', 'Age at Last Known Survival Status')
     for key in PARTICIPANT_JSON_FIELDS:
         value = record[key]
+        if key == 'Beam Radiation Type' and value is None:
+            continue
         if key in arrays:
             assert isinstance(value, list) and all(isinstance(x, str) for x in value), \
                 f'{key} must be an array of strings'
-        elif key != 'Available CPI Mapping':
+        elif key != 'cpi_data':
             assert isinstance(value, str) or (key in nullable and value is None), \
                 f'{key} has an invalid JSON type'
     assert record['__typename'] == 'ParticipantOverViewResult', 'Unexpected participant JSON type'
     assert record['id'] and record['Participant ID'], 'Participants JSON has an empty identity'
-    mappings = record['Available CPI Mapping']
+    mappings = record['cpi_data']
     assert isinstance(mappings, list), 'CPI mappings must be an array'
     for mapping in mappings:
         assert isinstance(mapping, dict) and set(mapping) == set(CPI_FIELDS), 'CPI mapping fields differ'
@@ -94,7 +102,7 @@ def canonical_participant_json(record):
                    for key in CPI_FIELDS), 'CPI mapping has an invalid JSON type'
     normalized = dict(record)
     normalized['Diagnosis Category'] = sorted(record['Diagnosis Category'])
-    normalized['Available CPI Mapping'] = sorted(mappings, key=lambda item: json.dumps(item, sort_keys=True))
+    normalized['cpi_data'] = sorted(mappings, key=lambda item: json.dumps(item, sort_keys=True))
     return json.dumps(normalized, sort_keys=True, ensure_ascii=False)
 
 
@@ -133,9 +141,7 @@ class C3DCResultTabs(ResultTabs):
             table_key='ResultTabs/Participants-Tbl',
             download_key='ParticipantsResultTab/Download',
             format_keys={'CSV': 'ParticipantsResultTab/CSV'},
-            headers=('Participant ID', 'Sex at Birth', 'Diagnosis', 'Diagnosis Category',
-                     'Age at Diagnosis (days)', 'Anatomic Site', 'Last Known Survival Status',
-                     'Age at Last Known Survival Status', 'Treatment Type', 'Age at Treatment Start'),
+            headers=PARTICIPANT_CSV_HEADERS,
             identity_columns=('Participant ID',),
             query_tab='ParticipantsExportTab', count_query_tab='ParticipantsExportCount',
             filename_pattern=r'CCDI Participants Download \d{4}-\d{2}-\d{2} \d{2}-\d{2}-\d{2}\.csv',
@@ -272,7 +278,7 @@ class C3DCResultTabs(ResultTabs):
         for participant, text in expected.rows:
             record = json.loads(text)
             assert record['Participant ID'] == participant, 'Expected JSON record identity differs'
-            record['Available CPI Mapping'] = mappings[participant]
+            record['cpi_data'] = mappings[participant]
             rows.append([participant, canonical_participant_json(record)])
         return Table(expected.header, rows)
 

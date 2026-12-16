@@ -138,6 +138,18 @@ class C3DC(GlobalSearchApp, ResultTabsApp, FileCartApp, BaseApp):
         from Commons.apps.c3dc.static_pages import verify_release_notes_content
         return verify_release_notes_content(self)
 
+    def verify_release_notes_navigation(self):
+        from Commons.apps.c3dc.release_notes import verify_release_notes_navigation
+        return verify_release_notes_navigation(self)
+
+    def verify_release_notes_archive(self, filename):
+        from Commons.apps.c3dc.release_notes import verify_release_notes_archive
+        return verify_release_notes_archive(self, filename)
+
+    def verify_release_notes_archive_pdf(self):
+        from Commons.apps.c3dc.release_notes import verify_release_notes_archive_pdf
+        return verify_release_notes_archive_pdf(self)
+
     def open_user_guide(self):
         from Commons.apps.c3dc.static_pages import open_user_guide
         return open_user_guide(self)

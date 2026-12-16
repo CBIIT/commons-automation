@@ -11,6 +11,7 @@ class C3DCFileCart(FileCart):
     # C3DC specification: file identity and source/cart column mappings
     # ----------------------------------------------------------------------------
     identity_fields = ('name', 'study')
+    wait_for_sorted_rows = True
     source_columns = {'name': 'File Name', 'study': 'Study ID', 'participants': 'Participant ID',
                       'samples': 'Sample ID', 'type': 'File Type'}
     cart_columns = {**source_columns, 'size': 'File Size'}
