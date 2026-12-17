@@ -1,3 +1,47 @@
+# CCDI Hub Release 3.1.3
+### December 18, 2026 | Release Notes
+
+<img src="https://raw.githubusercontent.com/CBIIT/CCDI_Hub_Assets/main/Image/News/News_Release_Notes.png" align="right" width="220" alt="updateImgReleaseNotes">
+
+The CCDI Hub version 3.1.3 release includes additions to the CCDI FAQs and CCDI-Supported Publications list, as well as standard monthly updates to the Molecular Characterization Initiative (MCI) and Events Announcements pages. The Release Notes and News pages were updated with the latest information and security fixes were applied where relevant. 
+
+Additional details are listed below:
+
+### Statistics at a Glance
+
+#### v3.1.3 Summary
+
+- **28th** Release
+- **8** [Tools](https://ccdi.cancer.gov/tools) supported by CCDI
+- **119** [Publications](https://ccdi.cancer.gov/publications) supported by CCDI
+- **9,945** Participants with available genomic and clinical data in [MCI](https://ccdi.cancer.gov/MCI)
+- **51** Studies indexed in [CCDI Explore](https://clinicalcommons.ccdi.cancer.gov/exploreParticipants)
+
+### CCDI Hub Site Updates
+
+#### General Site
+
+- Added 2 past events and updated 1 event to indicate completion on the CCDI Events Announcements page
+- Added 9 publications to the CCDI-Supported Publications page
+- Added a topic about sharing de-identified data to the CCDI FAQs
+- Resolved security vulnerabilities
+- Updated news feed with relevant entries
+- Updated release notes feed and pdf with latest release details
+
+#### Molecular Characterization Initiative page
+
+- Updated enrollment through December 14, 2026
+
+
+| Property | Value |
+| --- | --- |
+| id | hub_release_12182026 |
+| version | v3.1.3 |
+| slug | Browse the latest MCI enrollment data and December updates to CCDI resources |
+| contentType | |
+| latestUpdate | true |
+| latestUpdateOrder | 1 |
+
 # CCDI Hub Release 3.1.2
 ### November 24, 2026 | Release Notes
 
@@ -40,8 +84,6 @@ Additional details are listed below:
 | version | v3.1.2 |
 | slug | November updates plus a new glossary of CCDI MCI Data Types and File Outputs |
 | contentType | |
-| latestUpdate | true |
-| latestUpdateOrder | 1 |
 
 # CCDI Hub Release 3.1.1
 ### October 28, 2026 | Release Notes

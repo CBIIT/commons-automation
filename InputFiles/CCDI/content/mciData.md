@@ -28,26 +28,26 @@ For an overview of this initiative, [access the MCI web page on cancer.gov](http
 The MCI enrollment metrics are based on counts of patients enrolled with MCI through Project:EveryChild (APEC14B1) and are based on monthly COG reporting.
 
 ```mci-disease-table
-title: 'Enrollments in MCI (APEC14B1-MCI) by Diagnosis Type as of November 9, 2026'
+title: 'Enrollments in MCI (APEC14B1-MCI) by Diagnosis Type as of December 14, 2026'
 header:
   - ''
   - Primary Diagnosis Disease Group
   - Number of Participants
 body:
   - name: Central Nervous System
-    value: 6741
+    value: 6888
   - name: Soft Tissue Sarcoma
-    value: 1980
+    value: 2013
   - name: Rare Tumors
-    value: 1089
+    value: 1119
   - name: Neuroblastoma
-    value: 1016
+    value: 1050
   - name: Ewing Sarcoma
-    value: 123
+    value: 130
 ```
 
 ```mci-map
-title: 'Enrollment Counts by State as of November 9, 2026'
+title: 'Enrollment Counts by State as of December 14, 2026'
 data:
   - - 110
     - 540
@@ -56,7 +56,7 @@ data:
   - - 638
     - 420
     - ALABAMA
-    - 217
+    - 219
   - - 550
     - 390
     - ARKANSAS
@@ -64,55 +64,55 @@ data:
   - - 240
     - 430
     - ARIZONA
-    - 147
+    - 148
   - - 100
     - 280
     - CALIFORNIA
-    - 835
+    - 846
   - - 320
     - 290
     - COLORADO
-    - 68
+    - 71
   - - 834
     - 228
     - CONNECTICUT
-    - 99
+    - 102
   - - 790
     - 305
     - DISTRICT OF COLUMBIA
-    - 108
+    - 112
   - - 810
     - 290
     - DELAWARE
-    - 94
+    - 97
   - - 735
     - 500
     - FLORIDA
-    - 568
+    - 581
   - - 720
     - 450
     - GEORGIA
-    - 292
+    - 296
   - - 340
     - 630
     - HAWAII
-    - 32
+    - 33
   - - 505
     - 250
     - IOWA
-    - 143
+    - 144
   - - 240
     - 220
     - IDAHO
-    - 65
+    - 66
   - - 600
     - 320
     - ILLINOIS
-    - 196
+    - 202
   - - 638
     - 285
     - INDIANA
-    - 178
+    - 182
   - - 490
     - 330
     - KANSAS
@@ -120,15 +120,15 @@ data:
   - - 670
     - 330
     - KENTUCKY
-    - 113
+    - 115
   - - 550
     - 460
     - LOUISIANA
-    - 86
+    - 89
   - - 840
     - 208
     - MASSACHUSETTS
-    - 122
+    - 128
   - - 785
     - 288
     - MARYLAND
@@ -136,19 +136,19 @@ data:
   - - 860
     - 120
     - MAINE
-    - 35
+    - 36
   - - 645
     - 210
     - MICHIGAN
-    - 229
+    - 236
   - - 515
     - 150
     - MINNESOTA
-    - 307
+    - 315
   - - 530
     - 310
     - MISSOURI
-    - 286
+    - 297
   - - 320
     - 135
     - MONTANA
@@ -156,11 +156,11 @@ data:
   - - 600
     - 420
     - MISSISSIPPI
-    - 83
+    - 84
   - - 785
     - 355
     - NORTH CAROLINA
-    - 337
+    - 349
   - - 440
     - 135
     - NORTH DAKOTA
@@ -168,7 +168,7 @@ data:
   - - 460
     - 285
     - NEBRASKA
-    - 101
+    - 105
   - - 843
     - 185
     - NEW HAMPSHIRE
@@ -176,7 +176,7 @@ data:
   - - 815
     - 265
     - NEW JERSEY
-    - 125
+    - 129
   - - 330
     - 430
     - NEW MEXICO
@@ -188,31 +188,31 @@ data:
   - - 795
     - 190
     - NEW YORK
-    - 602
+    - 619
   - - 690
     - 300
     - OHIO
-    - 594
+    - 601
   - - 490
     - 410
     - OKLAHOMA
-    - 151
+    - 155
   - - 150
     - 200
     - OREGON
-    - 119
+    - 121
   - - 780
     - 245
     - PENNSYLVANIA
-    - 393
+    - 404
   - - 853
     - 222
     - RHODE ISLAND
-    - 66
+    - 69
   - - 720
     - 395
     - SOUTH CAROLINA
-    - 154
+    - 160
   - - 410
     - 195
     - SOUTH DAKOTA
@@ -220,19 +220,19 @@ data:
   - - 675
     - 370
     - TENNESSEE
-    - 228
+    - 231
   - - 480
     - 490
     - TEXAS
-    - 990
+    - 1014
   - - 240
     - 275
     - UTAH
-    - 189
+    - 196
   - - 765
     - 310
     - VIRGINIA
-    - 170
+    - 174
   - - 825
     - 170
     - VERMONT
@@ -240,15 +240,15 @@ data:
   - - 150
     - 100
     - WASHINGTON
-    - 497
+    - 506
   - - 570
     - 190
     - WISCONSIN
-    - 304
+    - 311
   - - 720
     - 330
     - WEST VIRGINIA
-    - 17
+    - 19
   - - 320
     - 220
     - WYOMING

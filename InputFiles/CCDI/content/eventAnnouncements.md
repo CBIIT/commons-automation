@@ -3,15 +3,24 @@
 The CCDI Events Announcements page brings together news announcements and details on upcoming and past events, webinars, and workshops.
 
 # Upcoming Events
+
+Stay tuned for more upcoming CCDI events.
+
+# Past Events, Webinars, and Workshops
 [Building a Learning Health System: From Directive to Discovery](https://events.cancer.gov/ods/workshop/registration)  
 12/2/26-12/3/26
 
-# Past Events, Webinars, and Workshops
 [Childhood, Adolescent and Young Adult Cancer Data Innovation Challenge](https://www.nih.gov/challenges/childhood-adolescent-young-adult-cancer-data-innovation-challenge)  
 11/13/26 - Milestone 1 submissions due
 
 [2026 CCDI Symposium](https://events.cancer.gov/nci/ccdisymposium)  
 9/17/26 - 9/18/26
+
+[Opportunities to Advance Research for Children, Adolescents, and Young Adults with Cancer](https://cbiit.github.io/CCDI_Hub_Assets/PDF/Resources/Events%20Announcements/Opportunities%20to%20Advance%20Research%20for%20Children,%20Adolescents,%20and%20Young%20Adults%20with%20Cancer%20-%20NCI.pdf)  
+12/13/2024
+
+[Molecular Characterization Initiative (MCI) Update: Pediatric Soft Tissue Sarcomas](https://cbiit.github.io/CCDI_Hub_Assets/PDF/Resources/Events%20Announcements/Molecular%20Characterization%20Initiative%20(MCI)%20Update_%20Pediatric%20Soft%20Tissue%20Sarcomas%20-%20NCI.pdf)  
+12/10/2024
 
 [2024 Children’s Brain Tumor Network (CBTN) Summit](https://cbiit.github.io/CCDI_Hub_Assets/PDF/Resources/Events%20Announcements/2024%20Children%E2%80%99s%20Brain%20Tumor%20Network%20%28CBTN%29%20Summit%20-%20NCI.pdf)  
 10/9/24-10/11/24
