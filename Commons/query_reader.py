@@ -2,6 +2,7 @@
 Read per-test query workbooks from InputFiles/<app>/ (usually TC*.xlsx).
 
 First sheet: TabName, TabQuery (or query), StatQuery, optional UIExcel/WebExcel output names.
+Optional Parameter and Value columns hold parameters specific to the selected sheet.
 Tests load via BaseApp.load_query_file(); db_source runs Cypher (Memgraph/Neo4j) or SQL (CTDC TSV).
 """
 from dataclasses import dataclass, field
@@ -52,14 +53,14 @@ class QueryFile:
 # ---------------------------------------------------------------------------
 
 
-def read_query_file(app: str, file_name: str, root: Optional[Path] = None) -> QueryFile:
+def read_query_file(app: str, file_name: str, root: Optional[Path] = None, *, sheet_name: str | None = None) -> QueryFile:
     """Load InputFiles/<app>/<file_name> (or root override)."""
     path = Path(file_name)
     if not path.is_absolute():
         path = (root or input_dir(app)) / file_name
     if not path.is_file():
         raise FileNotFoundError(f"Query workbook not found: {path}")
-    return _load_query_workbook(path)
+    return _load_query_workbook(path, sheet_name)
 
 
 # ---------------------------------------------------------------------------
@@ -88,28 +89,40 @@ def _row_cell_first(row: Sequence, col: Mapping[str, int], *column_names: str) -
     return ""
 
 
-def _load_query_workbook(path: Path) -> QueryFile:
+def _load_query_workbook(path: Path, sheet_name: str | None = None) -> QueryFile:
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
-    ws = wb.worksheets[0]
-    rows = list(ws.iter_rows(values_only=True))
     parameters = {}
-    if 'Parameters' in wb.sheetnames:
-        for key, value, *_ in wb['Parameters'].iter_rows(min_row=2, values_only=True):
-            if key:
-                if key in parameters:
-                    raise ValueError(f'Duplicate query parameter: {key}')
-                parameters[str(key)] = value
-    wb.close()
+    try:
+        if sheet_name and sheet_name not in wb.sheetnames:
+            raise ValueError(f"{path.name} has no '{sheet_name}' query sheet")
+        ws = wb[sheet_name] if sheet_name else wb.worksheets[0]
+        rows = list(ws.iter_rows(values_only=True))
+        if 'Parameters' in wb.sheetnames:
+            for key, value, *_ in wb['Parameters'].iter_rows(min_row=2, values_only=True):
+                if key:
+                    if key in parameters:
+                        raise ValueError(f'Duplicate query parameter: {key}')
+                    parameters[str(key)] = value
+    finally:
+        wb.close()
     if not rows:
         raise ValueError(f"Query workbook is empty: {path}")
 
     headers = [str(h).strip() if h is not None else "" for h in rows[0]]
     col = _header_column_map(headers)
     query_col = col.get("TabQuery", col.get("query"))
+    value_col = col.get("value")
 
     doc = QueryFile(path=path)
     doc.parameters = parameters
     for row in rows[1:]:
+        key = _row_cell(row, col, "Parameter")
+        if key:
+            if value_col is None:
+                raise ValueError(f"{path.name}: Parameter column requires a Value column")
+            if key in parameters:
+                raise ValueError(f'Duplicate query parameter: {key}')
+            parameters[key] = row[value_col]
         tab_name = _row_cell(row, col, "TabName")
         if not tab_name:
             continue

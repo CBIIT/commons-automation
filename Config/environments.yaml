@@ -135,6 +135,7 @@ apps:
   # INS — Index of NCI Studies (TSV + SQL expected data)
   # -------------------------------------------------------------------------
   INS:
+    # Use neo4j or tsv. INS_EXPECTED_SOURCE overrides this setting for a run.
     expected_source: tsv
     tsv_root: InputFiles/INS
     stat_bar_omit:
@@ -143,7 +144,16 @@ apps:
       qa:    https://studycatalog-qa.cancer.gov/
       stage: https://studycatalog-stage.cancer.gov/
       prod:  https://studycatalog.cancer.gov/
-
+    neo4j:
+      qa:
+        endpoint: bolt://ncidb-q573-c:7687
+        username: neo4j
+      stage:
+        endpoint: bolt://ncidb-q573-c:7687
+        username: neo4j
+      prod:
+        endpoint: bolt://ncidb-q573-c:7687
+        username: neo4j
   # -------------------------------------------------------------------------
   # GC — General Commons (Memgraph)
   # -------------------------------------------------------------------------

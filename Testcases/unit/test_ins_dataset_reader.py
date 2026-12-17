@@ -4,7 +4,12 @@ from unittest.mock import Mock
 
 import pytest
 
-from Commons.apps.ins.tsv_source import _dataset_page_ready, _validate_dataset_page, read_ins_datasets_page_table
+from Commons.apps.ins.tsv_source import (
+    _DATASET_PAGE_SNAPSHOT_JS,
+    _dataset_page_ready,
+    _validate_dataset_page,
+    read_ins_datasets_page_table,
+)
 
 pytestmark = pytest.mark.unit
 
@@ -83,6 +88,22 @@ def test_zero_results_returns_an_empty_table():
     ui, repo = reader_ui(dataset_page(0, 0, 0, []))
     assert read_ins_datasets_page_table(ui, repo).rows == []
     ui.loc.assert_not_called()
+
+
+def test_ctd2_dataset_source_id_reads_non_link_text(page):
+    page.set_content("""
+        <div class="container">
+            <a data-testid="dataset-title-link" href="#/dataset/1">Example title</a>
+            <div class="resultSubTitle">
+                <span data-testid="dataset-source-repo">CTD² Network</span>
+                <span class="link">CTD2_063</span>
+            </div>
+        </div>
+    """)
+    snapshot = page.evaluate(_DATASET_PAGE_SNAPSHOT_JS)
+    assert snapshot["records"] == [
+        {"id": "#/dataset/1", "row": ["Example title", "CTD2_063", "", ""]},
+    ]
 
 
 def test_readiness_rejects_a_filter_total_that_changes_mid_run():

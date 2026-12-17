@@ -181,7 +181,7 @@ def apply_tab_row_limit(cypher: str, limit: Optional[int]) -> str:
     if limit is None or limit <= 0:
         return cypher
     text = cypher.strip().rstrip(";").strip()
-    text = re.sub(r"\s+LIMIT\s+\d+\s*$", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+LIMIT\s+(?:\d+|\$[A-Za-z_]\w*)\s*$", "", text, flags=re.IGNORECASE)
     return f"{text}\nLIMIT {int(limit)}"
 
 
