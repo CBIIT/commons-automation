@@ -296,6 +296,12 @@ def get_db_settings(app: str, env: str | None = None, cfg: dict | None = None) -
     ui_env = _normalized_env(env)
     a = _app_config(app, cfg)
     expected_source = a.get("expected_source", "memgraph")
+    if app.upper() == "INS":
+        override = os.environ.get("INS_EXPECTED_SOURCE", "").strip().lower()
+        if override:
+            if override not in ("tsv", "neo4j"):
+                raise ValueError("INS_EXPECTED_SOURCE must be tsv or neo4j")
+            expected_source = override
     bolt_env = ui_env
     if expected_source == "tsv":
         tsv_root = (

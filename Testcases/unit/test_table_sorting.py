@@ -246,6 +246,18 @@ def test_link_columns_compare_urls_when_labels_are_identical(page, tmp_path):
     assert evidence['columns'][1]['values']==['https://example.org/b','https://example.org/a']
 
 
+def test_ins_data_location_sorts_blanks_after_text_in_ascending_order():
+    from Commons.apps.ins.table_sorting import sorting_options
+
+    rule = sorting_options(Mock(), 'Programs').rules['Data Location Details']
+    expected = ['TCGA', '']
+    for direction, values in [('asc', expected), ('desc', expected[::-1])]:
+        keys = [rule.key(value, direction) for value in values]
+        assert_sorted(keys, direction, rule.nulls_smallest, nulls_largest=rule.nulls_largest)
+        with pytest.raises(AssertionError):
+            assert_sorted(keys[::-1], direction, rule.nulls_smallest, nulls_largest=rule.nulls_largest)
+
+
 def test_c3dc_unknown_sample_age_uses_indexed_numeric_sentinel():
     from Commons.apps.c3dc.table_sorting import sorting_options
     rule=sorting_options(Mock(),'Samples').rules['Participant Age at Collection (days)']

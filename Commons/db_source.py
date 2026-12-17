@@ -233,14 +233,14 @@ class Neo4jSource(MemgraphSource):
         self._driver = None
         self._logged_connection = False
 
-    def run_cypher_as_table(self, cypher: str, query_label: str = "tab query from neo4j") -> Table:
+    def run_cypher_as_table(self, cypher: str, query_label: str = "tab query from neo4j", *, parameters=None) -> Table:
         if not self._logged_connection:
             action_log.memgraph_connection(self.username, self.endpoint)
             self._logged_connection = True
         action_log.memgraph_query(query_label, cypher)
         try:
             with self.get_bolt_driver().session() as session:
-                records = list(session.run(cypher))
+                records = list(session.run(cypher, parameters=parameters))
         except Exception as exc:
             msg = str(exc)
             if "Unauthenticated" in msg or "Authentication failure" in msg:
@@ -281,12 +281,16 @@ class Neo4jSource(MemgraphSource):
         apply_row_limit: bool = True,
     ) -> Table:
         cypher = self._tab_cypher(query_file, tab_key) if apply_row_limit else query_file.query_for_tab(tab_key)
-        return self.run_cypher_as_table(cypher, neo4j_tab_query_label(tab_key, tab_display_name))
+        return self.run_cypher_as_table(
+            cypher, neo4j_tab_query_label(tab_key, tab_display_name), parameters=query_file.parameters,
+        )
 
     def fetch_stat_bar_table(self, query_file: QueryFile) -> Table:
         if not query_file.stat_bar_query:
             raise ValueError(f"{query_file.path.name} has no StatQuery")
-        return self.run_cypher_as_table(query_file.stat_bar_query, "Stat bar query from neo4j")
+        return self.run_cypher_as_table(
+            query_file.stat_bar_query, "Stat bar query from neo4j", parameters=query_file.parameters,
+        )
 
 
 # ---------------------------------------------------------------------------
