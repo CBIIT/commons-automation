@@ -1,6 +1,6 @@
 {
   "source_url": "https://github.com/CBIIT/CCDI_Hub_Static_Contents/blob/qa/newsData.md",
-  "sha256": "263afb83f25fade886e4b50cefe1bba59cec5e4ac8187f428c62eac4572c6f1f",
+  "sha256": "39f648512a32134e3e018ccb3b07fe3848b2e9a29491099c1760b3812aa9e6b6",
   "baseline": "User-provided QA branch snapshot. HTML-commented articles are excluded.",
   "maintenance": "Replace with reviewed deployed content; changed hashes are informational. No automatic live-source updates.",
   "limitations": [

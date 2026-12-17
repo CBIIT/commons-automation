@@ -165,5 +165,5 @@ INS:
   regression:
     - "result_tabs/**/TC*.xlsx"
     - "Programs/**/TC*.xlsx"
-    - "DataSets/TC*.xlsx"
+    - "DataSets/**/TC*.xlsx"
     - "static/TC*.xlsx"
