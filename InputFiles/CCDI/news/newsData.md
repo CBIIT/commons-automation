@@ -33,6 +33,38 @@ newsImgUrlList:
   updateImgFederation: 'https://raw.githubusercontent.com/CBIIT/CCDI_Hub_Assets/main/Image/News/News_Federation.png'
 ---
 
+# CCDI cBioPortal December 2026 Release
+### December 18, 2026 | CCDI Application Updates
+
+| | |
+| --- | --- |
+| <p>The December 2026 release adds UCSF Pediatric Malignancies (phs002430) to the CCDI cBioPortal Cancer Data Explorer, bringing the total to 10 datasets. Explore whole genome sequencing and RNA-Seq of pediatric solid tumors, patient-derived xenografts (PDXs), and commercial PDX-derived cell lines, spanning 359 samples across 239 patients.</p> | <img src="https://raw.githubusercontent.com/CBIIT/CCDI_Hub_Assets/main/Image/News/News_Misc_News.png" width="220" alt="updateImgMiscNews"> |
+
+| Property | Value |
+| --- | --- |
+| id | cbio_12182026 |
+| slug | Explore new pediatric tumor data in CCDI cBioPortal Cancer Data Explorer |
+| latestUpdate | true |
+| latestUpdateOrder | 2 |
+
+---
+
+# CCDI Data Catalog Adds Two New Resources and Improves Search
+### December 18, 2026 | CCDI Application Updates
+
+| | |
+| --- | --- |
+| <p>The December 2026 release of <a href="https://datacatalog.ccdi.cancer.gov/">Childhood Cancer Data Initiative Data Catalog</a>, version 1.6.0, includes two new resources: Vivli and New Approaches to Neuroblastoma Therapy. The global search functionality was enhanced to search metadata and better support phrase-based queries.</p> | <img src="https://raw.githubusercontent.com/CBIIT/CCDI_Hub_Assets/main/Image/News/News_CCDC.png" width="220" alt="updateImgCCDC"> |
+
+| Property | Value |
+| --- | --- |
+| id | ccdc_12182026 |
+| slug | Check out the latest added resources, Vivli and New Approaches to Neuroblastoma Therapy |
+| latestUpdate | true |
+| latestUpdateOrder | 3 |
+
+---
+
 # CCDI cBioPortal November 2026 Release
 ### November 24, 2026 | CCDI Application Updates
 
@@ -44,8 +76,6 @@ newsImgUrlList:
 | --- | --- |
 | id | cbio_11242026 |
 | slug | Explore Three New Datasets in CCDI cBioPortal! |
-| latestUpdate | true |
-| latestUpdateOrder | 2 |
 
 # 16 new datasets and a new resource to explore
 ### November 24, 2026 | CCDI Application Updates

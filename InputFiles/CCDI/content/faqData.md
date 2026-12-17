@@ -117,6 +117,19 @@ Users may publish findings derived from CCDI data in accordance with applicable 
 
 ---
 
+# Why share de-identified data?
+
+Sharing de-identified data enables researchers to study childhood, adolescent, and young adult cancers across studies and institutions, helping advance our understanding of cancer biology, identify potential treatment targets, and develop better diagnostic and treatment approaches.
+
+Through the Childhood Cancer Clinical Data Commons (C3DC), researchers can discover and access data from multiple studies.
+
+| Property | Value |
+| --- | --- |
+| id | why-share-de-identified-data |
+| category | data-exploration |
+
+---
+
 # What is the cadence of data releases in CCDI and how can I stay informed of when they occur?
 
 Releases aim for a quarterly cadence. Updates on releases can be found at the [News](/news) and [Release Notes](/release-notes) pages of the [ccdi.cancer.gov](https://ccdi.cancer.gov) website and [Release Notes](https://clinicalcommons.ccdi.cancer.gov/release-notes-pdf) pages of the CCDI C3DC application.

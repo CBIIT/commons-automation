@@ -1,5 +1,5 @@
 ![publications_header](https://raw.githubusercontent.com/CBIIT/CCDI_Hub_Assets/main/Image/About/Publications_Header.png)
-Publication list updated as of 11/24/26
+Publication list updated as of 12/18/26.
 
 # Drug development for childhood cancers 
 ### December 2026 | The Lancet Child & Adolescent Health | 42976877
@@ -13,6 +13,97 @@ Tags: **CCDI Ecosystem**
 | id | Ecosystem_12012026 |
 | link | https://doi.org/10.1016/s2352-4642(26)00265-8 |
 | summary | Primary |
+
+# A Practical Compass to Biological Digital Resources and Omics Integration in Ewing Sarcoma
+### October 2026 |  Methods in Molecular Biology | 42879031
+
+Ewing sarcoma (EwS) is a paradigmatic fusion-driven cancer in which oncogenic FET::ETS transcription factor fusions orchestrate complex regulatory, epigenomic, transcriptional, and proteomic programs. Despite extensive molecular profiling, biological insight, and translational progress, EwS are strongly shaped by how data are generated, structured, and shared across heterogeneous initiatives. Fragmented cohorts, uneven molecular depth, and limited longitudinal sampling influence both integrative analyses and systems-level interpretation. This chapter is organized around this structural reality. It first maps the current EwS data landscape, including patient-derived and preclinical omics datasets, profiling initiatives, repositories, and annotation resources, highlighting how their design and governance define the biological questions that can be addressed. It then synthesizes key biological insights derived from genomic, transcriptomic, epigenomic, proteomic, and single-cell studies, with an emphasis on regulatory logic, transcriptional plasticity, and context-dependent vulnerabilities revealed through integrative analyses. Particular attention is given to the predominance of preclinical approaches in systems-level EwS biology, reflecting the experimental resolution required to interrogate regulatory mechanisms that remain largely inaccessible in most patient cohorts. Finally, the chapter examines how these observations motivate a shift from opportunistic data aggregation toward intentionally designed EwS-specific data ecosystems. It discusses the technical, ethical, and organizational requirements for longitudinal, multilayer profiling and federated data access, and argues that such infrastructures are necessary to support reproducible systems biology and therapeutic translation in EwS.
+
+Tags: **CCDI Ecosystem**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_10162026 |
+| link | https://doi.org/10.1007/978-1-0716-5587-0_26 |
+| summary | Secondary |
+
+# WDR72 Promotes Neuroblastoma Stemness and Progression by Sequestering TRIM31-Mediated Degradation of CBX8
+### October 2026 | Advanced Science | 42531598
+
+Cancer stem cells are pivotal in cancer progression, yet the mechanisms underlying the stemness properties of neuroblastoma cells remain largely unclear. By analyzing data from the TARGET-NBL and GEO databases, WDR72 is identified as a cancer stem cell marker that significantly correlates with high-risk of neuroblastoma and poor prognosis in neuroblastoma patients. It is found that knocking down WDR72 in neuroblastoma cells suppresses cell proliferation and migration, while inducing apoptosis. An increased expression of WDR72 is detected in neuroblastoma cells with enhanced stemness properties, while silencing WDR72 reduces the stemness of these cells. Mechanistically, we find that the upregulation of WDR72 is mediated by m6A modifications in its 3' UTR induced by the METTL14-IGF2BP1 axis. Further investigation into the downstream regulatory mechanisms of WDR72 demonstrates that WDR72 interacts with TRIM31, blocking the ubiquitination and subsequent degradation of the CBX8 protein. This interaction stabilizes CBX8, contributing to the maintenance of neuroblastoma cell stemness. This study reveals that the upregulation of WDR72 via the METTL14-IGF2BP1 axis enhances the stemness properties of neuroblastoma cells by stabilizing CBX8 through interaction with TRIM31. These findings provide new insights into the molecular mechanisms driving neuroblastoma malignancy and offer potential therapeutic targets for patients with neuroblastoma.
+
+Tags: **CCDI Ecosystem, CCDI Data**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_10132026 |
+| link | https://doi.org/10.1002/advs.76602 |
+| summary | Secondary |
+
+# Genomic Determinants of Induction Failure and Persistent Prognostic Risk of FLT3-ITD in Pediatric Acute Myeloid Leukemia
+### October 2026 | Cancers | 42938817
+
+Induction failure (IF), the persistence of leukemia after initial chemotherapy, is associated with poor survival in children with acute myeloid leukemia (AML), yet its genetic basis remains incompletely understood. This study compared the genetic profiles of children with and without IF using two independent patient cohorts. We found that mutations in the FLT3 gene were consistently more common in children who failed induction, and that the NUP98-NSD1 fusion was strongly enriched in this group. Importantly, the high-risk marker FLT3-ITD remained associated with worse survival even in children who successfully achieved remission, showing that reaching remission does not eliminate this risk. These findings highlight the genetic heterogeneity of IF and support combining genetic information with treatment response to guide more individualized risk assessment and treatment decisions.
+
+Tags: **CCDI Ecosystem, CCDI Data**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_10122026 |
+| link | https://doi.org/10.3390/cancers18203280 |
+| summary | Secondary |
+
+# Mitochondria transfer via tunneling nanotubes drives macrophage immunosuppression and metabolic reprogramming in pediatric AML
+### October 2026 | Leukemia | 42855473
+
+Although immunotherapy has revolutionized cancer treatment, its benefits in pediatric acute myeloid leukemia (AML) remain limited, partly due to an incomplete understanding of the AML microenvironment. While most studies focus on T cells, innate immune populations such as macrophages are less well explored. In pediatric AML patients, we demonstrate that immunosuppressive macrophages dominate the AML microenvironment and support growth of RUNX1::RUNX1T1 and KMT2A-rearranged leukemic blasts. In co-culture experiments, AML cells reprogrammed naïve and pro-inflammatory macrophages toward an anti-inflammatory state, characterized by suppression of NF-κB and other inflammatory pathways. This phenotypic switch requires direct cell contact and involves tunneling nanotube-mediated transfer of AML mitochondria to macrophages associated with metabolic rewiring toward oxidative phosphorylation. Functionally, these reprogrammed macrophages exhibited impaired phagocytosis, convey chemoresistance and reduced T cell- and bispecific antibody-mediated killing, facilitating immune escape. Our findings reveal a novel mechanism of immune suppression and suggest that targeting AML-macrophage interactions could enhance the efficacy of T cell-based immunotherapies.
+
+Tags: **CCDI Ecosystem, CCDI Data**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_10092026 |
+| link | https://doi.org/10.1038/s41375-026-03164-1 |
+| summary | Secondary |
+
+# Characterization of chemoresistant cell populations improves risk stratification and therapy prediction in pediatric acute myeloid leukemia
+### October 2026 | Nature Communications | 42957737
+
+Most pediatric acute myeloid leukemia (pAML) patients achieve complete remission after chemotherapy, yet nearly 40% ultimately relapse and die from their disease. High risk cases are typically referred for stem cell transplantation (SCT) in first remission, but because SCT is associated with substantial toxicity and cures after relapse are rare, accurate risk prediction is critical. Here, we show that combining the detection of chemoresistant cell populations, inferred from single-cell transcriptomic profiles of paired diagnosis-relapse samples, and cytogenetic biomarkers at diagnosis with measurable residual disease after induction chemotherapy, substantially improves risk prediction. This approach identifies a patient subgroup comprising 20% of the patients who do not undergo SCT, with a 5-year event-free survival below 40%, and accounting for nearly half of all deaths in this population. Molecular characterization of these cell populations reveals therapeutic vulnerabilities and potential targeted treatment strategies for high-risk pAML, providing a framework for precision oncology diagnosis and intervention.
+
+Tags: **CCDI Ecosystem, CCDI Data**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_10022026 |
+| link | https://doi.org/10.1038/s41467-026-78283-5 |
+| summary | Secondary |
+
+# The Same, but Different: Shared Hallmarks and Divergent Drivers in Adult, Pediatric and Canine Glioma
+### September 2026 | Current Oncology | 42930160
+
+Malignant gliomas are the most common primary brain tumors, with dismal outcomes. Pet dogs have been proposed as a valuable model for studying gliomas. Here, we compare spontaneously occurring gliomas from adult and pediatric human and canine patients, focusing on the tumor microenvironment (TME) and the canonical pathways of human glioma dysregulation (RTK/RAS/PI(3)K, p53 and Rb). Transcriptomic, genomic, and methylation data from adult, pediatric, and canine samples were evaluated. Across cohorts, aberrant signaling in the three canonical pathways correlated with increasing tumor grade. Canine high-grade glioma (HGG) showed extensive pathway dysregulation, especially when incorporating differentially expressed genes such as TP53. PDGFRA was a key driver of glioma in purebred brachycephalic ("short-skulled") dogs. IDH1 mutations and hypermethylation were concentrated in adult tumors. Both species exhibited increased neutrophils, M2 macrophages, and regulatory T cells, coupled with depletion of key antitumor effectors. PD-1 and PD-L1 immune checkpoint biology was similarly preserved. Canine glioma seems to occupy a "middle ground" between pediatric and adult. Methylation patterns mirrored pediatric glioma, yet immune infiltration and pathway activation resembled adult HGG. Complex heterogeneity between patients was a major similarity between species. Despite different driver mutations, dogs and humans converge on a similar malignant, immune-suppressed TME.
+
+Tags: **CCDI Ecosystem**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_09302026 |
+| link | https://doi.org/10.3390/curroncol33100592 |
+| summary | Secondary |
+
+# The scPagwas analysis of single-cell sequencing combined with Bayesian deconvolution with SMR Reveals Tumor Heterogeneity and Predicts Immunotherapy Response in Neuroblastoma
+### September 2026 | Journal of Cancer | 42910399
+
+Neuroblastoma is a pediatric malignancy that arises from the neural crest-derived cells of the peripheral sympathetic nervous system. It is characterized by aberrant differentiation of sympathetic neurons, which is attributed to genetic and epigenetic alterations. Neuroblastoma is associated with mutations that impair the normal developmental processes of the sympathetic nervous system. Neuroblastoma is the most common solid tumor in children, accounting for about 15% of deaths from childhood-associated cancers. As medical research progresses, the overall survival rate for pediatric patients with low-risk neuroblastoma has exceeded 90%. However, for those with high-risk neuroblastoma, the survival rate remains below 50%. Subsequent investigations reveal that neuroblastoma treatment outcomes are significantly correlated with tumor heterogeneity. This heterogeneity can be influenced by the age of the patient at the time of diagnosis, the presence of disease metastasis, and the intrinsic biological characteristics of the tumor. Moreover, the poor prognosis of neuroblastoma treatment stems from acquired treatment resistance in a heterogeneous tumor microenvironment. However, the heterogeneity of neuroblastomas remains elusive, highlighting the need for further investigation. At present, while Bulk RNA-Seq has been extensively applied in neuroblastoma research, it frequently falls short in capturing the nuanced heterogeneity of individual cellular compartments. The emergence of single-cell RNA sequencing (scRNA-seq) has afforded an intricate, cell-by-cell perspective on the genetic and phenotypic terrain within tumors. This cutting-edge technology has been pivotal in elucidating the intricate heterogeneity inherent to cancer profiles.
+
+Tags: **CCDI Ecosystem, CCDI Data**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_09282026 |
+| link | https://doi.org/10.7150/jca.138740 |
+| summary | Secondary |
 
 # Pharmacogenetic Variants in the Molecular Characterization Initiative: A Report from the Children’s Oncology Group
 ### August 2026 | JNCI: Journal of the National Cancer Institute | 42636256
@@ -40,6 +131,19 @@ Tags: **CCDI Ecosystem**
 | link | https://pmc.ncbi.nlm.nih.gov/articles/PMC13479720/ |
 | summary | Primary |
 
+# Site-specific N(6)-methyladenosine fine tunes CTCF/cohesin-defined enhancer-promoter interactions and oncogenic transcription program
+### August 2026 | Preprint
+
+N6-methyladenosine (m6A) of RNAs plays an important role in RNA stability and gene expression. However, it remains unknown how site-specific m6A on individual RNA is decoded to regulate chromatin architecture and transcriptional reprogramming. Here, we show that m6A modification of HOTTIP lncRNA is highly enriched in acute myeloid leukemia (AML) patients carrying MLL-rearrangement (MLLr +) or NPM1 C+-mutation and regulates RNA-dependent CTCF/cohesin function. Site-specific removal/blockage of m6A on HOTTIP by CRISPR-dCas13-ALKBH5 or steric ASO blockage disrupts HOTTIP-associated R-loop formation and CTCF occupancies at HOTTIP/CTCF co-occupied TAD boundaries, leading to impaired CTCF-defined enhancer/promoter loops and HOTTIP-driven stem-cell-like transcription programs. Functionally, site-specific removal of m6A on HOTTIP impairs leukemic-stem-cell initiation/proliferation that mitigates MLLr +-driven AML severity. Targeted recruitment of RAD21 to the erased HOTTIP m6A site partially rescues CTCF-mediated enhancer/promoter interactions and HOTTIP-driven transcription, reversing the m6A depletion-associated antileukemic effects. Our data reveals a direct mechanistic interplay between site-specific RNA m6A modification and CTCF/cohesin-driven chromatin architecture to drive oncogenic transcription networks and leukemogenesis.
+
+Tags: **CCDI Ecosystem, CCDI Data**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_08142026_2 |
+| link | https://doi.org/10.21203/rs.3.rs-10010180/v1 |
+| summary | Secondary |
+
 # Integrated multi-omic analysis of pediatric metastatic osteosarcoma reveals endothelial cell plasticity and lineage infidelity
 ### August 2026 | Preprint
 
@@ -52,6 +156,20 @@ Tags: **CCDI Ecosystem**
 | id | Ecosystem_08122026 |
 | link | https://doi.org/10.64898/2026.08.11.744222 |
 | summary | Primary |
+
+# SFRP2(+) fibroblasts orchestrate post-chemotherapy remodeling and define a tumor-driven prognostic program, NBTRP, in adrenal neuroblastoma
+### August 2026 | Cell Death & Disease | 42957633
+
+Neuroblastoma (NB) is a highly heterogeneous pediatric cancer in which chemotherapy resistance and poor prognosis are tightly linked to the tumor microenvironment (TME). Yet, how chemotherapy reshapes stromal components, particularly cancer-associated fibroblasts (CAFs), and the clinical implications of these alterations remain unclear. Here, by integrating single-cell, spatial, and bulk RNA-seq data from nine NB datasets, we systematically characterized chemotherapy-induced TME remodeling. Fibroblast subtypes were defined through clustering, stemness estimation, and functional enrichment analyses, revealing SFRP2+ inflammatory CAFs (iCAFs) as the dominant fibroblast population enriched after chemotherapy in adrenal NB TME. These SFRP2+ iCAFs exhibited high expression of SFRP2, FBLN1, and chemokines CXCL2 and CXCL3, and were found to promote angiogenesis by signaling to endothelial cells through the CCL2/CXCL2/3/8-ACKR1 axis. Building on the chemotherapy-associated gene expression changes in adrenal NB tumor cells, we developed a 6-gene prognostic model, termed NBTRP. The NBTRP robustly stratified patient survival across multiple cohorts and was associated with reduced cytotoxic T cell infiltration, increased tumor purity, and distinct drug sensitivity profiles. High NBTRP scores predicted enhanced sensitivity to chemotherapeutic agents such as vinblastine and etoposide, as well as improved response to anti-PD-L1 immunotherapy. Functional validation further identified SERPINF1, the top NBTRP feature, as a key effector that promoted NB cell invasion in vitro and modulated drug responses to vincristine, etoposide, cisplatin and cyclophosphamide. Together, our findings uncover SFRP2+ iCAFs as pivotal mediators of post-chemotherapy TME remodeling and establish NBTRP and SERPINF1 as clinically relevant biomarkers that bridge tumor-stroma dynamics with prognosis and therapeutic guidance in adrenal neuroblastoma.
+
+Tags: **CCDI Ecosystem, CCDI Data**
+
+| Property | Value |
+| --- | --- |
+| id | Ecosystem_08012026 |
+| link | https://doi.org/10.1038/s41419-026-09132-y |
+| summary | Secondary |
+
 
 # The CCDI-COG Molecular Characterization Initiative (MCI) in Pediatric Rare Cancers
 ### July 2026 | AACR Special Conference in Cancer Research: Breaking Barriers in the Fight Against Rare Cancers

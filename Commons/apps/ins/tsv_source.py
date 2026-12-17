@@ -73,6 +73,14 @@ INS_DATASET_TABLE: Dict[str, str] = {
     "zenodo_datasets": "df_zenodo",
 }
 INS_DATASET_INDEX = dict.fromkeys(INS_DATASET_TABLE, "dataset_source_id")
+INS_DATASET_FILE_ALIASES = {
+    "ctd2_datasets": "ctd2_network_datasets",
+    "dceg_datasets": "dceg_cohorts_datasets",
+    "figshare_datasets": "nih_figshare_datasets",
+    "mendeley_datasets": "mendeley_data_datasets",
+    "nccr_datasets": "nccr_data_platform_datasets",
+}
+INS_DATASET_SEARCH_COLUMNS = ("dataset_source_id", "dataset_title", "primary_disease", "sample_count")
 
 INS_DATASETS_UI_HEADER: tuple[str, ...] = (
     "Title",
@@ -92,10 +100,13 @@ def ins_program_node_for_filename(file_name: str) -> Optional[str]:
 
 
 def ins_dataset_node_for_filename(file_name: str) -> Optional[str]:
-    """Match cedcd_datasets / dbgap_datasets / geo_datasets TSV filenames."""
+    """Match repository metadata files, including curated names in the INS bundle."""
     stem = Path(file_name).stem.lower()
     for node in sorted(INS_DATASET_INDEX, key=len, reverse=True):
         if node in stem:
+            return node
+    for alias, node in INS_DATASET_FILE_ALIASES.items():
+        if alias in stem:
             return node
     return None
 
@@ -425,9 +436,25 @@ class InsTsvSource(TsvSourceBackend):
     def _ensure_datasets_sqlite(self) -> sqlite3.Connection:
         if self._datasets_conn is None:
             frames = load_ins_dataset_frames(self._tsv_root)
-            self._datasets_conn = frames_to_sqlite(
-                frames, INS_DATASET_INDEX, INS_DATASET_TABLE
+            # Some repositories omit sample counts. Keep those cells NULL in both queries.
+            for node, frame in frames.items():
+                if not frame.empty and "sample_count" not in frame:
+                    frames[node] = frame.assign(sample_count=None)
+            # Primary Disease filters span repositories.
+            all_datasets = pd.concat(
+                [
+                    frame.reset_index()[list(INS_DATASET_SEARCH_COLUMNS)].astype({"sample_count": "string"})
+                    for frame in frames.values() if not frame.empty
+                ],
+                ignore_index=True,
             )
+            connection = frames_to_sqlite(frames, INS_DATASET_INDEX, INS_DATASET_TABLE)
+            try:
+                all_datasets.to_sql("df_datasets", connection, index=False)
+            except Exception:
+                connection.close()
+                raise
+            self._datasets_conn = connection
             action_log.say(
                 f"INS DataSets TSV expected data loaded from {self._tsv_root / 'DataSetsTab'}"
             )
@@ -463,7 +490,7 @@ class InsTsvSource(TsvSourceBackend):
         sql = query_file.query_for_tab("DatasetsTab")
         action_log.memgraph_query("INS DataSets tab query from tsv", sql)
         conn = self._ensure_datasets_sqlite()
-        cur = conn.execute(sql)
+        cur = conn.execute(sql, query_file.parameters)
         header = [col[0] for col in cur.description] if cur.description else []
         rows = [[format_db_cell(value) for value in row] for row in cur.fetchall()]
         table = Table(header=header, rows=rows)

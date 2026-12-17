@@ -869,7 +869,7 @@ def test_ins_datasets_tsv_sql_cedcd_repository():
     root = ROOT / "InputFiles" / "INS"
     frames = load_ins_dataset_frames(root)
     assert not frames["cedcd_datasets"].empty
-    qf = read_query_file("INS", "TC01_INS_DataSets_Repository-CEDCD.xlsx")
+    qf = read_query_file("INS", "TC01_INS_DataSets_DataResource-CEDCD.xlsx")
     src = TsvSource(str(root), app="INS")
     try:
         tab = src.fetch_ins_datasets_table(qf)
@@ -877,6 +877,42 @@ def test_ins_datasets_tsv_sql_cedcd_repository():
         src.close()
     assert tab.header == ["Title", "Source ID", "Primary Disease", "Sample Count"]
     assert len(tab.rows) >= 1
+
+
+def test_ins_datasets_tsv_filters_primary_disease_across_repositories(tmp_path):
+    from Commons.tsv_source import TsvSource
+
+    datasets = tmp_path / "DataSetsTab"
+    datasets.mkdir()
+    (datasets / "dbgap_datasets.tsv").write_text(
+        "dataset_source_id\tdataset_title\tprimary_disease\tsample_count\n"
+        "phs000001\tStudy with a sample count\tDiabetes\t24\n"
+        "phs000002\tUnrelated study\tBreast Cancer\t3\n",
+        encoding="utf-8",
+    )
+    (datasets / "ctd2_datasets.tsv").write_text(
+        "dataset_source_id\tdataset_title\tprimary_disease\n"
+        "ctd2-one\tStudy with no sample count\tDiabetes\n",
+        encoding="utf-8",
+    )
+    query = read_query_file(
+        "INS", "TC03_INS_DataSets_PrimaryDisease-Diabetes.xlsx", sheet_name="TSV",
+    )
+    repository_query = read_query_file(
+        "INS", "TC05_INS_DataSets_DataResource-CTD2Network.xlsx", sheet_name="TSV",
+    )
+    source = TsvSource(str(tmp_path), app="INS")
+    try:
+        disease_results = source.fetch_ins_datasets_table(query)
+        repository_results = source.fetch_ins_datasets_table(repository_query)
+    finally:
+        source.close()
+    assert disease_results.header == ["Title", "Source ID", "Primary Disease", "Sample Count"]
+    assert disease_results.rows == [
+        ["Study with a sample count", "phs000001", "Diabetes", "24"],
+        ["Study with no sample count", "ctd2-one", "Diabetes", ""],
+    ]
+    assert repository_results.rows == [["Study with no sample count", "ctd2-one", "Diabetes", ""]]
 
 
 def test_ctdc_cmb_nivolumab_is_exact_therapy_string():
