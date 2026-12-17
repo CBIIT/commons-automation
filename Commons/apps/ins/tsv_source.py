@@ -53,17 +53,26 @@ INS_NODE_TABLE: Dict[str, str] = {
 # INS DataSets node files (DataSetsTab.zip)
 # ---------------------------------------------------------------------------
 
-INS_DATASET_INDEX: Dict[str, str] = {
-    "cedcd_datasets": "dataset_source_id",
-    "dbgap_datasets": "dataset_source_id",
-    "geo_datasets": "dataset_source_id",
-}
-
 INS_DATASET_TABLE: Dict[str, str] = {
     "cedcd_datasets": "df_cedcd",
     "dbgap_datasets": "df_dbgap",
     "geo_datasets": "df_geo",
+    "crdc_datasets": "df_crdc",
+    "ctd2_network_datasets": "df_ctd2_network",
+    "dataverse_datasets": "df_dataverse",
+    "dceg_cohorts_datasets": "df_dceg_cohorts",
+    "dctd_datasets": "df_dctd",
+    "dryad_datasets": "df_dryad",
+    "gdc_datasets": "df_gdc",
+    "mendeley_data_datasets": "df_mendeley_data",
+    "nccr_data_platform_datasets": "df_nccr_data_platform",
+    "nih_figshare_datasets": "df_nih_figshare",
+    "sra_datasets": "df_sra",
+    "tcia_datasets": "df_tcia",
+    "vivli_datasets": "df_vivli",
+    "zenodo_datasets": "df_zenodo",
 }
+INS_DATASET_INDEX = dict.fromkeys(INS_DATASET_TABLE, "dataset_source_id")
 
 INS_DATASETS_UI_HEADER: tuple[str, ...] = (
     "Title",
@@ -239,7 +248,7 @@ def load_ins_program_frames(tsv_root: Path) -> Dict[str, pd.DataFrame]:
 
 
 def load_ins_dataset_frames(tsv_root: Path) -> Dict[str, pd.DataFrame]:
-    """Load and merge INS DataSets TSVs (cedcd / dbgap / geo)."""
+    """Load and merge INS Datasets TSVs by repository."""
     if not tsv_root.is_dir():
         raise RuntimeError(
             f"INS TSV folder not found: {tsv_root}. Add InputFiles/INS/DataSetsTab.zip."
@@ -261,7 +270,7 @@ def load_ins_dataset_frames(tsv_root: Path) -> Dict[str, pd.DataFrame]:
     if all(frames[node].empty for node in INS_DATASET_INDEX):
         raise RuntimeError(
             f"No INS dataset TSV files loaded from {tsv_root / 'DataSetsTab'}. "
-            "Expected cedcd_datasets.tsv, dbgap_datasets.tsv, geo_datasets.tsv."
+            "Expected repository metadata files named <repository>_datasets.tsv."
         )
     return frames
 
@@ -292,7 +301,7 @@ _DATASET_PAGE_SNAPSHOT_JS = r"""() => {
             const text = selector => card?.querySelector(selector)?.innerText.trim() || '';
             return {
                 id: title.getAttribute('href'),
-                row: [title.innerText.trim(), text('.resultSubTitle a[href]'),
+                row: [title.innerText.trim(), text('.resultSubTitle a[href], .resultSubTitle span.link'),
                       text('[data-testid="primary-disease"]'), text('[data-testid="sample-count"]')]
             };
         })

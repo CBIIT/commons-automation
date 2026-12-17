@@ -27,6 +27,7 @@ class SortRule:
     missing: tuple[str, ...] = ('',)
     unknown_number: Decimal | None = None
     nulls_smallest: bool = False
+    nulls_largest: bool = False
 
     def key(self, text, direction):
         values = list(text) if isinstance(text, (list, tuple)) else (text.split(self.separator) if self.separator else [text])
@@ -83,12 +84,13 @@ def infer_rule(name, values):
     return SortRule()
 
 
-def assert_sorted(values, direction, nulls_smallest=False):
+def assert_sorted(values, direction, nulls_smallest=False, *, nulls_largest=False):
     """Compare keys using the application's explicit missing-value order."""
     present = [value for value in values if value is not None]
     ordered = sorted(present, reverse=direction == 'desc')
     missing = [None] * (len(values) - len(present))
-    wanted = missing + ordered if nulls_smallest and direction == 'asc' else ordered + missing
+    missing_first = nulls_smallest if direction == 'asc' else nulls_largest
+    wanted = missing + ordered if missing_first else ordered + missing
     assert values == wanted, f'Values are not sorted {direction}: {values}'
 
 
@@ -194,7 +196,8 @@ class TableSorting(TableNavigation):
             def ordered():
                 try:
                     rows = self.snapshot()
-                    assert_sorted([self.key(index, name, row, direction) for row in rows], direction, rule.nulls_smallest)
+                    assert_sorted([self.key(index, name, row, direction) for row in rows], direction,
+                                  rule.nulls_smallest, nulls_largest=rule.nulls_largest)
                     return bool(rows)
                 except AssertionError:
                     return False
@@ -249,7 +252,8 @@ class TableSorting(TableNavigation):
                     if not self.options.response_matches:
                         def ordered():
                             try:
-                                assert_sorted([self.key(index, name, row, direction) for row in self.snapshot()], direction, rule.nulls_smallest)
+                                assert_sorted([self.key(index, name, row, direction) for row in self.snapshot()],
+                                              direction, rule.nulls_smallest, nulls_largest=rule.nulls_largest)
                                 return bool(self.snapshot())
                             except AssertionError:
                                 return False
@@ -263,7 +267,7 @@ class TableSorting(TableNavigation):
                     values = [self.key(index, name, row, direction) for row in rows]
                     entry = {'column': name, 'direction': direction, 'values': [str(v) if v is not None else None for v in values]}
                     try:
-                        assert_sorted(values, direction, rule.nulls_smallest)
+                        assert_sorted(values, direction, rule.nulls_smallest, nulls_largest=rule.nulls_largest)
                         entry['status'] = 'PASSED' if len(set(values)) > 1 else 'INCONCLUSIVE'
                         if entry['status'] == 'INCONCLUSIVE':
                             entry['reason'] = 'Only one distinct sort value; direction and row retention checked'

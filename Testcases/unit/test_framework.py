@@ -464,6 +464,7 @@ def test_tab_row_limit_from_tab_setting_yaml():
     cypher = "MATCH (n) RETURN n ORDER BY n.id\nLIMIT 50;"
     assert apply_tab_row_limit(cypher, 200).rstrip().endswith("LIMIT 200")
     assert "LIMIT 50" not in apply_tab_row_limit(cypher, 200)
+    assert apply_tab_row_limit("MATCH (n) RETURN n LIMIT $limit", 200) == "MATCH (n) RETURN n\nLIMIT 200"
 
 
 def test_app_settings_includes_tab_row_limit():
@@ -812,6 +813,38 @@ def test_ctdc_cmb_filetype_vcf_includes_study_level_zip():
         "A zipped file of all the variant call files for the CMB study",
         "phs002192",
     ]]
+
+
+def test_ins_bladder_workbook_selects_queries_for_each_backend():
+    from Commons.apps.ins.app import INS
+    from types import SimpleNamespace
+
+    app = INS.__new__(INS)
+    app.stats = {}
+    app.settings = SimpleNamespace(db=SimpleNamespace(expected_source="tsv"))
+    workbook = "TC01_INS_CancerType-BladderCancer.xlsx"
+    sql = app.load_query_file(workbook)
+    assert "df_program" in sql.stat_bar_query
+    assert "SELECT DISTINCT" in sql.query_for_tab("ProgramsTab")
+
+    app.settings.db.expected_source = "neo4j"
+    cypher = app.load_query_file(workbook)
+    assert cypher.tab_names() == sql.tab_names()
+    assert "projects_of_program" in cypher.stat_bar_query
+    assert all("$facetValue" in cypher.query_for_tab(tab) for tab in cypher.tab_names())
+    assert cypher.parameters["facetValue"] == "Bladder Cancer"
+
+
+def test_ins_expected_source_environment_override(monkeypatch):
+    from Commons.settings import get_db_settings, load_config
+
+    config = load_config()
+    config["apps"]["INS"]["expected_source"] = "neo4j"
+    monkeypatch.setenv("INS_EXPECTED_SOURCE", "tsv")
+    assert get_db_settings("INS", "qa", config).expected_source == "tsv"
+    config["apps"]["INS"]["expected_source"] = "tsv"
+    monkeypatch.setenv("INS_EXPECTED_SOURCE", "neo4j")
+    assert get_db_settings("INS", "qa", config).expected_source == "neo4j"
 
 
 def test_ins_datasets_zip_target_flat_bundle_like_programs(tmp_path):

@@ -129,10 +129,10 @@ class BaseApp:
             except Exception:
                 continue
 
-    def load_query_file(self, file_name: str) -> QueryFile:
+    def load_query_file(self, file_name: str, *, sheet_name: str | None = None) -> QueryFile:
         """Load the test query workbook from InputFiles/<app>/."""
         action_log.say(f"load_query_file: {file_name}")
-        self.query_file = read_query_file(self.NAME, file_name, input_dir(self.NAME))
+        self.query_file = read_query_file(self.NAME, file_name, input_dir(self.NAME), sheet_name=sheet_name)
         self.stats.clear()
         self._stat_checked = False
         return self.query_file
